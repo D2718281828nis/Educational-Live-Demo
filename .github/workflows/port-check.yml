@@ -25,6 +25,7 @@ jobs:
           node-version: "20"
       - run: node tests/port_check.js
       - run: node tests/experiments.js --check
+      - run: node tests/background_sweep.js --check
       - run: node tests/p2_check.js
       - run: node tests/build_p2_data.js --check
       - run: node tests/p3_check.js

@@ -510,6 +510,8 @@
       <input type="range" id="od-onset" min="960" max="1200" step="10"></label>
     <label class="od-ctl"><span class="od-ctl-label"><span lang="en">Duration D</span><span lang="ru">Длительность D</span> <b id="od-v-duration"></b></span>
       <input type="range" id="od-duration" min="60" max="180" step="10"></label>
+    <label class="od-ctl"><span class="od-ctl-label"><span lang="en">Background end T<sub>b</sub></span><span lang="ru">Конец фона T<sub>b</sub></span> <b id="od-v-background"></b></span>
+      <input type="range" id="od-background" min="300" max="950" step="50"></label>
     <label class="od-ctl"><span class="od-ctl-label"><span lang="en">Hurst H</span><span lang="ru">Хёрст H</span> <b id="od-v-hurst"></b></span>
       <input type="range" id="od-hurst" min="0.3" max="0.95" step="0.05"></label>
     <label class="od-ctl"><span class="od-ctl-label"><span lang="en">Magnitude M</span><span lang="ru">Амплитуда M</span> <b id="od-v-magnitude"></b></span>
@@ -592,10 +594,10 @@
     <div class="eq-block">x(t) = Σ<sub>j</sub> A<sub>j</sub>(1 + m<sub>j</sub>(t)) sin(2πf<sub>j</sub>t + φ<sub>j</sub>) + σ·ε<sub>t</sub> + Σ<sub>j</sub> G<sub>j</sub> · b(t − t* − d<sub>j</sub>) · sin(2πf<sub>j</sub>t + φ<sub>j</sub>)</div>
     <p lang="en">Periodic + stochastic + fractal, as in the guide. The periodic part is the five node rhythms; m<sub>j</sub> are small spontaneous bursts that
       travel through the same graph (the ordinary background). The fractal part is the event, arriving at node j after d<sub>j</sub> with gain G<sub>j</sub>.
-      Background [0, T<sub>b</sub>) = [0, 900) is known to be normal; the grey band is the true event.</p>
+      Background [0, T<sub>b</sub>) is known to be normal (T<sub>b</sub> = 900 by default; move it with the slider above); the grey band is the true event.</p>
     <p lang="ru">Периодика + стохастика + фрактал, как в руководстве. Периодика — пять ритмов узлов; m<sub>j</sub> — малые спонтанные всплески, идущие по тому
-      же графу (обычный фон). Фрактал — событие, приходящее в узел j через d<sub>j</sub> с коэффициентом G<sub>j</sub>. Фон [0, T<sub>b</sub>) = [0, 900)
-      заведомо нормален; серая полоса — истинное событие.</p>
+      же графу (обычный фон). Фрактал — событие, приходящее в узел j через d<sub>j</sub> с коэффициентом G<sub>j</sub>. Фон [0, T<sub>b</sub>)
+      заведомо нормален (по умолчанию T<sub>b</sub> = 900, меняется ползунком выше); серая полоса — истинное событие.</p>
     <div class="od-spec"><span><span lang="en">Time window of all four panels</span><span lang="ru">Окно времени всех четырёх панелей</span>
       <span class="seg small" id="od-xwin"><button type="button" data-v="full"><span lang="en">whole series</span><span lang="ru">весь ряд</span></button><button type="button" data-v="zoom"><span lang="en">zoom on the event</span><span lang="ru">увеличение события</span></button></span></span></div>
     <div class="panel-label"><span lang="en">Periodic: the sum of the node rhythms</span><span lang="ru">Периодика: сумма ритмов узлов</span></div><div id="od-x-per"></div>
@@ -626,6 +628,22 @@
       <div><div class="panel-label"><span lang="en">GPD fit of background excesses</span><span lang="ru">ОРП по превышениям фона</span></div><div id="od-gpd"></div></div>
     </div>
     <div class="facts" id="od-when-facts"></div>
+    <div class="callout">
+      <span lang="en"><b>Move T<sub>b</sub>.</b> Only [0, T<sub>b</sub>) is assumed normal. The part [T<sub>b</sub>, t*) is normal too, but the pipeline does
+        not know that: an alarm there is an early (false) alarm. Over 80 runs (20 noise seeds × 4 sources) for each T<sub>b</sub>, the 1-D EVT alarm stays
+        inside the event for every T<sub>b</sub> from 400 to 950; at T<sub>b</sub> = 300 it comes before the event in 4 of 80 runs, against about
+        6·10⁻⁵ expected for independent samples — the residual is not independent, so ARL<sub>0</sub> is optimistic here. A short background costs
+        mostly “where”: the source is right in 78 of 80 runs at T<sub>b</sub> = 950, 77 at 900, 71 at 500 and 62 at 300, while the 3σ rule alarms
+        before the event in 0, 4, 52 and 48 of 80. The benchmark of the Graph-EVT guide (§ 3.8, Figs. 9–10) instead ends the background exactly at
+        the true onset; there an alarm before the event cannot occur by construction. Numbers: <code>tests/background_sweep.js</code>.</span>
+      <span lang="ru"><b>Сдвиньте T<sub>b</sub>.</b> Нормальным считается только [0, T<sub>b</sub>). Участок [T<sub>b</sub>, t*) тоже нормален, но
+        конвейер этого не знает: тревога на нём — ранняя (ложная). На 80 прогонах (20 затравок шума × 4 источника) для каждого T<sub>b</sub>
+        одномерная тревога ТЭЗ остаётся внутри события при всех T<sub>b</sub> от 400 до 950; при T<sub>b</sub> = 300 она раньше события в 4 из 80
+        прогонов при ожидаемых около 6·10⁻⁵ для независимых отсчётов — остаток не независим, и ARL<sub>0</sub> здесь оптимистичен. Короткий фон
+        стоит прежде всего ответа «где»: источник верен в 78 из 80 прогонов при T<sub>b</sub> = 950, 77 при 900, 71 при 500 и 62 при 300, а
+        правило 3σ даёт тревогу раньше события в 0, 4, 52 и 48 из 80. Эталон руководства Graph-EVT (§ 3.8, рис. 9–10), напротив, заканчивает фон
+        ровно на истинном начале, и тревога до события там невозможна по построению. Числа: <code>tests/background_sweep.js</code>.</span>
+    </div>
   </li>
 
   <!-- 5 -->
@@ -944,7 +962,7 @@
   <div class="facts p2-real">
     <div class="fact"><div class="v"><span lang="en">77.3 % <span class="muted">vs</span> 7.7 %</span><span lang="ru">77,3 % <span class="muted">против</span> 7,7 %</span></div><div class="k"><span lang="en">edges of the phase-synchrony graph inside one electrode shaft, against a random graph (brain, stereo-EEG): the graph is a checkable model of the structure (§ 4.6)</span><span lang="ru">рёбер графа фазовой синхронности внутри одного электродного ствола против случайного графа (мозг, стерео-ЭЭГ): граф — проверяемая модель структуры (§ 4.6)</span></div></div>
     <div class="fact"><div class="v"><span lang="en">0.97–1.00 <span class="muted">vs</span> 0.29</span><span lang="ru">0,97–1,00 <span class="muted">против</span> 0,29</span></div><div class="k"><span lang="en">modules of a modular Kuramoto network recovered by the builders, against chance (positive control)</span><span lang="ru">восстановление модулей модульной сети Курамото построителями против случайного уровня (положительный контроль)</span></div></div>
-    <div class="fact"><div class="v">0 <span class="muted" lang="en">of</span><span class="muted" lang="ru">из</span> 28</div><div class="k"><span lang="en">isolated checks (M4) on three systems that confirmed a contribution of the edges to accuracy (§ 4.7, Fig. 28–29)</span><span lang="ru">изолированных проверок (М4) на трёх системах подтвердили вклад рёбер в точность (§ 4.7, рис. 28–29)</span></div></div>
+    <div class="fact"><div class="v">0 <span class="muted" lang="en">of</span><span class="muted" lang="ru">из</span> 28</div><div class="k"><span lang="en">isolated checks (M4) on three systems that confirmed a contribution of the edges to accuracy (§ 4.7, Figs. 30–31)</span><span lang="ru">изолированных проверок (М4) на трёх системах подтвердили вклад рёбер в точность (§ 4.7, рис. 30–31)</span></div></div>
     <div class="fact"><div class="v"><span lang="en">+0.083</span><span lang="ru">+0,083</span></div><div class="k"><span lang="en">false “gain of the graph” created by group leakage when the split ignores physical groups (M3)</span><span lang="ru">ложный «выигрыш графа», который создаёт утечка группы при разбиении без группировки (М3)</span></div></div>
     <div class="fact"><div class="v">97 % <span class="muted" lang="en">vs</span><span class="muted" lang="ru">против</span> 83 %</div><div class="k"><span lang="en">graph network vs MLP on MIMIC-IV-ECG [P14]; the architectures differ, so the graph’s contribution is not isolated in this comparison</span><span lang="ru">графовая сеть против MLP на MIMIC-IV-ECG [P14]; архитектуры различаются, вклад графа в этом сравнении не изолирован</span></div></div>
     <div class="fact"><div class="v">72 <span class="muted" lang="en">of</span><span class="muted" lang="ru">из</span> 72</div><div class="k"><span lang="en">comparisons bit-identical with the earlier implementation at default values: 10 dependence measures as parameters of R3 <code>GraphConfig</code> (§ 4.5)</span><span lang="ru">сравнений побитово равны прежней реализации при значениях по умолчанию: 10 мер зависимости как параметры R3 <code>GraphConfig</code> (§ 4.5)</span></div></div>
@@ -954,12 +972,18 @@
       on chains at k = 2) but only when rule (4.22) holds, and that the same builder with another k, or on other data, gives Δ<sub>G</sub> ≈ 0.
       On the three real systems the isolated check did not confirm the edges’ value for any graph hypothesis. So Position 2 puts forward the
       architecture that makes this check possible — traced decisions, a builder whose parameters are explicit, a separate measurement of Δ<sub>G</sub> —
-      and not a gain in accuracy.</span>
+      and not a gain in accuracy. What “0 of 28” means: a check confirms the edges only if three things hold at once — the mean difference
+      Δ<sub>G</sub> is positive, it is positive for every seed, and the Nadeau–Bengio test gives p &lt; 0.05. The network without edges keeps the
+      features, layers, optimiser, epochs, folds and seeds and loses only what comes from the neighbours. So the gain of the graph is not
+      confirmed; this does not mean that every graph made the model worse.</span>
     <span lang="ru"><b>Почему Положение сформулировано так.</b> Пример 4.2 показывает, что рёбра <i>могут</i> нести решение (Δ<sub>G</sub> = +0,86
       на цепочках при k = 2), но только при выполнении правила (4.22), а тот же построитель при другом k или на других данных даёт
       Δ<sub>G</sub> ≈ 0. На трёх реальных системах изолированная проверка не подтвердила ценность рёбер ни для одной гипотезы графа. Поэтому
       Положение 2 выносит архитектуру, которая делает эту проверку возможной, — прослеживаемое решение, построитель с явными параметрами,
-      отдельное измерение Δ<sub>G</sub>, — а не выигрыш в точности.</span>
+      отдельное измерение Δ<sub>G</sub>, — а не выигрыш в точности. Что значит «0 из 28»: проверка подтверждает рёбра, только если одновременно
+      средняя разность Δ<sub>G</sub> положительна, положительна для каждой затравки и критерий Надо–Бенжио даёт p &lt; 0,05. Сеть без рёбер
+      сохраняет признаки, слои, оптимизатор, эпохи, фолды и затравки и теряет только информацию от соседей. Поэтому выигрыш графа не
+      подтверждён; это не значит, что каждый граф ухудшил модель.</span>
   </div>
 </section>
 
@@ -1345,14 +1369,16 @@
         <li>1-D vs n-D: what a graph node is in each case</li>
         <li>POT/GPD alarm, source ranking, GNN vs GAT</li>
         <li>the Graph-EVT agent pipeline and orchestration</li>
+        <li>“oracle” toggle: the benchmark ends the background at the true onset; switch it off and early alarms appear — with an earlier background end the source is wrong in 12 of 12 runs of <code>scripts/non_oracle_check.py</code></li>
       </ul>
       <ul lang="ru">
         <li>аддитивный сигнал: периодика + шум + всплеск по Хёрсту</li>
         <li>1-D и n-D: что такое узел графа в каждом случае</li>
         <li>тревога POT/GPD, ранжирование источника, GNN и GAT</li>
         <li>конвейер агента Graph-EVT и оркестрация</li>
+        <li>переключатель «oracle»: эталон заканчивает фон на истинном начале; выключите его — появятся ранние тревоги, а при более раннем конце фона источник неверен в 12 из 12 прогонов <code>scripts/non_oracle_check.py</code></li>
       </ul>
-      <div class="meta"><b><span lang="en">In the dissertation:</span><span lang="ru">В диссертации:</span></b> §§ 3.8, 3.13, 4.3 (<span lang="en">Fig.</span><span lang="ru">рис.</span> 1, 6–7, 10–12); <span lang="en">Positions 1–2</span><span lang="ru">Положения 1–2</span></div>
+      <div class="meta"><b><span lang="en">In the dissertation:</span><span lang="ru">В диссертации:</span></b> §§ 2.5, 3.8, 3.13, 4.3 (<span lang="en">Figs.</span><span lang="ru">рис.</span> 1, 9–10, 13–15); <span lang="en">Positions 1–2</span><span lang="ru">Положения 1–2</span></div>
       <div class="links">
         <a class="btn primary small" lang="en" href="https://d2718281828nis.github.io/EVT-educational-demo/index?lang=en">Open lab ↗</a>
         <a class="btn primary small" lang="ru" href="https://d2718281828nis.github.io/EVT-educational-demo/index?lang=ru">Открыть ↗</a>
@@ -1373,15 +1399,15 @@
         <li>tune 12 coupled Kuramoto oscillators (ω, φ, coupling K)</li>
         <li>inject a Hurst-coloured burst into <code>channel_00</code></li>
         <li>watch it spread; phase coherence <i>r</i>(<i>t</i>)</li>
-        <li>presets reproduce the R4 benchmark of § 3.8 (Fig. 6–7)</li>
+        <li>presets reproduce the R4 benchmark of § 3.8 (Figs. 9–10; there the background ends at the known onset)</li>
       </ul>
       <ul lang="ru">
         <li>12 связанных осцилляторов Курамото (ω, φ, связь K)</li>
         <li>впрыск всплеска с показателем Хёрста в <code>channel_00</code></li>
         <li>распространение по каналам и параметр порядка <i>r</i>(<i>t</i>)</li>
-        <li>пресеты воспроизводят эталон R4 из § 3.8 (рис. 6–7)</li>
+        <li>пресеты воспроизводят эталон R4 из § 3.8 (рис. 9–10; фон там кончается на известном начале)</li>
       </ul>
-      <div class="meta"><b><span lang="en">In the dissertation:</span><span lang="ru">В диссертации:</span></b> § 2.9, § 3.8 (<span lang="en">Fig.</span><span lang="ru">рис.</span> 6–7); <span lang="en">Position 1, positive control</span><span lang="ru">Положение 1, положительный контроль</span></div>
+      <div class="meta"><b><span lang="en">In the dissertation:</span><span lang="ru">В диссертации:</span></b> § 2.9, § 3.8 (<span lang="en">Figs.</span><span lang="ru">рис.</span> 9–10); <span lang="en">Position 1, positive control</span><span lang="ru">Положение 1, положительный контроль</span></div>
       <div class="links">
         <a class="btn primary small" href="https://d2718281828nis.github.io/EVT-educational-demo/kuramoto/"><span lang="en">Open lab ↗</span><span lang="ru">Открыть ↗</span></a>
         <a class="btn small" href="https://github.com/D2718281828nis/EVT-educational-demo/tree/main/site/kuramoto"><span lang="en">Source</span><span lang="ru">Код</span></a>
@@ -1457,10 +1483,10 @@
             <a href="https://d2718281828nis.github.io/ML-Reservoir_Computing/ru/"><span lang="en">reservoir computing</span><span lang="ru">резервуарные вычисления</span></a>;
             <span lang="en">catalog:</span><span lang="ru">каталог:</span> <a href="https://ai-is-out-there.github.io/#library">ai-is-out-there.github.io/#library</a></td></tr>
         <tr><td><span lang="en">Used in</span><span lang="ru">Где используется</span></td>
-          <td><span lang="en">§ 3.8, Fig. 8 “One sensor, five nodes”; Position 1 — rows 1.9 (false alarms on event-free series), 1.10
+          <td><span lang="en">§ 3.8, Fig. 11 “One sensor, five nodes”; § 5.1, Figs. 20–21 (one-way agent flow, fault injection; section 5 of this page); Position 1 — rows 1.9 (false alarms on event-free series), 1.10
             (robustness to the specification) and 1.20 (features matter more than the model and the graph); reliability — D7 (the browser
             port equals the reference up to 5·10⁻¹³) and D8 (positive control); practical significance</span>
-            <span lang="ru">§ 3.8, рис. 8 «Один датчик, пять узлов»; Положение 1 — строки 1.9 (ложные тревоги на рядах без события), 1.10
+            <span lang="ru">§ 3.8, рис. 11 «Один датчик, пять узлов»; § 5.1, рис. 20–21 (односторонний поток агентного слоя, внесение ошибок; раздел 5 этой страницы); Положение 1 — строки 1.9 (ложные тревоги на рядах без события), 1.10
             (устойчивость к спецификации) и 1.20 (признаки важнее модели и графа); достоверность — Д7 (браузерная реализация совпадает с
             эталонной до 5·10⁻¹³) и Д8 (положительный контроль); практическая значимость</span></td></tr>
         <tr><td><span lang="en">Also shows</span><span lang="ru">Также показывает</span></td>
@@ -1542,9 +1568,9 @@
         <tr><td><a href="https://github.com/D2718281828nis/EVT-educational-demo">EVT-educational-demo</a></td><td class="mono">2cc7071</td>
           <td><span lang="en">synthetic benchmarks with a known moment and source, 19 notebooks; hosts the guide and the Kuramoto explorer</span>
             <span lang="ru">синтетические эталоны с известными моментом и источником, 19 ноутбуков; на нём размещены руководство и обозреватель Курамото</span></td></tr>
-        <tr><td><a href="https://github.com/D2718281828nis/Extreme-Value-Theory-New-Approach">Extreme-Value-Theory-New-Approach</a></td><td class="mono">b57440f</td>
-          <td><span lang="en">public code and reference results of the three examples of chapter 6; matches the dissertation’s computation core on every key (2026-11-02)</span>
-            <span lang="ru">публичный код и эталонные результаты трёх примеров главы 6; совпадает с расчётным ядром диссертации по всем ключам (02.11.2026)</span></td></tr>
+        <tr><td><a href="https://github.com/D2718281828nis/Extreme-Value-Theory-New-Approach">Extreme-Value-Theory-New-Approach</a></td><td class="mono">ff25c0f</td>
+          <td><span lang="en">public code and reference results of the three examples of chapter 6, matching the dissertation’s computation core on every key (check rerun 2026-11-29); also an additional ECG example (INCART) that is not part of the dissertation text</span>
+            <span lang="ru">публичный код и эталонные результаты трёх примеров главы 6, совпадающие с расчётным ядром диссертации по всем ключам (проверка повторена 29.11.2026); также дополнительный пример ЭКГ (INCART), в текст диссертации не входящий</span></td></tr>
         <tr><td><a href="https://github.com/D2718281828nis/ML-Reservoir_Computing">ML-Reservoir_Computing</a></td><td class="mono">—</td>
           <td><span lang="en">echo state networks with reproducible comparisons (auxiliary educational repository R11, not in the dissertation text); hosts the reservoir explainer</span>
             <span lang="ru">эхо-сети с воспроизводимыми сравнениями (вспомогательный образовательный репозиторий R11, в текст диссертации не вошёл); на нём размещён разбор резервуарных вычислений</span></td></tr>

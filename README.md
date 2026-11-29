@@ -21,8 +21,8 @@ installation.
 
 | Lab | What you can do | Dissertation | Language |
 |---|---|---|---|
-| [Graph-EVT: interactive guide](https://d2718281828nis.github.io/EVT-educational-demo/index) | additive Hurst signal, 1-D vs n-D, POT/GPD alarm, source ranking, graph trace and edge-value experiment, agent consilium | §§ 3.8, 3.13, 4.3, 4.8, 5.2–5.5 (Fig. 1, 6–7, 10–12); Positions 1–3 | EN · RU |
-| [Kuramoto propagation explorer](https://d2718281828nis.github.io/EVT-educational-demo/kuramoto/) | tune 12 coupled Kuramoto oscillators and watch a Hurst-coloured burst spread from `channel_00` | § 2.9, § 3.8 (Fig. 6–7); Position 1, positive control | EN |
+| [Graph-EVT: interactive guide](https://d2718281828nis.github.io/EVT-educational-demo/index) | additive Hurst signal, 1-D vs n-D, POT/GPD alarm, source ranking, graph trace and edge-value experiment, agent consilium | §§ 2.5, 3.8, 3.13, 4.3, 4.8, 5.2–5.5 (Figs. 1, 9–10, 13–15); Positions 1–3 | EN · RU |
+| [Kuramoto propagation explorer](https://d2718281828nis.github.io/EVT-educational-demo/kuramoto/) | tune 12 coupled Kuramoto oscillators and watch a Hurst-coloured burst spread from `channel_00` | § 2.9, § 3.8 (Figs. 9–10); Position 1, positive control | EN |
 | [Reservoir computing explainer](https://d2718281828nis.github.io/ML-Reservoir_Computing/) ([RU](https://d2718281828nis.github.io/ML-Reservoir_Computing/ru/)) | feed-forward network vs echo state network and NG-RC, trained in the browser; link to control theory | not in the text (auxiliary educational repository R11) | EN · RU |
 | Catalog: [ai-is-out-there.github.io/#library](https://ai-is-out-there.github.io/#library) | all labs, including those outside the dissertation | — | — |
 
@@ -86,6 +86,7 @@ Position 3's number-checking, verdict and fault scenarios are checked against re
 ```bash
 node tests/port_check.js           # JS graph methods = Graph-EVT-agent build_graph (Python) on a fixed input
 node tests/experiments.js --check  # Monte Carlo 20 seeds × 4 sources + spec grid → results/onedim_summary.json
+node tests/background_sweep.js --check  # the same runs for background ends T_b = 300…950 → results/onedim_background_sweep.json
 node tests/p2_check.js             # Position 2 node types/K-hop trace and graph scores across four datasets
 node tests/p3_check.js             # Position 3 number checks, verdict parsing and agent fault scenarios
 node tests/p3_ui_check.js          # Position 3 UI helpers: draft diffs, permalink state, frozen-write probe
@@ -110,7 +111,7 @@ generator differ. `tests/make_graph_reference.py` regenerates the Python referen
 |---|---|---|
 | [Graph-EVT-agent](https://github.com/D2718281828nis/Graph-EVT-agent) | `244474c` | library: EVT detection (“when”), graph building and source ranking (“where”); the page ports its `detect`, `build_baseline_graph`, `rank_source` and graph methods |
 | [EVT-educational-demo](https://github.com/D2718281828nis/EVT-educational-demo) | `2cc7071` | synthetic benchmarks with a known moment and source; hosts the guide and the Kuramoto explorer |
-| [Extreme-Value-Theory-New-Approach](https://github.com/D2718281828nis/Extreme-Value-Theory-New-Approach) | `b57440f` | code and reference results of the three examples of chapter 6 (synced with the dissertation core on 2026-11-02) |
+| [Extreme-Value-Theory-New-Approach](https://github.com/D2718281828nis/Extreme-Value-Theory-New-Approach) | `ff25c0f` | code and reference results of the three examples of chapter 6 (synced with the dissertation core on every key; check rerun 2026-11-29); also an additional ECG example (INCART) that is not part of the dissertation text |
 | [ML-Reservoir_Computing](https://github.com/D2718281828nis/ML-Reservoir_Computing) | — | echo state networks (auxiliary educational repository R11, not in the dissertation text); hosts the reservoir explainer |
 
 ### Repository layout
@@ -147,6 +148,8 @@ tests/make_p3_reference.py    regenerates the Position 3 reference cases
 tests/experiments.js          reruns the page's Monte Carlo (seeds 1001–1020 × 4 sources) and spec grid: node tests/experiments.js --check → results/onedim_summary.json
 tests/fixtures/               Python reference of the graph methods; numbers the dissertation quotes (onedim_expected.json)
 results/onedim_summary.json   output of tests/experiments.js
+tests/background_sweep.js     section 3 with the background end T_b moved away from t* (early alarms, source, 3σ); T_b = 900 must give the quoted numbers
+results/onedim_background_sweep.json  output of tests/background_sweep.js
 js/onedim.js      section 3: charts and controls
 .github/workflows/pages.yml       deploys the site to GitHub Pages (manual run can publish another branch; writes version.json)
 .github/workflows/port-check.yml  runs all reference, experiment and interactive-protocol checks
@@ -174,8 +177,8 @@ Numerical lab data are synthetic; the literature section uses the prepared Zoter
 
 | Лаборатория | Что можно сделать | В диссертации | Язык |
 |---|---|---|---|
-| [Graph-EVT: руководство](https://d2718281828nis.github.io/EVT-educational-demo/index?lang=ru) | аддитивный сигнал по Хёрсту, 1-D и n-D, тревога POT/GPD, ранжирование источника, трассировка графа и проверка ценности рёбер, консилиум агентов | §§ 3.8, 3.13, 4.3, 4.8, 5.2–5.5 (рис. 1, 6–7, 10–12); Положения 1–3 | RU · EN |
-| [Обозреватель Курамото](https://d2718281828nis.github.io/EVT-educational-demo/kuramoto/) | 12 связанных осцилляторов Курамото и распространение всплеска из `channel_00` | § 2.9, § 3.8 (рис. 6–7); Положение 1, положительный контроль | EN |
+| [Graph-EVT: руководство](https://d2718281828nis.github.io/EVT-educational-demo/index?lang=ru) | аддитивный сигнал по Хёрсту, 1-D и n-D, тревога POT/GPD, ранжирование источника, трассировка графа и проверка ценности рёбер, консилиум агентов | §§ 2.5, 3.8, 3.13, 4.3, 4.8, 5.2–5.5 (рис. 1, 9–10, 13–15); Положения 1–3 | RU · EN |
+| [Обозреватель Курамото](https://d2718281828nis.github.io/EVT-educational-demo/kuramoto/) | 12 связанных осцилляторов Курамото и распространение всплеска из `channel_00` | § 2.9, § 3.8 (рис. 9–10); Положение 1, положительный контроль | EN |
 | [Резервуарные вычисления](https://d2718281828nis.github.io/ML-Reservoir_Computing/ru/) | сеть прямого распространения против сети эхо-состояний и NG-RC, обучение в браузере; связь с ТАУ | в текст не вошёл (вспомогательный образовательный репозиторий R11) | RU · EN |
 | Каталог: [ai-is-out-there.github.io/#library](https://ai-is-out-there.github.io/#library) | все лаборатории, включая не относящиеся к диссертации | — | — |
 
@@ -240,6 +243,7 @@ Numerical lab data are synthetic; the literature section uses the prepared Zoter
 ```bash
 node tests/port_check.js           # графовые методы JS = build_graph Graph-EVT-agent (Python) на фиксированном входе
 node tests/experiments.js --check  # Монте-Карло 20 затравок × 4 источника + сетка спецификаций → results/onedim_summary.json
+node tests/background_sweep.js --check  # те же прогоны при конце фона T_b = 300…950 → results/onedim_background_sweep.json
 node tests/p2_check.js             # типы вершин, трасса K шагов и значения Положения 2 на четырёх наборах
 node tests/p3_check.js             # проверка чисел, разбор вердикта и сценарии ошибок агентов Положения 3
 node tests/p3_ui_check.js          # помощники интерфейса Положения 3: различия черновиков, permalink состояния
@@ -264,7 +268,7 @@ numpy различаются. `tests/make_graph_reference.py` заново ст�
 |---|---|---|
 | [Graph-EVT-agent](https://github.com/D2718281828nis/Graph-EVT-agent) | `244474c` | библиотека: детекция по ТЭЗ («когда»), построение графа и ранжирование источника («где»); страница переносит её `detect`, `build_baseline_graph`, `rank_source` и графовые методы |
 | [EVT-educational-demo](https://github.com/D2718281828nis/EVT-educational-demo) | `2cc7071` | синтетические эталоны с известными моментом и источником; на нём размещены руководство и обозреватель Курамото |
-| [Extreme-Value-Theory-New-Approach](https://github.com/D2718281828nis/Extreme-Value-Theory-New-Approach) | `b57440f` | код и эталонные результаты трёх примеров главы 6 (сверены с ядром диссертации 02.11.2026) |
+| [Extreme-Value-Theory-New-Approach](https://github.com/D2718281828nis/Extreme-Value-Theory-New-Approach) | `ff25c0f` | код и эталонные результаты трёх примеров главы 6 (совпадают с ядром диссертации по всем ключам; проверка повторена 29.11.2026); также дополнительный пример ЭКГ (INCART), в текст диссертации не входящий |
 | [ML-Reservoir_Computing](https://github.com/D2718281828nis/ML-Reservoir_Computing) | — | эхо-сети (вспомогательный образовательный репозиторий R11, в текст диссертации не вошёл); на нём размещён разбор резервуарных вычислений |
 
 ### Состав репозитория
@@ -301,6 +305,7 @@ tests/make_graph_reference.py заново строит tests/fixtures/graph_met
 tests/make_p2_reference.py    заново строит эталонные значения Положения 2
 tests/make_p3_reference.py    заново строит эталонные случаи Положения 3
 tests/experiments.js          Монте-Карло и сетка спецификаций страницы → results/onedim_summary.json
+tests/background_sweep.js     раздел 3 при конце фона T_b раньше t* (ранние тревоги, источник, 3σ) → results/onedim_background_sweep.json
 tests/fixtures/               эталон графовых методов Python; числа, которые приводит диссертация (onedim_expected.json)
 .github/workflows/pages.yml       публикация на GitHub Pages (ручной запуск может опубликовать другую ветку; пишет version.json)
 .github/workflows/port-check.yml  запуск эталонных проверок, экспериментов и интерактивных протоколов

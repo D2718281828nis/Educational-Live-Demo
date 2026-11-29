@@ -1,0 +1,110 @@
+{
+ "settings": "page defaults (js/onedim-core.js DEFAULTS; spec q = 0.95, γ = 0.999, r = 3, 3σ with r = 1), onset t* = 1000; seeds 1001–1020 × sources 0–3 per background end T_b",
+ "columns": {
+  "source_right": "structural graph names the true source (of runs)",
+  "empty_graph_right": "the same ranking with the empty graph",
+  "first_alarm_early": "runs whose 1-D EVT alarm τ_r comes before t*",
+  "early_alarms": "declustered 1-D EVT alarms on [T_b, t*), summed over runs",
+  "expected_early_alarms": "(t* − T_b) / ARL_0 summed over runs, for independent samples (M1)",
+  "ksigma_first_alarm_early": "runs whose 3σ alarm on the raw series comes before t*",
+  "event_free_with_alarm": "event-free series (source 0 seeds, M = 0) with an n-D alarm"
+ },
+ "rows": [
+  {
+   "background": 300,
+   "runs": 80,
+   "source_right": 62,
+   "empty_graph_right": 61,
+   "first_alarm_early": 4,
+   "early_alarms": 4,
+   "expected_early_alarms": 0.0000559,
+   "event_free": 20,
+   "event_free_with_alarm": 2,
+   "ksigma_first_alarm_early": 48
+  },
+  {
+   "background": 400,
+   "runs": 80,
+   "source_right": 65,
+   "empty_graph_right": 65,
+   "first_alarm_early": 0,
+   "early_alarms": 0,
+   "expected_early_alarms": 0.000048,
+   "event_free": 20,
+   "event_free_with_alarm": 1,
+   "ksigma_first_alarm_early": 52
+  },
+  {
+   "background": 500,
+   "runs": 80,
+   "source_right": 71,
+   "empty_graph_right": 71,
+   "first_alarm_early": 0,
+   "early_alarms": 0,
+   "expected_early_alarms": 0.00004,
+   "event_free": 20,
+   "event_free_with_alarm": 1,
+   "ksigma_first_alarm_early": 52
+  },
+  {
+   "background": 600,
+   "runs": 80,
+   "source_right": 72,
+   "empty_graph_right": 72,
+   "first_alarm_early": 0,
+   "early_alarms": 0,
+   "expected_early_alarms": 0.000032,
+   "event_free": 20,
+   "event_free_with_alarm": 1,
+   "ksigma_first_alarm_early": 48
+  },
+  {
+   "background": 700,
+   "runs": 80,
+   "source_right": 76,
+   "empty_graph_right": 75,
+   "first_alarm_early": 0,
+   "early_alarms": 0,
+   "expected_early_alarms": 0.000024,
+   "event_free": 20,
+   "event_free_with_alarm": 1,
+   "ksigma_first_alarm_early": 36
+  },
+  {
+   "background": 800,
+   "runs": 80,
+   "source_right": 77,
+   "empty_graph_right": 77,
+   "first_alarm_early": 0,
+   "early_alarms": 0,
+   "expected_early_alarms": 0.000016,
+   "event_free": 20,
+   "event_free_with_alarm": 1,
+   "ksigma_first_alarm_early": 32
+  },
+  {
+   "background": 900,
+   "runs": 80,
+   "source_right": 77,
+   "empty_graph_right": 78,
+   "first_alarm_early": 0,
+   "early_alarms": 0,
+   "expected_early_alarms": 0.00000799,
+   "event_free": 20,
+   "event_free_with_alarm": 0,
+   "ksigma_first_alarm_early": 4
+  },
+  {
+   "background": 950,
+   "runs": 80,
+   "source_right": 78,
+   "empty_graph_right": 78,
+   "first_alarm_early": 0,
+   "early_alarms": 0,
+   "expected_early_alarms": 0.000004,
+   "event_free": 20,
+   "event_free_with_alarm": 0,
+   "ksigma_first_alarm_early": 0
+  }
+ ]
+}

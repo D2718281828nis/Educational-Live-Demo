@@ -322,11 +322,12 @@
   function potDetect(z, Tb, q, gamma, r) {
     var bg = Array.prototype.slice.call(z, 0, Tb), u = quantile(bg, q);
     var ex = bg.filter(function (v) { return v > u; }).map(function (v) { return v - u; });
-    var fit = gpdFit(ex), xi = fit.shape, sg = fit.scale, ratio = (1 - gamma) / (1 - q);
-    var thr = Math.abs(xi) < 1e-9 ? u - sg * Math.log(ratio) : u + sg / xi * (Math.pow(ratio, -xi) - 1);
+    // as graph_evt_agent.evt and detectND: fewer than 5 excesses → no GPD, the empirical γ-quantile of the background
+    var gpd = ex.length >= 5, fit = gpd ? gpdFit(ex) : { shape: NaN, scale: NaN }, xi = fit.shape, sg = fit.scale, ratio = (1 - gamma) / (1 - q);
+    var thr = !gpd ? quantile(bg, gamma) : Math.abs(xi) < 1e-9 ? u - sg * Math.log(ratio) : u + sg / xi * (Math.pow(ratio, -xi) - 1);
     var alarm = firstRun(z, thr, r, Tb);
     var bgRuns = countRuns(z, thr, r, 0, Tb);
-    return { u: u, excess: ex, shape: xi, scale: sg, threshold: thr, alarm: alarm, onset: alarm < 0 ? -1 : alarm - r + 1,
+    return { u: u, excess: ex, gpd: gpd, shape: xi, scale: sg, threshold: thr, alarm: alarm, onset: alarm < 0 ? -1 : alarm - r + 1,
       arl0: arl(1 - gamma, r), backgroundAlarms: bgRuns, q: q, gamma: gamma, r: r };
   }
   /** End τ_r of the first run of r consecutive exceedances at or after `from`; −1 if none. */

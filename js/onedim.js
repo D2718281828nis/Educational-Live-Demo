@@ -207,7 +207,7 @@
   var mc = null;    // last Monte Carlo summary
 
   function nodeList(ids) { return ids.map(function (i) { return NAMES[i]; }).join(", "); }
-  function settingsKey() { var o = state.o; return JSON.stringify([o.onset, o.duration, o.hurst, o.magnitude, o.envelope, o.hidden, o.freqs, state.spec]); }
+  function settingsKey() { var o = state.o; return JSON.stringify([o.onset, o.duration, o.background, o.hurst, o.magnitude, o.envelope, o.hidden, o.freqs, state.spec]); }
 
   function compute() {
     var r = C.pipeline(state.o, state.spec);
@@ -407,7 +407,7 @@
       [fmt(alpha, 4), L("α = P(|Z| > " + fmt(k, 1) + ") for a Gaussian process", "α = P(|Z| > " + fmt(k, 1) + ") для гауссовского процесса")],
       [arlText(arl0), L("ARL<sub>0</sub> = μ<sub>r</sub>(α), r = " + r + ": mean number of observations to a false alarm", "ARL<sub>0</sub> = μ<sub>r</sub>(α), r = " + r + ": среднее число наблюдений до ложной тревоги")],
       [fmt(N / arl0, N / arl0 < 10 ? 1 : 0) + " / " + alarms.length, L("false alarms in 3000 observations: expected / observed", "ложных тревог на 3000 наблюдений: ожидается / наблюдается")],
-      [fmt(Tb / arl0, Tb / arl0 < 10 ? 1 : 0) + " / " + R.base1.backgroundAlarms, L("on the real background of E (900 samples, not Gaussian): expected / observed", "на реальном фоне E (900 отсчётов, не гауссовский): ожидается / наблюдается")]
+      [fmt(Tb / arl0, Tb / arl0 < 10 ? 1 : 0) + " / " + R.base1.backgroundAlarms, L("on the real background of E (" + Tb + " samples, not Gaussian): expected / observed", "на реальном фоне E (" + Tb + " отсчётов, не гауссовский): ожидается / наблюдается")]
     ]);
   }
 
@@ -481,6 +481,13 @@
     return fmt(m, 1) + "·10" + String(e).split("").map(function (c) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(c)]; }).join("");
   }
 
+  function smallText(v) {                    // 8.0·10⁻⁶ for tiny expected counts, otherwise two decimals
+    if (!(v > 0) || v >= 0.01) return fmt(v, 2);
+    var e = Math.floor(Math.log10(v)), m = v / Math.pow(10, e);
+    if (Math.round(m * 10) >= 100) { m /= 10; e++; } // 9.99·10⁻⁸ → 1.0·10⁻⁷
+    return fmt(m, 1) + "·10⁻" + String(-e).split("").map(function (c) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(c)]; }).join("");
+  }
+
   function renderStep4() {
     var st = R.station, ev = R.ev1, z = R.rz.z, n = R.sig.n, Tb = state.o.background;
     var items = [
@@ -511,19 +518,27 @@
     for (var b = 0; b < bins; b++) hist.push(0);
     ex.forEach(function (v) { var i = Math.floor(v / w); if (i < bins) hist[i]++; });
     var xs = [], pdf = [];
-    for (var i2 = 0; i2 <= 60; i2++) { var xv = top * i2 / 60; xs.push(xv); pdf.push(C.gpdPdf(xv, ev.shape, ev.scale)); }
+    if (ev.gpd) for (var i2 = 0; i2 <= 60; i2++) { var xv = top * i2 / 60; xs.push(xv); pdf.push(C.gpdPdf(xv, ev.shape, ev.scale)); }
     P.gpd.update({
       x0: 0, x1: top, y0: 0, xLabel: L("excess z − u", "превышение z − u"),
       rects: hist.map(function (c, i) { return { x0: i * w, x1: (i + 1) * w, y: c / (ex.length * w), color: "var(--axis)" }; }),
-      series: [{ x: xs, y: pdf, color: "var(--ink)", width: 2 }],
+      series: ev.gpd ? [{ x: xs, y: pdf, color: "var(--ink)", width: 2 }] : [],
       snap: function (x) { return Math.min(bins - 1, Math.max(0, Math.floor(x / w))) * w + w / 2; },
-      tip: function (x) { var i = Math.floor(x / w); return { title: fmt(i * w) + "…" + fmt((i + 1) * w), rows: [{ label: L("count", "число"), value: hist[i] }, { label: L("GPD density", "плотность ОРП"), value: fmt(C.gpdPdf(x, ev.shape, ev.scale), 3) }] }; }
+      tip: function (x) { var i = Math.floor(x / w); return { title: fmt(i * w) + "…" + fmt((i + 1) * w), rows: [{ label: L("count", "число"), value: hist[i] }, { label: L("GPD density", "плотность ОРП"), value: ev.gpd ? fmt(C.gpdPdf(x, ev.shape, ev.scale), 3) : "–" }] }; }
     });
+    var on = state.o.onset, gap = on - Tb, early = C.countRuns(z, ev.threshold, ev.r, Tb, on), expect = gap / ev.arl0;
+    var sOn = function (a) { return a - on >= 0 ? "t* + " + (a - on) : "t* − " + (on - a); };
     facts("od-when-facts", [
-      [fmt(ev.threshold), L("q<sub>EVT</sub> from the GPD: ξ = " + fmt(ev.shape) + ", σ = " + fmt(ev.scale) + ", " + ex.length + " excesses", "q<sub>EVT</sub> по ОРП: ξ = " + fmt(ev.shape) + ", σ = " + fmt(ev.scale) + ", превышений: " + ex.length)],
+      [fmt(ev.threshold), ev.gpd ? L("q<sub>EVT</sub> from the GPD: ξ = " + fmt(ev.shape) + ", σ = " + fmt(ev.scale) + ", " + ex.length + " excesses", "q<sub>EVT</sub> по ОРП: ξ = " + fmt(ev.shape) + ", σ = " + fmt(ev.scale) + ", превышений: " + ex.length)
+        : L("q<sub>EVT</sub> = empirical γ-quantile of the background: " + ex.length + " excesses are too few for a GPD (fewer than 5), as in Graph-EVT-agent", "q<sub>EVT</sub> = эмпирический γ-квантиль фона: превышений " + ex.length + " — мало для ОРП (меньше 5), как в Graph-EVT-agent")],
       [arlText(ev.arl0), L("ARL<sub>0</sub> = μ<sub>r</sub>(1 − γ) for independent samples (M1)", "ARL<sub>0</sub> = μ<sub>r</sub>(1 − γ) для независимых отсчётов (М1)")],
       [String(ev.backgroundAlarms), L("alarms on the known-normal background", "тревог на заведомо нормальном фоне")],
-      [ev.alarm >= 0 ? ev.alarm + " <small>(t* + " + (ev.alarm - state.o.onset) + ")</small>" : "–", L("1-D alarm τ<sub>r</sub>: there is an event, but no “where” yet", "одномерная тревога τ<sub>r</sub>: событие есть, но «где» пока нет")]
+      [early + " / " + smallText(expect),
+        L("alarms on [T<sub>b</sub>, t*) = [" + Tb + ", " + on + "), " + gap + " samples between the background and the event: observed / expected (t* − T<sub>b</sub>)/ARL<sub>0</sub> for independent samples",
+          "тревог на [T<sub>b</sub>, t*) = [" + Tb + ", " + on + "), " + gap + " отсчётов между фоном и событием: наблюдается / ожидается (t* − T<sub>b</sub>)/ARL<sub>0</sub> для независимых отсчётов")],
+      [ev.alarm >= 0 ? ev.alarm + " <small>(" + sOn(ev.alarm) + ")</small>" : "–", ev.alarm >= 0 && ev.alarm < on
+        ? L("1-D alarm τ<sub>r</sub> comes <b>before</b> the event: an early alarm, and the n-D stage then searches near it", "одномерная тревога τ<sub>r</sub> <b>раньше</b> события: ранняя тревога, и n-D-этап ищет рядом с ней")
+        : L("1-D alarm τ<sub>r</sub>: there is an event, but no “where” yet", "одномерная тревога τ<sub>r</sub>: событие есть, но «где» пока нет")]
     ]);
   }
   function facts(id, list) {
@@ -863,7 +878,7 @@
   $("od-gprune").addEventListener("change", function () { state.spec.graph.prune = this.checked; refresh(); });
   $("od-gsurr").addEventListener("change", function () { state.spec.graph.surrogates = this.checked; refresh(); });
   document.querySelectorAll("#od-xwin [data-v]").forEach(function (b) { b.addEventListener("click", function () { state.xwin = b.getAttribute("data-v"); syncControls(); renderStep3(); }); });
-  var SLIDERS = ["onset", "duration", "hurst", "magnitude"];
+  var SLIDERS = ["onset", "duration", "background", "hurst", "magnitude"];
   function sliderText(k, v) { return k === "hurst" ? fmt(v) : k === "magnitude" ? fmt(v, 1) : String(v); }
   function syncControls() {
     var o = state.o;
