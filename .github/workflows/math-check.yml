@@ -1,0 +1,27 @@
+name: Math and harness section checks
+
+on:
+  push:
+    paths: ["index.html", "ru/**", "css/site.css", "js/math*.js", "js/onedim-core.js", "js/site.js", "vendor/katex/**", "tests/math*", "package*.json", ".github/workflows/math-check.yml"]
+  pull_request:
+    paths: ["index.html", "ru/**", "css/site.css", "js/math*.js", "js/onedim-core.js", "js/site.js", "vendor/katex/**", "tests/math*", "package*.json", ".github/workflows/math-check.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  math-check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium --no-shell
+      - run: node tests/math_check.js
+      - run: node tests/math_browser_check.js
+      - run: node --check js/math-core.js
+      - run: node --check js/math.js

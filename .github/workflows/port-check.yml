@@ -2,14 +2,15 @@ name: JS port check
 
 # The browser numerics must match their independent references: graph methods, Position 2 datasets,
 # and the Position 3 agent protocol.
+# tests/math_check.js checks the pure functions behind the Σ Math & Harness section (js/math-core.js).
 # tests/experiments.js reruns the page's Monte Carlo and spec grid and checks the numbers quoted in the dissertation
 # (tests/fixtures/onedim_expected.json).
 
 on:
   push:
-    paths: ["js/onedim-core.js", "js/onedim.js", "js/p2-core.js", "js/p2.js", "js/p2-data.js", "js/p3-core.js", "js/p3-ui-core.js", "js/p3-agent-core.js", "js/p3.js", "js/p3-agent.js", "js/p3-arch.js", "js/conclusion.js", "data/p2_datasets.json", "tests/**", ".github/workflows/port-check.yml"]
+    paths: ["js/onedim-core.js", "js/onedim.js", "js/p2-core.js", "js/p2.js", "js/p2-data.js", "js/p3-core.js", "js/p3-ui-core.js", "js/p3-agent-core.js", "js/p3.js", "js/p3-agent.js", "js/p3-arch.js", "js/conclusion.js", "js/math-core.js", "js/math.js", "data/p2_datasets.json", "tests/**", ".github/workflows/port-check.yml"]
   pull_request:
-    paths: ["js/onedim-core.js", "js/onedim.js", "js/p2-core.js", "js/p2.js", "js/p2-data.js", "js/p3-core.js", "js/p3-ui-core.js", "js/p3-agent-core.js", "js/p3.js", "js/p3-agent.js", "js/p3-arch.js", "js/conclusion.js", "data/p2_datasets.json", "tests/**", ".github/workflows/port-check.yml"]
+    paths: ["js/onedim-core.js", "js/onedim.js", "js/p2-core.js", "js/p2.js", "js/p2-data.js", "js/p3-core.js", "js/p3-ui-core.js", "js/p3-agent-core.js", "js/p3.js", "js/p3-agent.js", "js/p3-arch.js", "js/conclusion.js", "js/math-core.js", "js/math.js", "data/p2_datasets.json", "tests/**", ".github/workflows/port-check.yml"]
   workflow_dispatch:
 
 permissions:
@@ -38,3 +39,6 @@ jobs:
       - run: node --check js/p3-agent.js
       - run: node --check js/p3-arch.js
       - run: node --check js/conclusion.js
+      - run: node tests/math_check.js
+      - run: node --check js/math-core.js
+      - run: node --check js/math.js

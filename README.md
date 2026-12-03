@@ -42,6 +42,14 @@ not published and not put forward for defence; the synthetic example is a positi
 short visual review of the “when — where” task, the methods M1–M9 and the harness H0–H10 (section 2) and a worked
 synthetic example (section 3).
 
+**Σ Math & harness** (`#math`, right after section 2): one card per method M1–M9, the POT/GPD threshold H1, the key
+quantities (Jaccard J, w(E) vs w_rnd, homophily, single-feature AUROC) and the harness H0–H10. Each card gives the
+formula (KaTeX, vendored in `vendor/katex/`, no CDN), what it is / symbols / meaning / cost / limitation, a figure, a lab
+with sliders and checkboxes and a live formula with the current values, the values from the source text with repository
+tags, and a takeaway that changes colour with the result. The harness card has a clickable pipeline diagram, a
+“break a rule” toy run that shows which handler catches each fault, a MAD-vs-std demo (H0), a manifest fingerprint (H10)
+and the implementation matrix by repository. Numbers follow `docs/methods_and_harness.md`; lab values are toy examples.
+
 **One sensor, five nodes** (section 3 of the page): from a single observed series to the answer “when — where”.
 A Hurst-coloured burst of duration *D* starts at one of nodes A–D and reaches every node along the fastest path of the
 graph (delay τ and gain w per edge). Each node has its own rhythm (characteristic frequency); the sensor at E records
@@ -91,9 +99,11 @@ node tests/p2_check.js             # Position 2 node types/K-hop trace and graph
 node tests/p3_check.js             # Position 3 number checks, verdict parsing and agent fault scenarios
 node tests/p3_ui_check.js          # Position 3 UI helpers: draft diffs, permalink state, frozen-write probe
 node tests/p3_agent_check.js       # Position 3 agents: replayed calls, 0 tokens, y unchanged, faults flagged; planner stops, tool matrix
+node tests/math_check.js           # Σ Math & harness: pure functions of js/math-core.js (ARL₀, POT, Nadeau–Bengio, Wilson, …)
 node tests/literature_check.js     # 373 sources, citation direction, metadata and ordinary/hyperbolic layouts
 npm ci && npx playwright install chromium --no-shell
 npm run test:literature            # static checks + real Chromium UI, subpaths, mobile, EN/RU and themes
+npm run test:math                  # math_check + Chromium: KaTeX without errors, M1 slider, EN/RU decimals, 360 px
 ```
 
 | Number in the dissertation | Key in `results/onedim_summary.json` | Expected (`tests/fixtures/onedim_expected.json`) |
@@ -128,6 +138,10 @@ js/p3-agent-core.js agent emulator of section 5: the consilium as a step trace o
 js/p3-agent.js    section 5.1–5.2: agent-loop explainer, interactive pipeline and step-by-step emulator
 js/p3-arch.js     section 5.4: one agentic architecture — agent passports, the planner agent's plan → act → observe loop, tool matrix
 js/conclusion.js  section 6: conclusion — who computes what, with live values from sections 3 and 5
+js/math-core.js   pure functions of the Σ Math & harness section (M1–M9, H1, key quantities); runs in Node too
+js/math.js        Σ Math & harness: KaTeX formulas, labs, harness diagram (UI only, lazy per card)
+vendor/katex/     KaTeX 0.16 (MIT), served locally; no CDN
+docs/methods_and_harness.md source text of the methods and the harness (values quoted by the section)
 js/literature-core.js deterministic five-level hierarchy/radial/hyperbolic layouts, recursive citation chains, age-based article distances, filters, Möbius transform and geodesics
 js/literature.js    Canvas visualisers, shared controls, keyboard access and lazy paged source details
 scripts/export_literature_graph.py validates the prepared graph and exports the two static JSON files (stdlib only)
@@ -140,6 +154,8 @@ tests/p2_check.js             checks Position 2 node types/K-hop trace and value
 tests/p3_check.js             checks Position 3 rules and fault scenarios
 tests/p3_ui_check.js          checks Position 3 UI helpers (draft diffs, permalink state)
 tests/p3_agent_check.js       checks the Position 3 agent emulator trace
+tests/math_check.js           checks js/math-core.js against closed forms and the source values
+tests/math_browser_check.js   checks the Σ Math & harness section end to end in Chromium
 tests/literature_check.js     checks literature schema, metadata, citation direction and layouts
 tests/literature_browser_check.js checks the literature UI end to end in Chromium
 tests/make_graph_reference.py regenerates tests/fixtures/graph_methods_reference.json from Graph-EVT-agent
@@ -154,6 +170,7 @@ js/onedim.js      section 3: charts and controls
 .github/workflows/pages.yml       deploys the site to GitHub Pages (manual run can publish another branch; writes version.json)
 .github/workflows/port-check.yml  runs all reference, experiment and interactive-protocol checks
 .github/workflows/literature-check.yml runs literature data and Chromium UI checks
+.github/workflows/math-check.yml       runs the Σ Math & harness checks in Chromium
 ```
 
 Run locally: `python3 -m http.server` in the repository root, then open http://localhost:8000/.
@@ -197,6 +214,14 @@ Numerical lab data are synthetic; the literature section uses the prepared Zoter
 вспомогательные результаты версии 2.3.5 (теорема 6.1, утверждения 6.1–6.2, § 6.5, приложение Б): не опубликованы и на
 защиту не выносятся; синтетический пример служит положительным контролем Положения 1. Далее — короткий наглядный обзор
 задачи «когда — где», методов М1–М9 и средств H0–H10 (раздел 2) и разобранный синтетический пример (раздел 3).
+
+**Σ Математика и средства** (`#math`, сразу после раздела 2): по карточке на каждый метод М1–М9, порог POT/GPD (H1),
+ключевые величины (Жаккар J, w(E) против w_rnd, гомофилия, однопризнаковый AUROC) и средства H0–H10. В карточке —
+формула (KaTeX из `vendor/katex/`, без CDN), что это / обозначения / смысл / цена / ограничение, рисунок, лаборатория со
+слайдерами и флажками и живой формулой с текущими значениями, значения из исходного текста с метками репозиториев и вывод,
+меняющий цвет по результату. В карточке средств — кликабельная схема конвейера, игрушечный прогон «нарушить правило»
+(какой обработчик ловит какую ошибку), демонстрация MAD против std (H0), отпечаток manifest (H10) и матрица реализации по
+репозиториям. Числа взяты из `docs/methods_and_harness.md`; значения в лабораториях — игрушечные примеры.
 
 **Один датчик, пять узлов** (раздел 3 страницы): от одного наблюдаемого ряда к ответу «когда — где». Всплеск по Хёрсту
 длительностью *D* зарождается в одном из узлов A–D и приходит в каждый узел по самому быстрому пути графа (на ребре
@@ -248,9 +273,11 @@ node tests/p2_check.js             # типы вершин, трасса K ша�
 node tests/p3_check.js             # проверка чисел, разбор вердикта и сценарии ошибок агентов Положения 3
 node tests/p3_ui_check.js          # помощники интерфейса Положения 3: различия черновиков, permalink состояния
 node tests/p3_agent_check.js       # агенты Положения 3: воспроизведённые вызовы, 0 токенов, y неизменен, ошибки помечены; остановки планировщика, матрица инструментов
+node tests/math_check.js           # Σ Математика и средства: функции js/math-core.js (ARL₀, POT, Надо–Бенжио, Уилсон, …)
 node tests/literature_check.js     # 373 источников, направления цитирований, метаданные и обычные/гиперболические раскладки
 npm ci && npx playwright install chromium --no-shell
 npm run test:literature            # статические проверки + Chromium UI, относительные пути, mobile, EN/RU и темы
+npm run test:math                  # math_check + Chromium: KaTeX без ошибок, слайдер М1, десятичные EN/RU, 360 px
 ```
 
 | Число в диссертации | Ключ в `results/onedim_summary.json` | Ожидается (`tests/fixtures/onedim_expected.json`) |
@@ -286,6 +313,10 @@ js/p3-agent-core.js эмулятор агентов раздела 5: конси
 js/p3-agent.js    раздел 5.1–5.2: схема цикла агента, интерактивный конвейер и пошаговый эмулятор
 js/p3-arch.js     раздел 5.4: одна агентная архитектура — паспорта агентов, цикл агента-планировщика, матрица инструментов
 js/conclusion.js  раздел 6: заключение — кто что вычисляет, с текущими значениями разделов 3 и 5
+js/math-core.js   чистые функции раздела «Σ Математика и средства» (М1–М9, H1, ключевые величины); работает и в Node
+js/math.js        «Σ Математика и средства»: формулы KaTeX, лаборатории, схема средств (только интерфейс, ленивая инициализация)
+vendor/katex/     KaTeX 0.16 (MIT), раздаётся локально, без CDN
+docs/methods_and_harness.md исходный текст методов и средств (значения, которые цитирует раздел)
 js/literature-core.js детерминированные пятиуровневые иерархические/радиальные/гиперболические раскладки, рекурсивные цепочки цитирований, расстояния статей по возрасту, фильтры, преобразование Мёбиуса и геодезические
 js/literature.js    Canvas-визуализаторы, общие фильтры, клавиатура и ленивая постраничная карточка источника
 scripts/export_literature_graph.py проверка подготовленного графа и экспорт двух статических JSON (только stdlib)
@@ -299,6 +330,8 @@ tests/p2_check.js             проверка типов вершин, трас
 tests/p3_check.js             проверка правил и сценариев ошибок Положения 3
 tests/p3_ui_check.js          проверка помощников интерфейса Положения 3 (различия черновиков, permalink)
 tests/p3_agent_check.js       проверка трассы эмулятора агентов Положения 3
+tests/math_check.js           проверка js/math-core.js по замкнутым формулам и значениям источника
+tests/math_browser_check.js   сквозная проверка раздела «Σ Математика и средства» в Chromium
 tests/literature_check.js     проверка схемы, метаданных, цитат и раскладок графа литературы
 tests/literature_browser_check.js end-to-end проверки нового раздела в Chromium
 tests/make_graph_reference.py заново строит tests/fixtures/graph_methods_reference.json по Graph-EVT-agent
@@ -310,6 +343,7 @@ tests/fixtures/               эталон графовых методов Pytho
 .github/workflows/pages.yml       публикация на GitHub Pages (ручной запуск может опубликовать другую ветку; пишет version.json)
 .github/workflows/port-check.yml  запуск эталонных проверок, экспериментов и интерактивных протоколов
 .github/workflows/literature-check.yml проверки данных и браузерные сценарии графа литературы
+.github/workflows/math-check.yml       браузерные проверки раздела «Σ Математика и средства»
 ```
 
 Локальный запуск: `python3 -m http.server` в корне репозитория, затем откройте http://localhost:8000/.

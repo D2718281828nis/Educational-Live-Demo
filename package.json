@@ -4,9 +4,11 @@
   "version": "1.0.0",
   "description": "Development-only browser checks; the published site has no package runtime.",
   "scripts": {
-    "test:literature": "node tests/literature_check.js && node tests/literature_browser_check.js"
+    "test:literature": "node tests/literature_check.js && node tests/literature_browser_check.js",
+    "test:math": "node tests/math_check.js && node tests/math_browser_check.js"
   },
   "devDependencies": {
+    "katex": "^0.16.47",
     "playwright": "1.56.1"
   }
 }
