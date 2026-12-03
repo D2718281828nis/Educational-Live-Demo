@@ -265,6 +265,131 @@
     });
   }
 
+  // Longest citation chains: a chain is a simple directed path A cites B cites C ...,
+  // measured in works (nodes). Citation cycles exist (mutually citing preprints), so
+  // strongly connected components are expanded by enumerating their simple paths;
+  // across components the condensation is a DAG and is solved by dynamic programming.
+  // Returns, for every citation edge and source, the number of works in the longest
+  // chain that passes through it, plus one example chain of maximal length.
+  var CHAIN_PATH_BUDGET = 200000;
+
+  function citationChainLengths(data, sourceIds) {
+    var ids = sourceIds ? Array.from(sourceIds) : sourceNodes(data).map(function (n) { return n.id; });
+    var inside = new Set(ids), out = {}, edges = [];
+    ids.forEach(function (id) { out[id] = []; });
+    data.edges.forEach(function (e) {
+      if (e.type !== "cites" || !inside.has(e.source) || !inside.has(e.target) || e.source === e.target) return;
+      out[e.source].push(e.target); edges.push(e);
+    });
+    var index = 0, stack = [], onStack = {}, order = {}, low = {}, comps = [], compOf = {};
+    function strong(v) {
+      order[v] = low[v] = index++; stack.push(v); onStack[v] = true;
+      out[v].forEach(function (w) {
+        if (order[w] == null) { strong(w); low[v] = Math.min(low[v], low[w]); }
+        else if (onStack[w]) low[v] = Math.min(low[v], order[w]);
+      });
+      if (low[v] === order[v]) {
+        var comp = [], w;
+        do { w = stack.pop(); onStack[w] = false; comp.push(w); compOf[w] = comps.length; } while (w !== v);
+        comps.push(comp);
+      }
+    }
+    ids.forEach(function (id) { if (order[id] == null) strong(id); });
+    var budget = CHAIN_PATH_BUDGET, exact = true;
+    var paths = comps.map(function (comp, c) {
+      if (comp.length === 1) return [[comp[0]]];
+      var list = [];
+      comp.forEach(function (start) {
+        (function extend(path, seen) {
+          list.push(path.slice());
+          if (--budget < 0) { exact = false; return; }
+          out[path[path.length - 1]].forEach(function (next) {
+            if (compOf[next] !== c || seen.has(next) || budget < 0) return;
+            seen.add(next); path.push(next); extend(path, seen); path.pop(); seen.delete(next);
+          });
+        }([start], new Set([start])));
+      });
+      return list;
+    });
+    var incoming = {};
+    ids.forEach(function (id) { incoming[id] = []; });
+    edges.forEach(function (e) { incoming[e.target].push(e.source); });
+    var startAt = {}, endAt = {}, post = {}, pre = {}, nextOf = {}, prevOf = {};
+    // Tarjan emits components sinks first: suffix lengths in that order, prefixes in reverse.
+    comps.forEach(function (comp, c) {
+      comp.forEach(function (t) {
+        post[t] = 0; nextOf[t] = null;
+        out[t].forEach(function (w) {
+          if (compOf[w] !== c && startAt[w].length > post[t]) { post[t] = startAt[w].length; nextOf[t] = w; }
+        });
+      });
+      paths[c].forEach(function (p) {
+        var s = p[0], value = p.length + post[p[p.length - 1]];
+        if (!startAt[s] || value > startAt[s].length) startAt[s] = { length: value, path: p };
+      });
+    });
+    for (var c = comps.length - 1; c >= 0; c--) {
+      comps[c].forEach(function (r) {
+        pre[r] = 0; prevOf[r] = null;
+        incoming[r].forEach(function (p) {
+          if (compOf[p] !== c && endAt[p].length > pre[r]) { pre[r] = endAt[p].length; prevOf[r] = p; }
+        });
+      });
+      paths[c].forEach(function (p) {
+        var t = p[p.length - 1], value = pre[p[0]] + p.length;
+        if (!endAt[t] || value > endAt[t].length) endAt[t] = { length: value, path: p };
+      });
+    }
+    var nodeBest = {}, edgeBest = new Map(), internalBest = {}, maxWorks = 0, bestPath = null;
+    paths.forEach(function (list) {
+      list.forEach(function (p) {
+        var value = pre[p[0]] + p.length + post[p[p.length - 1]];
+        p.forEach(function (id, i) {
+          if (!(nodeBest[id] >= value)) nodeBest[id] = value;
+          if (i) {
+            var key = p[i - 1] + "\u0000" + id;
+            if (!(internalBest[key] >= value)) internalBest[key] = value;
+          }
+        });
+        if (value > maxWorks) { maxWorks = value; bestPath = p; }
+      });
+    });
+    edges.forEach(function (e) {
+      edgeBest.set(e, compOf[e.source] === compOf[e.target] ?
+        internalBest[e.source + "\u0000" + e.target] || 0 :
+        endAt[e.source].length + startAt[e.target].length);
+    });
+    var chain = [];
+    if (bestPath) {
+      var head = [], node = prevOf[bestPath[0]];
+      while (node) {
+        var piece = endAt[node].path;
+        head = piece.concat(head);
+        node = prevOf[piece[0]];
+      }
+      chain = head.concat(bestPath);
+      node = nextOf[bestPath[bestPath.length - 1]];
+      while (node) {
+        var forward = startAt[node].path;
+        chain = chain.concat(forward);
+        node = nextOf[forward[forward.length - 1]];
+      }
+    }
+    return { maxWorks: maxWorks, nodeBest: nodeBest, edgeBest: edgeBest, longestChain: chain,
+      exact: exact, cycles: comps.filter(function (comp) { return comp.length > 1; }).length };
+  }
+
+  // Citation edges and sources lying on at least one chain of minWorks works or more.
+  // Every edge on a longer chain also lies on a sub-chain of exactly minWorks works.
+  function chainsOfLength(lengths, minWorks) {
+    var edges = [], sourceIds = new Set();
+    lengths.edgeBest.forEach(function (best, edge) {
+      if (best < minWorks) return;
+      edges.push(edge); sourceIds.add(edge.source); sourceIds.add(edge.target);
+    });
+    return { edges: edges, sourceIds: sourceIds };
+  }
+
   function page(items, pageNumber, perPage) {
     var pages = Math.max(1, Math.ceil(items.length / perPage));
     var current = Math.min(pages, Math.max(1, pageNumber || 1));
@@ -288,6 +413,8 @@
     geodesic: geodesic,
     citationChain: citationChain,
     selectedCitations: selectedCitations,
+    citationChainLengths: citationChainLengths,
+    chainsOfLength: chainsOfLength,
     page: page
   };
 }));

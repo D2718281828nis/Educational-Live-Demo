@@ -740,6 +740,12 @@ tr.p3-dis td { background: color-mix(in srgb, var(--series-2) 12%, transparent);
 .lg-line { display: inline-block; width: 22px; height: 0; border-top: 2px solid var(--axis); }
 .lg-line.citation { border-top-color: var(--series-2); border-top-style: dashed; }
 .lg-selection-summary { min-height: 2.8em; margin: 4px 0 0; color: var(--ink-2); font-size: 13px; }
+.lg-chain-ctl input[type="range"] { width: 100%; min-width: 160px; accent-color: var(--series-2); }
+.lg-chain-summary { margin: 6px 0 0; padding: 8px 10px; border-left: 3px solid var(--series-2); color: var(--ink-2); font-size: 13px; }
+.lg-chain-summary p { margin: 0 0 4px; }
+.lg-chain-summary summary { cursor: pointer; }
+.lg-chain-list { margin: 6px 0 0; padding-left: 2.2em; columns: 2 220px; column-gap: 18px; }
+.lg-chain-list li { break-inside: avoid; }
 .lg-details { min-width: 0; max-height: 735px; overflow-y: auto; overflow-wrap: anywhere; scrollbar-gutter: stable; }
 .lg-details h3 { position: sticky; top: -16px; z-index: 1; margin: -4px -4px 8px; padding: 4px; background: var(--surface); }
 .lg-details h4 { margin: 10px 0 3px; font-size: 14px; }

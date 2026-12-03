@@ -779,7 +779,7 @@
       row(L("kσ on the raw series (where = E)", "kσ по сырому ряду (где = E)") + " (k = " + fmt(state.spec.sigmaK, 1) + ", r = " + state.spec.sigmaR + ")", a.raw, F.s3 + "/" + F.n) + "</tbody>";
     var dG = (top(a.st) - top(a.em)) / n;
     html += '<tfoot><tr><td colspan="5"><b>Δ<sub>G</sub> = ' + fmt(top(a.st) / n) + " − " + fmt(top(a.em) / n) + " = " + fmt(dG) + "</b> · " +
-      (Math.abs(dG) < 0.05 ? L("the graph adds nothing to “where” here: peak and latency decide (as in the dissertation)", "граф здесь ничего не добавляет к «где»: решают пик и латентность (как в диссертации)") : "") +
+      (Math.abs(dG) < 0.05 ? L("the graph adds nothing to “where” here: peak and latency decide (as in My Research Work)", "граф здесь ничего не добавляет к «где»: решают пик и латентность (как в моей научной работе)") : "") +
       " · " + L("seeds 1001–1020", "затравки 1001–1020") +
       (mc.key !== settingsKey() ? ' · <span class="od-stale">' + L("settings changed since the run — press again", "настройки изменились после запуска — запустите снова") + "</span>" : "") + "</td></tr></tfoot>";
     box.innerHTML = html;

@@ -190,6 +190,43 @@ check("direct citation layer direction and paging stay bounded", function () {
   var page = C.page(details[longest.id].references, 1, 20);
   assert.strictEqual(page.items.length, 20); assert(page.pages > 20);
 });
+check("longest citation chain is exact: brute force on random cyclic graphs and 35 works on the data", function () {
+  var seed = 7;
+  function rand() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+  for (var trial = 0; trial < 300; trial++) {
+    var n = 3 + Math.floor(rand() * 7), nodes = [], edges = [], seen = {};
+    for (var i = 0; i < n; i++) nodes.push({ id: "n" + i, type: "bibliography_source" });
+    for (var k = 0; k < n * 2; k++) {
+      var a = Math.floor(rand() * n), b = Math.floor(rand() * n);
+      if (a === b || seen[a + "-" + b]) continue;
+      seen[a + "-" + b] = true; edges.push({ source: "n" + a, target: "n" + b, type: "cites" });
+    }
+    var g = { nodes: nodes, edges: edges, nodeMap: new Map(nodes.map(function (x) { return [x.id, x]; })) };
+    var best = 0, edgeBest = new Map(edges.map(function (e) { return [e, 0]; }));
+    (function () {
+      function go(path, used, via) {
+        best = Math.max(best, path.length);
+        via.forEach(function (e) { edgeBest.set(e, Math.max(edgeBest.get(e), path.length)); });
+        edges.forEach(function (e) {
+          if (e.source !== path[path.length - 1] || used.has(e.target)) return;
+          used.add(e.target); go(path.concat(e.target), used, via.concat(e)); used.delete(e.target);
+        });
+      }
+      nodes.forEach(function (x) { go([x.id], new Set([x.id]), []); });
+    }());
+    var result = C.citationChainLengths(g);
+    assert.strictEqual(result.maxWorks, best);
+    edges.forEach(function (e) { assert.strictEqual(result.edgeBest.get(e), edgeBest.get(e)); });
+    var chain = result.longestChain;
+    assert.strictEqual(chain.length, best); assert.strictEqual(new Set(chain).size, chain.length);
+    for (var j = 1; j < chain.length; j++) assert(edges.some(function (e) { return e.source === chain[j - 1] && e.target === chain[j]; }));
+  }
+  var lengths = C.citationChainLengths(data, sourceIds);
+  assert(lengths.exact); assert.strictEqual(lengths.maxWorks, 35); assert.strictEqual(lengths.longestChain.length, 35);
+  assert.strictEqual(C.chainsOfLength(lengths, 2).edges.length, citations.length);
+  var top = C.chainsOfLength(lengths, 35);
+  assert(top.edges.length >= 34 && lengths.longestChain.every(function (id) { return top.sourceIds.has(id); }));
+});
 check("HTML uses relative JSON paths and both language entry points retain the section", function () {
   var html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   var ru = fs.readFileSync(path.join(root, "ru", "index.html"), "utf8");
@@ -199,6 +236,8 @@ check("HTML uses relative JSON paths and both language entry points retain the s
   assert(html.indexOf('lang="ru">Научная проблема и граф литературы') >= 0);
   assert(html.indexOf('value="chain"') >= 0);
   assert(ru.indexOf('../?lang=ru') >= 0);
+  assert(html.indexOf('id="lg-longest"') >= 0 && html.indexOf('id="lg-chain-length"') >= 0);
+  assert(!/dissertation|диссертац|Doctor of Sciences/i.test(html.replace(/DoctorDisser/g, "")), "page text must not mention the dissertation or degree");
 });
 
 console.log(failures ? failures + " of " + checks + " literature checks failed" : "all " + checks + " literature checks passed");

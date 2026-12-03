@@ -163,6 +163,34 @@ async function test(name, fn) {
     assert.strictEqual(await page.locator("#lg-citation-count").textContent(), "0 / 1513");
     await page.locator("#lg-citations").check(); await page.locator("#lg-direction").selectOption("all");
   });
+  await test("longest citation chains checkbox and slider filter chains by length", async function () {
+    var lengths = C.citationChainLengths(graph);
+    await page.locator("#lg-reset").click();
+    assert(await page.locator("#lg-chain-wrap").isHidden());
+    await page.locator("#lg-longest").check();
+    assert(await page.locator("#lg-chain-wrap").isVisible());
+    assert.strictEqual(await page.locator("#lg-chain-length").getAttribute("max"), String(lengths.maxWorks));
+    assert.strictEqual(await page.locator("#lg-chain-length").inputValue(), String(lengths.maxWorks));
+    var top = C.chainsOfLength(lengths, lengths.maxWorks);
+    assert.strictEqual(await page.locator("#lg-citation-count").textContent(), top.edges.length + " / 1513");
+    assert((await page.locator("#lg-chain-summary").textContent()).indexOf(lengths.maxWorks + " works") >= 0);
+    assert.strictEqual(await page.locator("#lg-chain-summary .lg-chain-list li").count(), lengths.maxWorks);
+    await page.locator("#lg-chain-length").fill("20");
+    var mid = C.chainsOfLength(lengths, 20);
+    assert.strictEqual(await page.locator("#lg-chain-value").textContent(), "20");
+    assert.strictEqual(await page.locator("#lg-citation-count").textContent(), mid.edges.length + " / 1513");
+    await page.locator("#lg-position").selectOption("P3");
+    var p3 = C.citationChainLengths(graph, new Set(C.filterSources(graph, { query: "", position: "P3", entryType: "all", abstract: "all", yearMin: "", yearMax: "" }).map(function (n) { return n.id; })));
+    assert.strictEqual(await page.locator("#lg-chain-length").getAttribute("max"), String(Math.max(2, p3.maxWorks)));
+    await page.locator("#lg-position").selectOption("all");
+    await page.locator("#lg-chain-summary summary").click();
+    await page.locator("#lg-chain-summary .lg-chain-list button").first().click();
+    assert.strictEqual(await page.locator("#lg-node-select").inputValue(), lengths.longestChain[0]);
+    await page.locator("#lg-reset").click();
+    assert(!(await page.locator("#lg-longest").isChecked()));
+    assert(await page.locator("#lg-chain-summary").isHidden());
+    assert.strictEqual(await page.locator("#lg-citation-count").textContent(), "1513 / 1513");
+  });
   await test("source card lazily loads full abstract/references, pages them and opens DOI", async function () {
     await page.locator("#lg-node-select").selectOption(sample.id);
     await page.waitForFunction(function (id) {

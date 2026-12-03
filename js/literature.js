@@ -18,7 +18,8 @@
     scale: 1, panX: 0, panY: 0, width: 0, height: 0, dpr: 1, screenPositions: {},
     selectedId: null, hoverId: null, drag: null, frame: 0, generation: 0,
     forceRunning: false, forceFrame: 0, forceTick: 0, details: null, detailsPromise: null,
-    detailToken: 0, pages: { outgoing: 1, incoming: 1 }, citationEdges: []
+    detailToken: 0, pages: { outgoing: 1, incoming: 1 }, citationEdges: [],
+    chainLengths: null, chainView: null
   };
 
   function byId(id) { return document.getElementById(id); }
@@ -79,6 +80,54 @@
     canvas.dataset.authorWorks = String(state.visibleSources.filter(C.isAuthorWork).length);
     canvas.dataset.terminalSources = String(state.visibleSources.filter(C.isTerminalSource).length);
     canvas.dataset.selected = state.selectedId || "";
+    canvas.dataset.chainMax = state.chainLengths ? String(state.chainLengths.maxWorks) : "";
+    canvas.dataset.chainLength = state.chainView ? byId("lg-chain-length").value : "";
+  }
+  function longestMode() { return byId("lg-longest").checked; }
+  // Restrict the filtered sources to those on citation chains of at least N works.
+  function applyChainFilter(filtered) {
+    var wrap = byId("lg-chain-wrap"), slider = byId("lg-chain-length");
+    if (!longestMode()) {
+      state.chainLengths = null; state.chainView = null; wrap.hidden = true;
+      return filtered;
+    }
+    var previousMax = state.chainLengths ? state.chainLengths.maxWorks : null;
+    state.chainLengths = C.citationChainLengths(state.data, new Set(filtered.map(function (n) { return n.id; })));
+    var max = Math.max(2, state.chainLengths.maxWorks);
+    var wasAtMax = previousMax == null || +slider.value >= previousMax;
+    slider.max = String(max);
+    slider.value = String(wasAtMax ? max : Math.min(max, Math.max(2, +slider.value)));
+    slider.disabled = state.chainLengths.maxWorks < 2;
+    byId("lg-chain-value").textContent = state.chainLengths.maxWorks < 2 ? "—" : slider.value;
+    wrap.hidden = false;
+    state.chainView = C.chainsOfLength(state.chainLengths, +slider.value);
+    return filtered.filter(function (node) { return state.chainView.sourceIds.has(node.id); });
+  }
+  function chainNodeButton(id) {
+    var node = state.data.nodeMap.get(id);
+    return '<button type="button" class="lg-ref-internal" data-lg-node="' + esc(id) + '">' + esc(shortLabel(node)) + '</button>';
+  }
+  function updateChainSummary() {
+    var box = byId("lg-chain-summary");
+    if (!state.chainView) { box.hidden = true; box.innerHTML = ""; return; }
+    var lengths = state.chainLengths, n = +byId("lg-chain-length").value;
+    box.hidden = false;
+    if (lengths.maxWorks < 2) {
+      box.innerHTML = '<p>' + esc(t("The current filters leave no internal citations, so there is no citation chain.",
+        "При текущих фильтрах внутренних цитирований нет, поэтому цепочек цитирований нет.")) + '</p>';
+      return;
+    }
+    var html = '<p><b>' + esc(t("Longest citation chain: ", "Самая длинная цепочка цитирований: ")) + lengths.maxWorks +
+      esc(t(" works (", " работ (")) + (lengths.maxWorks - 1) + esc(t(" citation links).", " звеньев цитирования).")) + '</b> ' +
+      esc(t("Shown: ", "Показано: ") + state.chainView.sourceIds.size + t(" works and ", " работ и ") + state.chainView.edges.length +
+        t(" citation links on chains of at least ", " звеньев цитирования на цепочках длиной не менее ") + n +
+        t(" works. A chain is A cites B cites C …; no work repeats. Every link of a longer chain also lies on a sub-chain of exactly ", " работ. Цепочка: A цитирует B, B цитирует C …; работы не повторяются. Каждое звено более длинной цепочки лежит и на её подцепочке ровно из ") +
+        n + t(" works.", " работ.")) + (lengths.exact ? "" : ' <span class="lg-missing">' +
+        esc(t("The search budget was exceeded; lengths are lower bounds.", "Превышен лимит перебора; длины являются нижними оценками.")) + '</span>') + '</p>';
+    html += '<details><summary>' + esc(t("One longest chain (" + lengths.maxWorks + " works), citing → cited",
+      "Одна из самых длинных цепочек (" + lengths.maxWorks + " работ), цитирующая → цитируемая")) + '</summary><ol class="lg-chain-list">' +
+      lengths.longestChain.map(function (id) { return '<li>' + chainNodeButton(id) + '</li>'; }).join("") + '</ol></details>';
+    box.innerHTML = html;
   }
   function updateNodeOptions() {
     var select = byId("lg-node-select"), value = state.selectedId || "";
@@ -97,7 +146,7 @@
     if (select.value !== value) select.value = "";
   }
   function updateVisibleGraph() {
-    var chain = C.citationChain(state.data, state.selectedId);
+    var chain = state.chainView ? null : C.citationChain(state.data, state.selectedId);
     if (chain) {
       state.visibleIds = new Set(chain.nodeIds);
       state.visibleSources = C.sourceNodes(state.data).filter(function (node) {
@@ -116,7 +165,7 @@
   }
   function applyFilters() {
     if (!state.data) return;
-    state.visibleSources = C.filterSources(state.data, currentFilters()).sort(C.sourceCompare);
+    state.visibleSources = applyChainFilter(C.filterSources(state.data, currentFilters())).sort(C.sourceCompare);
     var selected = state.data.nodeMap.get(state.selectedId);
     if (selected && selected.type === "bibliography_source" && !state.visibleSources.some(function (node) {
       return node.id === state.selectedId;
@@ -129,9 +178,16 @@
     computeLayout(true);
     updateNodeOptions();
     updateSummary();
+    updateChainSummary();
     updateCounters();
   }
   function updateCitationEdges() {
+    if (state.chainView) {
+      state.citationEdges = byId("lg-citations").checked ? state.chainView.edges.filter(function (e) {
+        return state.visibleIds.has(e.source) && state.visibleIds.has(e.target);
+      }) : [];
+      return;
+    }
     state.citationEdges = C.selectedCitations(state.data, state.visibleIds,
       byId("lg-citations").checked, byId("lg-direction").value, state.selectedId);
   }
@@ -140,7 +196,9 @@
     stopForce();
     state.generation += 1;
     if (!state.data) return;
-    var layoutIds = new Set(state.data.nodes.map(function (node) { return node.id; }));
+    // Chain mode lays out only the chain works, so a long chain is not squeezed among all 373 sources.
+    var layoutIds = state.chainView ? new Set(state.visibleIds) :
+      new Set(state.data.nodes.map(function (node) { return node.id; }));
     if (state.mode === "hyper") {
       var hyper = C.hyperbolicLayout(state.data, layoutIds);
       state.hyperBase = hyper.positions;
@@ -419,7 +477,7 @@
     var node = state.data.nodeMap.get(id);
     var meta = node.type === "bibliography_source" ?
       esc((node.authors.join("; ") || t("Authors unavailable", "Авторы недоступны")) + (node.year ? " · " + node.year : "")) :
-      esc(t("Dissertation hierarchy", "Иерархия диссертации"));
+      esc(t("Hierarchy of My Research Work", "Иерархия моей научной работы"));
     var citations = node.type === "bibliography_source" ? '<div class="lg-tip-meta">' +
       esc(t("Cited in the collection: ", "Цитируется в коллекции: ") + node.internal_incoming_count +
         t(" · outgoing internal citations: ", " · исходящих внутренних цитирований: ") + node.internal_outgoing_count) + '</div>' : "";
@@ -531,9 +589,9 @@
     if (node.type !== "bibliography_source") {
       var labels = {
         scientific_problem: t("Research problem", "Научная проблема"),
-        dissertation_position: t("Dissertation Position", "Положение диссертации"),
-        dissertation_task: t("Dissertation task", "Задача диссертации"),
-        dissertation_method: t("Dissertation method", "Метод диссертации")
+        dissertation_position: t("Position of My Research Work", "Положение моей научной работы"),
+        dissertation_task: t("Task of My Research Work", "Задача моей научной работы"),
+        dissertation_method: t("Method of My Research Work", "Метод моей научной работы")
       };
       detailsBody.innerHTML = '<p class="lg-detail-title">' + esc(node.title) + '</p><p class="lg-detail-meta">' + esc(node.id) + ' · ' +
         esc(labels[node.type] || node.type) + '</p>';
@@ -573,7 +631,12 @@
     if (!state.data || !state.data.nodeMap.has(id)) return;
     if (reveal && !state.visibleIds.has(id)) {
       clearFilters();
-      state.visibleSources = C.filterSources(state.data, currentFilters()).sort(C.sourceCompare);
+      state.visibleSources = applyChainFilter(C.filterSources(state.data, currentFilters())).sort(C.sourceCompare);
+      if (state.chainView && !state.chainView.sourceIds.has(id)) {
+        byId("lg-longest").checked = false;
+        state.visibleSources = applyChainFilter(C.filterSources(state.data, currentFilters())).sort(C.sourceCompare);
+      }
+      updateChainSummary();
     }
     state.selectedId = id;
     state.pages = { outgoing: 1, incoming: 1 };
@@ -617,6 +680,12 @@
     });
     byId("lg-citations").addEventListener("change", function () { updateCitationEdges(); updateCounters(); requestDraw(); });
     byId("lg-direction").addEventListener("change", applyFilters);
+    byId("lg-longest").addEventListener("change", applyFilters);
+    byId("lg-chain-length").addEventListener("input", applyFilters);
+    byId("lg-chain-summary").addEventListener("click", function (event) {
+      var nodeButton = event.target.closest("[data-lg-node]");
+      if (nodeButton) selectNode(nodeButton.dataset.lgNode, true);
+    });
     byId("lg-force-toggle").addEventListener("click", function () { if (state.forceRunning) stopForce(); else startForce(); });
     byId("lg-zoom-in").addEventListener("click", function () { zoom(1.25); });
     byId("lg-zoom-out").addEventListener("click", function () { zoom(0.8); });
@@ -626,6 +695,7 @@
       clearFilters();
       byId("lg-citations").checked = true;
       byId("lg-direction").value = "all";
+      byId("lg-longest").checked = false;
       hideTooltip(); applyFilters(); renderDetails();
     });
     byId("lg-node-select").addEventListener("change", function () { if (this.value) selectNode(this.value); });
@@ -696,7 +766,7 @@
     });
     document.addEventListener("eld:lang", function () {
       section.querySelectorAll("option[data-en]").forEach(function (option) { option.textContent = option.dataset[language()]; });
-      updateSummary(); renderDetails(); requestDraw();
+      updateSummary(); updateChainSummary(); renderDetails(); requestDraw();
     });
     var observer = new MutationObserver(function () { requestDraw(); });
     observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
