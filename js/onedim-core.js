@@ -794,7 +794,7 @@
     coloredNoise: coloredNoise, envelope: envelope, arrivals: arrivals, simulate: simulate, dfa: dfa,
     periodogram: periodogram, spectralNodes: spectralNodes, morletEnvelope: morletEnvelope, harmonicFit: harmonicFit,
     structuralGraph: structuralGraph, metric: metric, doublyResolving: doublyResolving, compareEdges: compareEdges,
-    innovationGraph: innovationGraph, functionalGraph: functionalGraph, arrivalFit: arrivalFit, robustZ: robustZ, gpdPdf: gpdPdf, potDetect: potDetect, arl: arl,
+    innovationGraph: innovationGraph, functionalGraph: functionalGraph, arrivalFit: arrivalFit, robustZ: robustZ, gpdFit: gpdFit, gpdPdf: gpdPdf, potDetect: potDetect, arl: arl,
     threeSigma: threeSigma, gaussTail2: gaussTail2, firstRun: firstRun, countRuns: countRuns, detectND: detectND, rankSources: rankSources, channelOnsets: channelOnsets, firstToCross: firstToCross,
     pipeline: pipeline, stationarity: stationarity, hashSeries: hashSeries, mcJobs: mcJobs, mcNew: mcNew, mcAdd: mcAdd, specGrid: specGrid
   };
