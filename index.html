@@ -18,6 +18,7 @@
     if (theme === "light" || theme === "dark") document.documentElement.setAttribute("data-theme", theme);
   })();
 </script>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
 </head>
 <body>
 
@@ -27,6 +28,7 @@
     <a href="#s1"><b>1</b><span lang="en">My Research Work</span><span lang="ru">Моя научная работа</span></a>
     <a href="#literature"><b>L</b><span lang="en">Literature graph</span><span lang="ru">Граф литературы</span></a>
     <a href="#s2"><b>2</b><span lang="en">Task · methods</span><span lang="ru">Постановка · методы</span></a>
+    <a href="#math"><b>Σ</b><span lang="en">Math &amp; harness</span><span lang="ru">Математика и средства</span></a>
     <a href="#s3"><b>3</b><span lang="en">One sensor</span><span lang="ru">Один датчик</span></a>
     <a href="#p2"><b>4</b><span lang="en">Position 2 · graph</span><span lang="ru">Положение 2 · граф</span></a>
     <a href="#p3"><b>5</b><span lang="en">Position 3 · agents</span><span lang="ru">Положение 3 · агенты</span></a>
@@ -383,63 +385,63 @@
   <p class="rv-lede" lang="ru">М1–М5 сформулированы как утверждения и доказаны в тексте моей научной работы (главы 3, 4, 6); М2, М3 и М5 — вспомогательные, на защиту не выносятся. М6–М9 — предлагаемые методы с программной опорой в репозиториях.</p>
   <div class="rv-methods">
       <article class="rv-card">
-        <div class="rv-top"><span class="rv-code">M1</span><span class="rv-st proved"><span lang="en">proved, St. 3.1</span><span lang="ru">доказано, утв. 3.1</span></span></div>
+        <div class="rv-top"><span class="rv-code">M1</span><a class="mh-jump" href="#math-M1"><span lang="en">interactive ↓ Σ.1</span><span lang="ru">интерактивно ↓ Σ.1</span></a><span class="rv-st proved"><span lang="en">proved, St. 3.1</span><span lang="ru">доказано, утв. 3.1</span></span></div>
         <h4><span lang="en">False-alarm length and alarm delay</span><span lang="ru">Длина фона до ложной тревоги и смещение тревоги</span></h4>
         <div class="rv-f">ARL₀ = μ<sub>r</sub>(1 − γ) = Σ<sub>j≤r</sub> (1 − γ)<sup>−j</sup></div>
         <p><span lang="en">How rarely a stable process raises a false alarm, and how late a run of r exceedances confirms a real one.</span><span lang="ru">Как редко стабильный процесс даёт ложную тревогу и насколько поздно серия из r превышений подтверждает настоящую.</span></p>
         <div class="rv-where"><span lang="en">shown in § 3, steps 4, 8, 10</span><span lang="ru">показано в § 3, шаги 4, 8, 10</span></div>
       </article>
       <article class="rv-card">
-        <div class="rv-top"><span class="rv-code">M2</span><span class="rv-st proved"><span lang="en">proved, Th. 6.1 · auxiliary</span><span lang="ru">доказано, теор. 6.1 · вспомог.</span></span></div>
+        <div class="rv-top"><span class="rv-code">M2</span><a class="mh-jump" href="#math-M2"><span lang="en">interactive ↓ Σ.2</span><span lang="ru">интерактивно ↓ Σ.2</span></a><span class="rv-st proved"><span lang="en">proved, Th. 6.1 · auxiliary</span><span lang="ru">доказано, теор. 6.1 · вспомог.</span></span></div>
         <h4><span lang="en">Identifiability of the source</span><span lang="ru">Идентифицируемость источника</span></h4>
         <div class="rv-f"><span lang="en">O doubly resolves V ⇔ s* is unique</span><span lang="ru">O дважды разрешает V ⇔ s* единственен</span></div>
         <p><span lang="en">From arrival times the source is unique only if the observed set doubly resolves the graph. One sensor never does.</span><span lang="ru">По временам прихода источник единственен, только если наблюдаемое множество дважды разрешает граф. Один датчик — никогда.</span></p>
         <div class="rv-where"><span lang="en">shown in § 3, steps 4, 5, 9</span><span lang="ru">показано в § 3, шаги 4, 5, 9</span></div>
       </article>
       <article class="rv-card rv-dim">
-        <div class="rv-top"><span class="rv-code">M3</span><span class="rv-st proved"><span lang="en">proved, St. 4.1–4.2 · auxiliary</span><span lang="ru">доказано, утв. 4.1–4.2 · вспомог.</span></span></div>
+        <div class="rv-top"><span class="rv-code">M3</span><a class="mh-jump" href="#math-M3"><span lang="en">interactive ↓ Σ.3</span><span lang="ru">интерактивно ↓ Σ.3</span></a><span class="rv-st proved"><span lang="en">proved, St. 4.1–4.2 · auxiliary</span><span lang="ru">доказано, утв. 4.1–4.2 · вспомог.</span></span></div>
         <h4><span lang="en">Inflation without grouping</span><span lang="ru">Завышение без группировки</span></h4>
         <div class="rv-f">Δ = (1 − K<sup>−(m−1)</sup>)(h − a₀)</div>
         <p><span lang="en">Splitting nodes of one physical group between train and test overstates quality by Δ.</span><span lang="ru">Разбиение узлов одной физической группы между обучением и проверкой завышает качество на Δ.</span></p>
         <div class="rv-where"><span lang="en">not shown in § 3</span><span lang="ru">в § 3 не показано</span></div>
       </article>
       <article class="rv-card">
-        <div class="rv-top"><span class="rv-code">M4</span><span class="rv-st proved"><span lang="en">proved, St. 4.3</span><span lang="ru">доказано, утв. 4.3</span></span></div>
+        <div class="rv-top"><span class="rv-code">M4</span><a class="mh-jump" href="#math-M4"><span lang="en">interactive ↓ Σ.4</span><span lang="ru">интерактивно ↓ Σ.4</span></a><span class="rv-st proved"><span lang="en">proved, St. 4.3</span><span lang="ru">доказано, утв. 4.3</span></span></div>
         <h4><span lang="en">Value of the graph</span><span lang="ru">Ценность графа</span></h4>
         <div class="rv-f">Δ<sub>G</sub> = M(f(X, A)) − M(f(X, ∅))</div>
         <p><span lang="en">The graph counts only if it beats the empty graph on every seed and by the Nadeau–Bengio test.</span><span lang="ru">Граф ценен, только если превосходит пустой граф на каждой затравке и по критерию Надо — Бенжио.</span></p>
         <div class="rv-where"><span lang="en">shown in § 3, steps 7, 11</span><span lang="ru">показано в § 3, шаги 7, 11</span></div>
       </article>
       <article class="rv-card">
-        <div class="rv-top"><span class="rv-code">M5</span><span class="rv-st proved"><span lang="en">proved, St. 6.2 · auxiliary</span><span lang="ru">доказано, утв. 6.2 · вспомог.</span></span></div>
+        <div class="rv-top"><span class="rv-code">M5</span><a class="mh-jump" href="#math-M5"><span lang="en">interactive ↓ Σ.5</span><span lang="ru">интерактивно ↓ Σ.5</span></a><span class="rv-st proved"><span lang="en">proved, St. 6.2 · auxiliary</span><span lang="ru">доказано, утв. 6.2 · вспомог.</span></span></div>
         <h4><span lang="en">Estimates are not merged</span><span lang="ru">Оценки не сводятся</span></h4>
         <div class="rv-f">P(Ŝ<sub>i</sub> = Ŝ<sub>j</sub>) = ½ + 2(a<sub>i</sub> − ½)(a<sub>j</sub> − ½)</div>
         <p><span lang="en">Independent estimates are merged only when they agree often enough; otherwise they are kept side by side.</span><span lang="ru">Независимые оценки сливаются, только если достаточно часто согласны; иначе сохраняются рядом.</span></p>
         <div class="rv-where"><span lang="en">shown in § 3, step 9</span><span lang="ru">показано в § 3, шаг 9</span></div>
       </article>
       <article class="rv-card">
-        <div class="rv-top"><span class="rv-code">M6</span><span class="rv-st proposed"><span lang="en">proposed</span><span lang="ru">предложено</span></span></div>
+        <div class="rv-top"><span class="rv-code">M6</span><a class="mh-jump" href="#math-M6"><span lang="en">interactive ↓ Σ.6</span><span lang="ru">интерактивно ↓ Σ.6</span></a><span class="rv-st proposed"><span lang="en">proposed</span><span lang="ru">предложено</span></span></div>
         <h4><span lang="en">Numerical fidelity of the text</span><span lang="ru">Числовая верность текста</span></h4>
         <div class="rv-f">∀a ∈ N(text) ∃e ∈ N(result): |a − e| ≤ ε</div>
         <p><span lang="en">A report may only repeat numbers that the computation produced.</span><span lang="ru">Отчёт может повторять только числа, полученные расчётом.</span></p>
         <div class="rv-where"><span lang="en">shown in § 3, step 12</span><span lang="ru">показано в § 3, шаг 12</span></div>
       </article>
       <article class="rv-card rv-dim">
-        <div class="rv-top"><span class="rv-code">M7</span><span class="rv-st proposed"><span lang="en">proposed</span><span lang="ru">предложено</span></span></div>
+        <div class="rv-top"><span class="rv-code">M7</span><a class="mh-jump" href="#math-M7"><span lang="en">interactive ↓ Σ.7</span><span lang="ru">интерактивно ↓ Σ.7</span></a><span class="rv-st proposed"><span lang="en">proposed</span><span lang="ru">предложено</span></span></div>
         <h4><span lang="en">Episode labelling</span><span lang="ru">Разметка эпизодов</span></h4>
         <div class="rv-f">manual · pseudo · abstained</div>
         <p><span lang="en">All episodes of a long record are labelled; pseudo-labels pre-train, quality is measured on manual labels only.</span><span lang="ru">Размечаются все эпизоды длинной записи; псевдометки — для предобучения, качество — только по ручной разметке.</span></p>
         <div class="rv-where"><span lang="en">not shown in § 3</span><span lang="ru">в § 3 не показано</span></div>
       </article>
       <article class="rv-card">
-        <div class="rv-top"><span class="rv-code">M8</span><span class="rv-st proposed"><span lang="en">proposed</span><span lang="ru">предложено</span></span></div>
+        <div class="rv-top"><span class="rv-code">M8</span><a class="mh-jump" href="#math-M8"><span lang="en">interactive ↓ Σ.8</span><span lang="ru">интерактивно ↓ Σ.8</span></a><span class="rv-st proposed"><span lang="en">proposed</span><span lang="ru">предложено</span></span></div>
         <h4><span lang="en">Graph under perturbation</span><span lang="ru">Граф под возмущением</span></h4>
         <div class="rv-f">M(G<sub>p</sub>), M(G̃ ~ CM(deg G))</div>
         <p><span lang="en">Change the graph (edges, method, data) and watch whether the answer changes: structure versus density.</span><span lang="ru">Измените граф (рёбра, метод, данные) и проследите, меняется ли ответ: структура против плотности.</span></p>
         <div class="rv-where"><span lang="en">shown in § 3, step 7</span><span lang="ru">показано в § 3, шаг 7</span></div>
       </article>
       <article class="rv-card">
-        <div class="rv-top"><span class="rv-code">M9</span><span class="rv-st proposed"><span lang="en">proposed</span><span lang="ru">предложено</span></span></div>
+        <div class="rv-top"><span class="rv-code">M9</span><a class="mh-jump" href="#math-M9"><span lang="en">interactive ↓ Σ.9</span><span lang="ru">интерактивно ↓ Σ.9</span></a><span class="rv-st proposed"><span lang="en">proposed</span><span lang="ru">предложено</span></span></div>
         <h4><span lang="en">Robustness to the specification</span><span lang="ru">Устойчивость к спецификации</span></h4>
         <div class="rv-f">ℛ(c) = |Θ|<sup>−1</sup> Σ<sub>θ∈Θ</sub> 𝟙[c holds at θ]</div>
         <p><span lang="en">A conclusion is reported with the share of pre-set specifications under which it holds.</span><span lang="ru">Вывод сообщается вместе с долей заранее заданных спецификаций, при которых он верен.</span></p>
@@ -453,20 +455,20 @@
   <p class="rv-lede" lang="ru">Каждый обработчик переводит фон и словарь объекта в <b>гипотезу</b>, <b>проверку</b> и <b>manifest</b>:
     h<sub>θ</sub>: (X<sub>1:T<sub>b</sub></sub>, словарь) ↦ (𝓗, проверка, manifest), параметры θ фиксируются до расчёта.</p>
   <div class="rv-harness">
-    <div class="rv-h rv-band"><span class="rv-code">H7</span><span class="rv-hn"><span lang="en">orchestrator: plan → act → observe</span><span lang="ru">оркестратор: план → действие → наблюдение</span></span><span class="rv-hs">§3 · 4</span></div>
+    <div class="rv-h rv-band"><span class="rv-code">H7</span><a class="mh-jump" href="#math-H" data-handler="H7" aria-label="H7: interactive"><span lang="en">↓ Σ</span><span lang="ru">↓ Σ</span></a><span class="rv-hn"><span lang="en">orchestrator: plan → act → observe</span><span lang="ru">оркестратор: план → действие → наблюдение</span></span><span class="rv-hs">§3 · 4</span></div>
     <div class="rv-chain">
-      <div class="rv-h "><span class="rv-code">H0</span><span class="rv-hn"><span lang="en">input & representation</span><span lang="ru">вход и представление</span></span><span class="rv-hs">§3 · 2, 4–6</span></div>
-      <div class="rv-h "><span class="rv-code">H1</span><span class="rv-hn"><span lang="en">when: POT/GPD + r</span><span lang="ru">когда: POT/GPD + r</span></span><span class="rv-hs">§3 · 4, 8</span></div>
-      <div class="rv-h "><span class="rv-code">H2</span><span class="rv-hn"><span lang="en">graph hypotheses</span><span lang="ru">гипотезы графа</span></span><span class="rv-hs">§3 · 5, 7</span></div>
-      <div class="rv-h "><span class="rv-code">H3</span><span class="rv-hn"><span lang="en">where: ranking</span><span lang="ru">где: ранжирование</span></span><span class="rv-hs">§3 · 9</span></div>
-      <div class="rv-h "><span class="rv-code">H4</span><span class="rv-hn"><span lang="en">verification</span><span lang="ru">верификация</span></span><span class="rv-hs">§3 · 11</span></div>
-      <div class="rv-h "><span class="rv-code">H5</span><span class="rv-hn"><span lang="en">integration of layers</span><span lang="ru">интеграция слоёв</span></span><span class="rv-hs">—</span></div>
-      <div class="rv-h "><span class="rv-code">H9</span><span class="rv-hn"><span lang="en">reviewers, report</span><span lang="ru">рецензенты, отчёт</span></span><span class="rv-hs">§3 · 12</span></div>
-      <div class="rv-h "><span class="rv-code">H10</span><span class="rv-hn"><span lang="en">reproducibility, manifest</span><span lang="ru">воспроизводимость, manifest</span></span><span class="rv-hs">§3 · 12</span></div>
+      <div class="rv-h "><span class="rv-code">H0</span><a class="mh-jump" href="#math-H" data-handler="H0" aria-label="H0: interactive"><span lang="en">↓ Σ</span><span lang="ru">↓ Σ</span></a><span class="rv-hn"><span lang="en">input & representation</span><span lang="ru">вход и представление</span></span><span class="rv-hs">§3 · 2, 4–6</span></div>
+      <div class="rv-h "><span class="rv-code">H1</span><a class="mh-jump" href="#math-H1" data-handler="H1" aria-label="H1: interactive"><span lang="en">↓ Σ</span><span lang="ru">↓ Σ</span></a><span class="rv-hn"><span lang="en">when: POT/GPD + r</span><span lang="ru">когда: POT/GPD + r</span></span><span class="rv-hs">§3 · 4, 8</span></div>
+      <div class="rv-h "><span class="rv-code">H2</span><a class="mh-jump" href="#math-H" data-handler="H2" aria-label="H2: interactive"><span lang="en">↓ Σ</span><span lang="ru">↓ Σ</span></a><span class="rv-hn"><span lang="en">graph hypotheses</span><span lang="ru">гипотезы графа</span></span><span class="rv-hs">§3 · 5, 7</span></div>
+      <div class="rv-h "><span class="rv-code">H3</span><a class="mh-jump" href="#math-H" data-handler="H3" aria-label="H3: interactive"><span lang="en">↓ Σ</span><span lang="ru">↓ Σ</span></a><span class="rv-hn"><span lang="en">where: ranking</span><span lang="ru">где: ранжирование</span></span><span class="rv-hs">§3 · 9</span></div>
+      <div class="rv-h "><span class="rv-code">H4</span><a class="mh-jump" href="#math-H" data-handler="H4" aria-label="H4: interactive"><span lang="en">↓ Σ</span><span lang="ru">↓ Σ</span></a><span class="rv-hn"><span lang="en">verification</span><span lang="ru">верификация</span></span><span class="rv-hs">§3 · 11</span></div>
+      <div class="rv-h "><span class="rv-code">H5</span><a class="mh-jump" href="#math-H" data-handler="H5" aria-label="H5: interactive"><span lang="en">↓ Σ</span><span lang="ru">↓ Σ</span></a><span class="rv-hn"><span lang="en">integration of layers</span><span lang="ru">интеграция слоёв</span></span><span class="rv-hs">—</span></div>
+      <div class="rv-h "><span class="rv-code">H9</span><a class="mh-jump" href="#math-H" data-handler="H9" aria-label="H9: interactive"><span lang="en">↓ Σ</span><span lang="ru">↓ Σ</span></a><span class="rv-hn"><span lang="en">reviewers, report</span><span lang="ru">рецензенты, отчёт</span></span><span class="rv-hs">§3 · 12</span></div>
+      <div class="rv-h "><span class="rv-code">H10</span><a class="mh-jump" href="#math-H" data-handler="H10" aria-label="H10: interactive"><span lang="en">↓ Σ</span><span lang="ru">↓ Σ</span></a><span class="rv-hn"><span lang="en">reproducibility, manifest</span><span lang="ru">воспроизводимость, manifest</span></span><span class="rv-hs">§3 · 12</span></div>
     </div>
     <div class="rv-side">
-      <div class="rv-h rv-band"><span class="rv-code">H6</span><span class="rv-hn"><span lang="en">positive control: benchmarks with known t*, s* check H1–H4</span><span lang="ru">положительный контроль: эталоны с известными t*, s* проверяют H1–H4</span></span><span class="rv-hs">§3 · 1, 11</span></div>
-      <div class="rv-h rv-band"><span class="rv-code">H8</span><span class="rv-hn"><span lang="en">episode labelling → H3</span><span lang="ru">разметка эпизодов → H3</span></span><span class="rv-hs">—</span></div>
+      <div class="rv-h rv-band"><span class="rv-code">H6</span><a class="mh-jump" href="#math-H" data-handler="H6" aria-label="H6: interactive"><span lang="en">↓ Σ</span><span lang="ru">↓ Σ</span></a><span class="rv-hn"><span lang="en">positive control: benchmarks with known t*, s* check H1–H4</span><span lang="ru">положительный контроль: эталоны с известными t*, s* проверяют H1–H4</span></span><span class="rv-hs">§3 · 1, 11</span></div>
+      <div class="rv-h rv-band"><span class="rv-code">H8</span><a class="mh-jump" href="#math-H" data-handler="H8" aria-label="H8: interactive"><span lang="en">↓ Σ</span><span lang="ru">↓ Σ</span></a><span class="rv-hn"><span lang="en">episode labelling → H3</span><span lang="ru">разметка эпизодов → H3</span></span><span class="rv-hs">—</span></div>
     </div>
   </div>
 
@@ -484,6 +486,454 @@
 </section>
 
 <!-- ============================================================== 3 ONE SENSOR (1-D → STRUCTURAL ANALYSIS → n-D) -->
+<!-- ============================================================== Σ MATH & HARNESS -->
+<section id="math">
+  <header class="sec-head">
+    <span class="num">Σ</span>
+    <div>
+      <h2><span lang="en">Math &amp; Harness: every method, formula and check</span><span lang="ru">Математика и средства: каждый метод, формула и проверка</span></h2>
+      <p lang="en">Each method M1–M9 and the harness H0–H10 of track 2.3.5 gets its formula, a plain explanation in the order
+        <i>what it is → symbols → meaning → cost → limitation</i>, a figure and a small lab. Move a slider and the result, the figure and the formula
+        with the current values change together. Numbers in the tables “Values in My Research Work” come from <code>docs/methods_and_harness.md</code>
+        with the repository tag (R1–R8); numbers produced by the labs are marked <b>toy example</b>.</p>
+      <p lang="ru">Для каждого метода М1–М9 и для конвейера обработчиков H0–H10 потока 2.3.5 — формула, объяснение в порядке
+        <i>что это → обозначения → смысл → цена → ограничение</i>, рисунок и небольшая лаборатория. Двигайте ползунок — вместе меняются результат, рисунок
+        и формула с текущими значениями. Числа в таблицах «Значения в работе» взяты из <code>docs/methods_and_harness.md</code> с меткой
+        репозитория (R1–R8); числа, которые считают лаборатории, помечены как <b>игрушечный пример</b>.</p>
+    </div>
+  </header>
+
+  <nav class="mh-menu" aria-label="Methods and handlers / Методы и обработчики">
+    <a href="#math-notation">§0</a>
+    <a href="#math-M1">M1</a><a href="#math-H1">H1</a><a href="#math-M2">M2</a><a href="#math-M3">M3</a><a href="#math-M4">M4</a>
+    <a href="#math-M5">M5</a><a href="#math-M6">M6</a><a href="#math-M7">M7</a><a href="#math-M8">M8</a><a href="#math-M9">M9</a>
+    <a href="#math-K">Σ.K</a><a href="#math-H">H0…H10</a>
+  </nav>
+
+  <!-- §0 notation -->
+  <div class="card mh-notation" id="math-notation">
+    <h3><span lang="en">§0 · The “when — where” task and notation</span><span lang="ru">§0 · Постановка «когда — где» и обозначения</span></h3>
+    <p lang="en"><b>Definition 2.18.1.</b> The system is an interaction graph <span class="mh-tex" data-tex="G=(V,E)"></span> with the shortest-path metric
+      <span class="mh-tex" data-tex="d(\cdot,\cdot)"></span>. Elements <span class="mh-tex" data-tex="O\subseteq V,\ \lvert O\rvert=p"></span> are observed as a series
+      <span class="mh-tex" data-tex="\mathbf X_t=(X_{t,o})_{o\in O},\ t=1,\dots,T"></span>. At time <span class="mh-tex" data-tex="t^{*}"></span> an extreme event starts in
+      <span class="mh-tex" data-tex="s^{*}\in V"></span> and spreads over <span class="mh-tex" data-tex="G"></span>. From the series, the background
+      <span class="mh-tex" data-tex="\{1,\dots,T_b\},\ T_b<t^{*}"></span>, and a hypothesis about the graph one estimates the moment <span class="mh-tex" data-tex="\hat t"></span>
+      and the source distribution <span class="mh-tex" data-tex="P(\hat s=v),\ v\in V"></span>.</p>
+    <p lang="ru"><b>Определение 2.18.1.</b> Система — граф взаимодействий <span class="mh-tex" data-tex="G=(V,E)"></span> с метрикой кратчайших путей
+      <span class="mh-tex" data-tex="d(\cdot,\cdot)"></span>. Наблюдаются элементы <span class="mh-tex" data-tex="O\subseteq V,\ \lvert O\rvert=p"></span>, рядом
+      <span class="mh-tex" data-tex="\mathbf X_t=(X_{t,o})_{o\in O},\ t=1,\dots,T"></span>. В момент <span class="mh-tex" data-tex="t^{*}"></span> в элементе
+      <span class="mh-tex" data-tex="s^{*}\in V"></span> зарождается экстремальное событие и распространяется по <span class="mh-tex" data-tex="G"></span>. По ряду, фону
+      <span class="mh-tex" data-tex="\{1,\dots,T_b\},\ T_b<t^{*}"></span>, и гипотезе о графе требуется оценить момент <span class="mh-tex" data-tex="\hat t"></span>
+      и распределение источника <span class="mh-tex" data-tex="P(\hat s=v),\ v\in V"></span>.</p>
+    <div class="table-scroll"><table class="mh-table" id="mh-notation-table">
+      <thead><tr><th><span lang="en">Symbol</span><span lang="ru">Символ</span></th><th><span lang="en">Meaning</span><span lang="ru">Смысл</span></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <label class="lg-check mh-hover-toggle"><input type="checkbox" id="mh-hover"> <span lang="en">Show symbols on hover: every formula of the section gets a tooltip with its symbols</span><span lang="ru">Показывать обозначения при наведении: у каждой формулы раздела появится подсказка с её символами</span></label>
+  </div>
+
+  <!-- ============ M1 -->
+  <article class="mh-card" id="math-M1" data-demo="M1">
+    <header class="mh-head">
+      <span class="mh-code">Σ.1 · M1</span><span class="rv-st proved"><span lang="en">proved, statement 2.18.1</span><span lang="ru">доказано, утв. 2.18.1</span></span>
+      <span class="mh-tags"><span lang="en">Position 1 · H1</span><span lang="ru">Положение 1 · H1</span></span>
+      <h3><span lang="en">Mean background length to a false alarm, and the alarm delay</span><span lang="ru">Средняя длина фона до ложной тревоги и смещение момента тревоги</span></h3>
+    </header>
+    <dl class="mh-explain">
+      <dt><span lang="en">What it is</span><span lang="ru">Что это</span></dt>
+      <dd><span lang="en">ARL₀ is the mean number of background observations, with no event, before the first false alarm.</span><span lang="ru">ARL₀ — среднее число наблюдений на фоне, то есть без события, до первой ложной тревоги.</span></dd>
+      <dt><span lang="en">Symbols</span><span lang="ru">Обозначения</span></dt>
+      <dd><span lang="en">γ is the quantile of the POT/GPD threshold: on the background each window exceeds the threshold with probability 1 − γ; r is the persistence rule: the alarm is raised only after r exceedances in a row; π₁ is the probability of an exceedance after the event starts.</span><span lang="ru">γ — квантиль порога POT/GPD; на фоне каждое окно превышает порог с вероятностью 1 − γ; r — правило устойчивости: тревога подаётся только после r превышений подряд; π₁ — вероятность превышения после начала события.</span></dd>
+      <dt><span lang="en">Meaning</span><span lang="ru">Смысл</span></dt>
+      <dd><span lang="en">The exact value is μ<sub>r</sub>(1 − γ); the last term dominates, so ARL₀ ≥ (1 − γ)<sup>−r</sup>. Every extra exceedance in the rule multiplies the time without false alarms by 1/(1 − γ).</span><span lang="ru">Точное значение — μ<sub>r</sub>(1 − γ). Последнее слагаемое главное, поэтому ARL₀ ≥ (1 − γ)<sup>−r</sup>. Каждое лишнее превышение в правиле умножает время без ложных тревог в 1/(1 − γ) раз.</span></dd>
+      <dt><span lang="en">Cost</span><span lang="ru">Цена</span></dt>
+      <dd><span lang="en">The onset estimate shifts by Σ(π₁<sup>−j</sup> − 1): at π₁ = 0.5 the shift is 1, 4 and 11 observations for r = 1, 2, 3.</span><span lang="ru">Оценка начала события сдвигается на Σ(π₁<sup>−j</sup> − 1): при π₁ = 0,5 сдвиг равен 1, 4 и 11 наблюдениям для r = 1, 2, 3.</span></dd>
+      <dt><span lang="en">Limitation</span><span lang="ru">Ограничение</span></dt>
+      <dd><span lang="en">The formula assumes independent exceedances. If exceedances come in clusters and the background is short, ARL₀ is smaller than computed, so the false-alarm rate is also measured on a segment known to be normal.</span><span lang="ru">Формула предполагает независимые превышения. Если превышения идут кластерами, а фон короткий, ARL₀ меньше расчётного. Поэтому частота ложных тревог дополнительно измеряется на заведомо нормальном участке.</span></dd>
+    </dl>
+    <div class="mh-formulas">
+      <div class="mh-tex mh-display" data-tex="\mu_r(\pi)=\sum_{j=1}^{r}\pi^{-j}=\frac{1-\pi^{r}}{(1-\pi)\,\pi^{r}}"></div>
+      <div class="mh-tex mh-display" data-tex="\mathrm{ARL}_0=\mu_r(1-\gamma)\geqslant(1-\gamma)^{-r},\qquad \mathbb E[\hat t-t^{*}]=\mu_r(\pi_1)-r=\sum_{j=1}^{r}(\pi_1^{-j}-1),\qquad \mathbb E[\tau_r-t^{*}]=\mu_r(\pi_1)-1"></div>
+      <div class="mh-tex mh-display" data-tex="\mathrm{ARL}_0\approx[\theta\,\pi_0\,P(L\geqslant r)]^{-1},\qquad \ln\mathrm{ARL}_0(\hat\pi_0)\approx\ln\mathrm{ARL}_0(\pi_0)-r\ln(1+\delta)"></div>
+      <p class="mh-note"><span lang="en">Toy extension used by the “dependent exceedances” checkbox (not a statement of the source): a Markov chain of the current run length, </span><span lang="ru">Игрушечное расширение для флажка «зависимые превышения» (не утверждение источника): марковская цепь текущей длины серии, </span><span class="mh-tex" data-tex="\mathrm{ARL}_0=\boldsymbol\alpha^{\top}(\mathbf I-\mathbf Q)^{-1}\mathbf 1"></span>.</p>
+    </div>
+    <div class="mh-lab" data-lab="M1"></div>
+    <div class="mh-ref">
+      <h4><span lang="en">Values in My Research Work</span><span lang="ru">Значения в работе</span></h4>
+      <div class="table-scroll"><table class="mh-table">
+        <tr><td><span lang="en">Onset bias at r = 1, 2, 3; π₁ = 0.5 / 0.8</span><span lang="ru">Смещение начала при r = 1, 2, 3; π₁ = 0,5 / 0,8</span></td><td><span lang="en">1; 4; 11 / 0.25; 0.81; 1.77 observations</span><span lang="ru">1; 4; 11 / 0,25; 0,81; 1,77 наблюдения</span></td><td>—</td></tr>
+        <tr><td><span lang="en">Brain: POT, γ = 0.999, r = 3, 1 s windows</span><span lang="ru">Мозг: POT, γ = 0,999, r = 3, окна 1 с</span></td><td><span lang="en">ARL₀ ≈ 10⁹ windows, about 30 years of background; 0 false alarms in 1.87 h</span><span lang="ru">ARL₀ ≈ 10⁹ окон, примерно 30 лет фона; 0 ложных тревог за 1,87 ч</span></td><td>R1</td></tr>
+        <tr><td><span lang="en">Engine: GEV on 10 block maxima, γ = 0.99, r = 2</span><span lang="ru">Двигатель: GEV по 10 блочным максимумам, γ = 0,99, r = 2</span></td><td><span lang="en">expected ≈ 0.1 false alarm per 100 engines, observed 8; POT with r = 3 — 0</span><span lang="ru">ожидалось ≈ 0,1 ложной тревоги на 100 двигателей, наблюдено 8; у POT с r = 3 — 0</span></td><td>R1</td></tr>
+        <tr><td><span lang="en">Benchmark: r = 1 versus r = 2</span><span lang="ru">Эталон: r = 1 против r = 2</span></td><td><span lang="en">alarm at sample 949 versus 959; at r = 2 the ring neighbour is named the source</span><span lang="ru">тревога на 949-м против 959-го отсчёта; при r = 2 источником назван сосед по кольцу</span></td><td>R4</td></tr>
+        <tr><td><span lang="en">Rule</span><span lang="ru">Правило</span></td><td><span lang="en">POT/GPD with r ≥ 3; a GEV check; the false-alarm rate is measured on a segment known to be normal</span><span lang="ru">POT/GPD с r ≥ 3; проверка по GEV; частота ложных тревог измеряется на заведомо нормальном участке</span></td><td>—</td></tr>
+      </table></div>
+      <p class="mh-note"><span lang="en">1.87 h of 1 s windows is 6 732 windows, far fewer than 10⁹: zero false alarms there agree with ARL₀ but cannot confirm it.</span><span lang="ru">1,87 ч окон по 1 с — это 6 732 окна, намного меньше 10⁹: ноль ложных тревог согласуется с ARL₀, но не подтверждает его.</span></p>
+    </div>
+    <p class="mh-take" data-take="M1"></p>
+  </article>
+
+  <!-- ============ H1 (threshold used by M1) -->
+  <article class="mh-card" id="math-H1" data-demo="H1">
+    <header class="mh-head">
+      <span class="mh-code">Σ.1b · H1</span><span class="rv-st proved"><span lang="en">handler “when”</span><span lang="ru">обработчик «когда»</span></span>
+      <span class="mh-tags"><span lang="en">guarantee M1, M9 · R3, R1</span><span lang="ru">гарантия М1, М9 · R3, R1</span></span>
+      <h3><span lang="en">The POT/GPD threshold that M1 uses</span><span lang="ru">Порог POT/GPD, которым пользуется М1</span></h3>
+    </header>
+    <dl class="mh-explain">
+      <dt><span lang="en">What it is</span><span lang="ru">Что это</span></dt>
+      <dd><span lang="en">The alarm threshold q<sub>EVT</sub> is fitted on the background only: excesses over the tail threshold u (its quantile q) follow a generalised Pareto law with scale σ̂ and shape ξ̂.</span><span lang="ru">Порог тревоги q<sub>EVT</sub> строится только по фону: превышения над порогом хвоста u (его квантиль q) подчиняются обобщённому закону Парето с масштабом σ̂ и формой ξ̂.</span></dd>
+      <dt><span lang="en">Symbols</span><span lang="ru">Обозначения</span></dt>
+      <dd><span lang="en">u, q — tail threshold and its quantile; γ — non-exceedance level of the alarm threshold on the background; T<sub>b</sub> — background length.</span><span lang="ru">u, q — порог хвоста и его квантиль; γ — уровень непревышения порога тревоги на фоне; T<sub>b</sub> — длина фона.</span></dd>
+      <dt><span lang="en">Meaning</span><span lang="ru">Смысл</span></dt>
+      <dd><span lang="en">The alarm τ<sub>r</sub> is the end of the first run of r exceedances; t̂ = τ<sub>r</sub> − r + 1. The threshold is checked by block maxima (GEV).</span><span lang="ru">Тревога τ<sub>r</sub> — конец первой серии из r превышений; t̂ = τ<sub>r</sub> − r + 1. Порог проверяется по блочным максимумам фона (GEV).</span></dd>
+      <dt><span lang="en">Cost</span><span lang="ru">Цена</span></dt>
+      <dd><span lang="en">Only a few points lie above u, so a short background makes ξ̂ and q<sub>EVT</sub> unstable — this is the δ of M1.</span><span lang="ru">Выше u лежит мало точек, поэтому короткий фон делает ξ̂ и q<sub>EVT</sub> неустойчивыми — это δ из М1.</span></dd>
+      <dt><span lang="en">Limitation</span><span lang="ru">Ограничение</span></dt>
+      <dd><span lang="en">A bounded background (ξ̂ &lt; 0) puts the threshold near the maximum; with fewer than 5 excesses the empirical γ-quantile is used.</span><span lang="ru">Ограниченный фон (ξ̂ &lt; 0) ставит порог у максимума; при менее чем 5 превышениях используется эмпирический γ-квантиль.</span></dd>
+    </dl>
+    <div class="mh-formulas">
+      <div class="mh-tex mh-display" data-tex="q_{\mathrm{EVT}}=u+\frac{\hat\sigma}{\hat\xi}\Big[\Big(\frac{1-\gamma}{1-q}\Big)^{-\hat\xi}-1\Big],\qquad \hat\xi\to0:\ q_{\mathrm{EVT}}=u-\hat\sigma\ln\frac{1-\gamma}{1-q}"></div>
+    </div>
+    <div class="mh-lab" data-lab="H1"></div>
+    <p class="mh-take" data-take="H1"></p>
+  </article>
+
+  <!-- ============ M2 -->
+  <article class="mh-card" id="math-M2" data-demo="M2">
+    <header class="mh-head">
+      <span class="mh-code">Σ.2 · M2</span><span class="rv-st proved"><span lang="en">proved, definition 2.18.2, theorem 2.18.1, statements 2.18.3–2.18.4</span><span lang="ru">доказано, опр. 2.18.2, теорема 2.18.1, утв. 2.18.3–2.18.4</span></span>
+      <span class="mh-tags"><span lang="en">Position 1 · H3</span><span lang="ru">Положение 1 · H3</span></span>
+      <h3><span lang="en">Identifiability of the source</span><span lang="ru">Условие идентифицируемости источника</span></h3>
+    </header>
+    <dl class="mh-explain">
+      <dt><span lang="en">What it is</span><span lang="ru">Что это</span></dt>
+      <dd><span lang="en">O doubly resolves V if for every u ≠ v there are o₁, o₂ ∈ O whose distance differences tell u from v. With a<sub>o</sub> = t* + d(s*, o)/c and unknown t*, s* the source is recovered uniquely for every s* if and only if O doubly resolves V.</span><span lang="ru">O дважды разрешает V, если для любых u ≠ v найдутся o₁, o₂ ∈ O, разности расстояний до которых различают u и v. При a<sub>o</sub> = t* + d(s*, o)/c и неизвестных t*, s* источник однозначно восстанавливается при любом s* тогда и только тогда, когда O дважды разрешает V.</span></dd>
+      <dt><span lang="en">Symbols</span><span lang="ru">Обозначения</span></dt>
+      <dd><span lang="en">a<sub>o</sub> — arrival time at the observed element o; c — propagation speed over the graph; P = I − (1/p)11ᵀ removes the unknown t*; σ — noise of arrival times.</span><span lang="ru">a<sub>o</sub> — момент прихода в наблюдаемый элемент o; c — скорость распространения по графу; P = I − (1/p)11ᵀ убирает неизвестное t*; σ — шум моментов прихода.</span></dd>
+      <dt><span lang="en">Meaning</span><span lang="ru">Смысл</span></dt>
+      <dd><span lang="en">p = 1: the source is not identifiable and “where” becomes temporal — the window of the event onset. O = V: identifiable; errors come from noise, attenuation and the alarm shift. s* ∉ O: the earliest observed element is the one nearest to the source, not the source.</span><span lang="ru">p = 1: источник неидентифицируем; «где» становится временны́м — окно начала события. O = V: идентифицируем; ошибки дают шум, затухание и смещение тревоги. s* ∉ O: самый ранний наблюдаемый элемент — ближайший к источнику, а не источник.</span></dd>
+      <dt><span lang="en">Cost</span><span lang="ru">Цена</span></dt>
+      <dd><span lang="en">With noise, a wrong node wins with probability Φ(−‖P(d<sub>u</sub> − d<sub>v</sub>)‖ / (2cσ)): nodes whose distance profiles are close are confused first.</span><span lang="ru">С шумом неверный узел выигрывает с вероятностью Φ(−‖P(d<sub>u</sub> − d<sub>v</sub>)‖ / (2cσ)): первыми путаются узлы с близкими профилями расстояний.</span></dd>
+      <dt><span lang="en">Limitation</span><span lang="ru">Ограничение</span></dt>
+      <dd><span lang="en">At p = 1 the hits of the onset window must be compared with chance: π<sub>rnd</sub> ≈ ⌈w/h⌉/N<sub>w</sub> and the number of hits in n records is Bin(n, π<sub>rnd</sub>) under the null.</span><span lang="ru">При p = 1 попадания в окно начала сравниваются со случаем: π<sub>rnd</sub> ≈ ⌈w/h⌉/N<sub>w</sub>, число попаданий в n записях при нулевой гипотезе ~ Bin(n, π<sub>rnd</sub>).</span></dd>
+    </dl>
+    <div class="mh-formulas">
+      <div class="mh-tex mh-display" data-tex="\forall u\neq v\ \exists o_1,o_2\in O:\ d(u,o_1)-d(u,o_2)\neq d(v,o_1)-d(v,o_2)"></div>
+      <div class="mh-tex mh-display" data-tex="\hat s=\arg\min_{v}\big\lVert P(\mathbf a-\mathbf d_v/c)\big\rVert^2,\qquad P\big(\mathrm{RSS}(v)<\mathrm{RSS}(u)\big)=\Phi\!\left(-\frac{\lVert P(\mathbf d_u-\mathbf d_v)\rVert}{2c\sigma}\right),\qquad P=I-\tfrac1p\mathbf 1\mathbf 1^{\top}"></div>
+      <div class="mh-tex mh-display" data-tex="\pi_{\mathrm{rnd}}\approx\lceil w/h\rceil/N_w,\qquad \text{hits}\sim\mathrm{Bin}(n,\pi_{\mathrm{rnd}})" data-tex-ru="\pi_{\mathrm{rnd}}\approx\lceil w/h\rceil/N_w,\qquad \text{попадания}\sim\mathrm{Bin}(n,\pi_{\mathrm{rnd}})"></div>
+    </div>
+    <div class="mh-lab" data-lab="M2"></div>
+    <div class="mh-ref">
+      <h4><span lang="en">Values in My Research Work</span><span lang="ru">Значения в работе</span></h4>
+      <div class="table-scroll"><table class="mh-table">
+        <tr><td><span lang="en">Benchmark, 12 channels, source <code>channel_00</code>, onset 932</span><span lang="ru">Эталон, 12 каналов, источник <code>channel_00</code>, начало 932</span></td><td><span lang="en">alarm 949; the true source is first (0.47), second is the ring neighbour (√12 versus √40)</span><span lang="ru">тревога 949, истинный источник первый (0,47), второй — сосед по кольцу (√12 против √40)</span></td><td>R4</td></tr>
+        <tr><td><span lang="en">p = 1: w = 32, h = 8, N<sub>w</sub> ≈ 154</span><span lang="ru">p = 1: w = 32, h = 8, N<sub>w</sub> ≈ 154</span></td><td><span lang="en">π<sub>rnd</sub> ≈ 0.026; GNN 0.60–0.80, GAT 0.55–0.73 hits of 40 records</span><span lang="ru">π<sub>rnd</sub> ≈ 0,026; GNN 0,60–0,80, GAT 0,55–0,73 попаданий из 40 записей</span></td><td>R4</td></tr>
+        <tr><td><span lang="en">p = 1 with context features (48 / 40 records)</span><span lang="ru">p = 1 с контекстными признаками (48 / 40 записей)</span></td><td><span lang="en">window centre within ±16 samples of the onset: 100 % with the <code>ar</code> context, ≈ 25 % without it</span><span lang="ru">центр окна в пределах ±16 отсчётов от начала: 100 % с контекстом <code>ar</code>, ≈ 25 % без него</span></td><td>R3</td></tr>
+        <tr><td><span lang="en">“One sensor, five nodes”: O = {E}</span><span lang="ru">«Один датчик, пять узлов»: O = {E}</span></td><td><span lang="en">none of the 10 node pairs is resolved; the R3 planner stops with <code>single_channel_cannot_localize</code></span><span lang="ru">не разрешена ни одна из 10 пар узлов — планировщик R3 останавливается с <code>single_channel_cannot_localize</code></span></td><td>R5</td></tr>
+        <tr><td><span lang="en">After the structural analysis, O = the found nodes</span><span lang="ru">После структурного анализа, O = найденные узлы</span></td><td><span lang="en">all pairs resolved; the n-D path of R3 finds the source in 77 of 80 runs (Wilson [0.90; 0.99]), median t̂ − t* = +16 samples</span><span lang="ru">все пары разрешены; n-D-ветвь R3 находит источник в 77 из 80 опытов (Уилсон [0,90; 0,99]), медиана t̂ − t* = +16 отсчётов</span></td><td>R5</td></tr>
+      </table></div>
+    </div>
+    <p class="mh-take" data-take="M2"></p>
+  </article>
+
+  <!-- ============ M3 -->
+  <article class="mh-card" id="math-M3" data-demo="M3">
+    <header class="mh-head">
+      <span class="mh-code">Σ.3 · M3</span><span class="rv-st proved"><span lang="en">proved, statements 2.18.5–2.18.6</span><span lang="ru">доказано, утв. 2.18.5–2.18.6</span></span>
+      <span class="mh-tags"><span lang="en">Position 3 · H4</span><span lang="ru">Положение 3 · H4</span></span>
+      <h3><span lang="en">Inflation Δ of a split without grouping</span><span lang="ru">Оценка завышения качества Δ</span></h3>
+    </header>
+    <dl class="mh-explain">
+      <dt><span lang="en">What it is</span><span lang="ru">Что это</span></dt>
+      <dd><span lang="en">Nodes of one group (shaft, engine, sector) have consistent labels. Under a random split into K folds at least one group-mate of a test node in a group of size m is in training with probability 1 − K<sup>−(m−1)</sup>; the model is then tested on groups it has already seen.</span><span lang="ru">Узлы одной группы (ствола, двигателя, сектора) имеют согласованные метки. При случайном разбиении на K фолдов хотя бы один сосед тестового узла по группе размера m попадает в обучение с вероятностью 1 − K<sup>−(m−1)</sup>. Тогда модель фактически проверяется на уже виденных группах.</span></dd>
+      <dt><span lang="en">Symbols</span><span lang="ru">Обозначения</span></dt>
+      <dd><span lang="en">h — label agreement on edges (quality when guessing the label from a neighbour); a₀ — honest quality on new groups; K — folds; m — group size.</span><span lang="ru">h — согласие меток на рёбрах (качество, если угадывать метку по соседу); a₀ — честное качество на новых группах; K — число фолдов; m — размер группы.</span></dd>
+      <dt><span lang="en">Meaning</span><span lang="ru">Смысл</span></dt>
+      <dd><span lang="en">Inflation grows with the group homogeneity h and the size m; on the brain m ≈ 8.3 and K = 5 give a factor ≈ 0.99999, so the inflation is almost exactly h − a₀.</span><span lang="ru">Завышение растёт с однородностью группы h и её размером m; на мозге m ≈ 8,3 и K = 5, множитель ≈ 0,99999, поэтому завышение почти целиком равно h − a₀.</span></dd>
+      <dt><span lang="en">Cost</span><span lang="ru">Цена</span></dt>
+      <dd><span lang="en">This is the effect that gives a false “graph gain” under a random split, so the methodology of Position 3 requires a split by group.</span><span lang="ru">Именно этот эффект даёт ложный «выигрыш графа» при случайном разбиении, поэтому методика П3 требует разбиения по группе.</span></dd>
+      <dt><span lang="en">Limitation</span><span lang="ru">Ограничение</span></dt>
+      <dd><span lang="en">The formula explains the mechanism; the inflation is measured as the metric difference M̂<sub>rnd</sub> − M̂<sub>grp</sub>.</span><span lang="ru">Формула объясняет механизм, а измеряется завышение как разность метрик M̂<sub>rnd</sub> − M̂<sub>grp</sub>.</span></dd>
+    </dl>
+    <div class="mh-formulas">
+      <div class="mh-tex mh-display" data-tex="\mathbb E\,\hat R_{\mathrm{grp}}=R_{\mathrm{new}},\quad \mathbb E\,\hat R_{\mathrm{rnd}}=\big(1-K^{-(m-1)}\big)R_{\mathrm{seen}}+K^{-(m-1)}R_{\mathrm{new}},\quad \boxed{\Delta=\big(1-K^{-(m-1)}\big)(h-a_0)}"></div>
+    </div>
+    <div class="mh-lab" data-lab="M3"></div>
+    <div class="mh-ref">
+      <h4><span lang="en">Values in My Research Work</span><span lang="ru">Значения в работе</span></h4>
+      <div class="table-scroll"><table class="mh-table">
+        <thead><tr><th><span lang="en">System</span><span lang="ru">Система</span></th><th>m</th><th>1 − K<sup>−(m−1)</sup>, K = 5</th><th>h</th><th><span lang="en">Inflation, six graphs</span><span lang="ru">Завышение, шесть графов</span></th><th></th></tr></thead>
+        <tr><td><span lang="en">Brain (shaft)</span><span lang="ru">Мозг (ствол)</span></td><td><span lang="en">≈ 8.3</span><span lang="ru">≈ 8,3</span></td><td><span lang="en">0.99999</span><span lang="ru">0,99999</span></td><td><span lang="en">0.75–0.88</span><span lang="ru">0,75–0,88</span></td><td><span lang="en">+0.017…+0.068 AUROC; no edges +0.048</span><span lang="ru">+0,017…+0,068 AUROC; без рёбер +0,048</span></td><td>R1</td></tr>
+        <tr><td><span lang="en">Engine (engine)</span><span lang="ru">Двигатель (двигатель)</span></td><td><span lang="en">≈ 59 windows</span><span lang="ru">≈ 59 окон</span></td><td>≈ 1</td><td>—</td><td><span lang="en">+0.014…+0.022 AUPRC; no edges +0.014</span><span lang="ru">+0,014…+0,022 AUPRC; без рёбер +0,014</span></td><td>R1</td></tr>
+        <tr><td><span lang="en">Market (sector)</span><span lang="ru">Рынок (сектор)</span></td><td>3–77</td><td>≈ 1</td><td><span lang="en">0.56–0.72</span><span lang="ru">0,56–0,72</span></td><td><span lang="en">+0.033…+0.083 AUROC; no edges +0.034</span><span lang="ru">+0,033…+0,083 AUROC; без рёбер +0,034</span></td><td>R1</td></tr>
+      </table></div>
+      <p class="mh-note"><span lang="en">The empty network is already inflated on all three systems: the group, not the edges, sets the inflation. Inductive variant, no edges: +0.046, +0.014 and +0.032.</span><span lang="ru">Завышение есть уже у сети без рёбер на всех трёх системах: его задаёт группа, а не рёбра. В индуктивном варианте у сети без рёбер: +0,046, +0,014 и +0,032.</span></p>
+    </div>
+    <p class="mh-take" data-take="M3"></p>
+  </article>
+
+  <!-- ============ M4 -->
+  <article class="mh-card" id="math-M4" data-demo="M4">
+    <header class="mh-head">
+      <span class="mh-code">Σ.4 · M4</span><span class="rv-st proved"><span lang="en">proved, statement 2.18.7, definition 2.18.3</span><span lang="ru">доказано, утв. 2.18.7, опр. 2.18.3</span></span>
+      <span class="mh-tags"><span lang="en">boundary of Position 1 · H4</span><span lang="ru">граница Положения 1 · H4</span></span>
+      <h3><span lang="en">Value of the graph and the decision rule (a)–(c)</span><span lang="ru">Критерий ценности графа и правило решения (а)–(в)</span></h3>
+    </header>
+    <dl class="mh-explain">
+      <dt><span lang="en">What it is</span><span lang="ru">Что это</span></dt>
+      <dd><span lang="en">A GCN with A = 0 has Ã = I and the layer collapses to σ(HW); GATv2 with N(i) = {i} has α<sub>ii</sub> = 1 and collapses to σ(Θh<sub>i</sub>). So Δ<sub>G</sub> = M(f<sub>θ</sub>(X, A)) − M(f<sub>θ</sub>(X, ∅)) isolates the contribution of the edges.</span><span lang="ru">GCN при A = 0: Ã = I, и слой вырождается в σ(HW). GATv2 при N(i) = {i}: α<sub>ii</sub> = 1, и слой вырождается в σ(Θh<sub>i</sub>). Поэтому Δ<sub>G</sub> = M(f<sub>θ</sub>(X, A)) − M(f<sub>θ</sub>(X, ∅)) изолирует вклад рёбер.</span></dd>
+      <dt><span lang="en">Symbols</span><span lang="ru">Обозначения</span></dt>
+      <dd><span lang="en">d<sub>kr</sub> — difference of fold k on seed r; J = K·R; n<sub>test</sub>/n<sub>train</sub> — share of the test set; s<sub>d</sub>² — variance of the d<sub>kr</sub>.</span><span lang="ru">d<sub>kr</sub> — разность на фолде k и затравке r; J = K·R; n<sub>test</sub>/n<sub>train</sub> — доля проверочной выборки; s<sub>d</sub>² — дисперсия d<sub>kr</sub>.</span></dd>
+      <dt><span lang="en">Meaning</span><span lang="ru">Смысл</span></dt>
+      <dd><span lang="en">Under grouping the value of the graph is confirmed only if at the same time (a) the mean over seeds Δ̄<sub>G</sub> &gt; 0, (b) Δ<sub>G</sub> &gt; 0 on every seed, (c) the one-sided Nadeau–Bengio p &lt; 0.05 on the fold metrics.</span><span lang="ru">Ценность графа подтверждена при группировке, только если одновременно: (а) средняя по затравкам разность Δ̄<sub>G</sub> &gt; 0; (б) Δ<sub>G</sub> &gt; 0 на каждой затравке; (в) односторонний p &lt; 0,05 по критерию Надо–Бенжио на метриках фолдов.</span></dd>
+      <dt><span lang="en">Cost</span><span lang="ru">Цена</span></dt>
+      <dd><span lang="en">The term n<sub>test</sub>/n<sub>train</sub> corrects for the overlap of training sets between folds; without it the naive t-test reports gains that are not there.</span><span lang="ru">Слагаемое n<sub>test</sub>/n<sub>train</sub> учитывает перекрытие обучающих выборок между фолдами; без него наивный t-критерий находит прирост, которого нет.</span></dd>
+      <dt><span lang="en">Limitation</span><span lang="ru">Ограничение</span></dt>
+      <dd><span lang="en">With few groups (12 shafts → 5 folds) the spread over folds is large and (c) is far from significance even when (a) and (b) hold; that is a candidate for more groups, not a result. For few positives the Wilson interval is reported.</span><span lang="ru">При малом числе групп (12 стволов → 5 фолдов) разброс по фолдам велик, и (в) далёк от значимости, даже когда (а) и (б) выполнены; это кандидат для проверки на большем числе групп, а не результат. При малом числе положительных сообщается интервал Уилсона.</span></dd>
+    </dl>
+    <div class="mh-formulas">
+      <div class="mh-tex mh-display" data-tex="\Delta_G=M(f_\theta(X,A))-M(f_\theta(X,\varnothing)),\qquad A=0\Rightarrow\tilde A=I\Rightarrow\sigma(HW),\qquad \mathcal N(i)=\{i\}\Rightarrow\alpha_{ii}=1"></div>
+      <div class="mh-tex mh-display" data-tex="t=\frac{\bar d}{\sqrt{\left(\frac1J+\frac{n_{\mathrm{test}}}{n_{\mathrm{train}}}\right)s_d^2}},\qquad d_{kr}=M_{kr}(G)-M_{kr}(\varnothing),\qquad J=K\cdot R,\qquad \mathrm{df}=J-1"></div>
+    </div>
+    <div class="mh-lab" data-lab="M4"></div>
+    <div class="mh-ref">
+      <h4><span lang="en">Values in My Research Work</span><span lang="ru">Значения в работе</span></h4>
+      <p class="mh-note"><span lang="en">Six graph hypotheses on each of three systems — 28 checks under the main grouped split, 34 with the conditional measures. The value of the graph for the GNN is confirmed in none: no check met (a)–(c) <b>at the same time</b>; it does not mean that all differences are negative.</span><span lang="ru">Шесть гипотез графа на каждой из трёх систем — 28 проверок при основном группированном разбиении; с условными мерами — 34. Ценность графа для ГНС не подтверждена ни в одной: ни одна проверка не выполнила (а)–(в) <b>одновременно</b>; это не значит, что все разности отрицательны.</span></p>
+      <div class="table-scroll"><table class="mh-table">
+        <tr><td><span lang="en">Brain, raw 256 Hz; shaft; AUROC; <code>empty</code> 0.858</span><span lang="ru">Мозг, сырой сигнал 256 Гц; ствол; AUROC; <code>empty</code> 0,858</span></td><td><span lang="en">structural +0.021 [−0.001; +0.041] (p = 0.49); knn +0.014 [+0.006; +0.025] (p = 0.25): (a) and (b) hold; phase synchrony +0.005 (p = 0.42); cross-DFA −0.048 (p = 0.79)</span><span lang="ru">structural +0,021 [−0,001; +0,041] (p = 0,49); knn +0,014 [+0,006; +0,025] (p = 0,25): (а) и (б) выполнены; фазовая синхронность +0,005 (p = 0,42); кросс-DFA −0,048 (p = 0,79)</span></td><td>R1</td></tr>
+        <tr><td><span lang="en">Brain, raw signal, conditional measures</span><span lang="ru">Мозг, сырой сигнал, условные меры</span></td><td><span lang="en">partial correlation +0.027 [+0.011; +0.040], p = 0.50; Granger +0.031 [+0.022; +0.044], p = 0.62 — (a) and (b) hold, (c) does not</span><span lang="ru">частная корреляция +0,027 [+0,011; +0,040], p = 0,50; Грейнджер +0,031 [+0,022; +0,044], p = 0,62 — (а) и (б) выполнены, (в) нет</span></td><td>R1</td></tr>
+        <tr><td><span lang="en">Engine; AUPRC; <code>empty</code> 0.943 · Market; AUROC; <code>empty</code> 0.728</span><span lang="ru">Двигатель; AUPRC; <code>empty</code> 0,943 · Рынок; AUROC; <code>empty</code> 0,728</span></td><td><span lang="en">0 of 10 and 0 of 6; e.g. market sector −0.077 (p = 0.93)</span><span lang="ru">0 из 10 и 0 из 6; например, рынок, sector −0,077 (p = 0,93)</span></td><td>R1</td></tr>
+        <tr><td><span lang="en">Few positives (2.18.8)</span><span lang="ru">Малое число положительных (2.18.8)</span></td><td><span lang="en">Wilson interval; at n₊ = 5 “4 of 5” → [0.38; 0.96]</span><span lang="ru">интервал Уилсона; при n₊ = 5 «4 из 5» → [0,38; 0,96]</span></td><td>—</td></tr>
+      </table></div>
+    </div>
+    <p class="mh-take" data-take="M4"></p>
+  </article>
+
+  <!-- ============ M5 -->
+  <article class="mh-card" id="math-M5" data-demo="M5">
+    <header class="mh-head">
+      <span class="mh-code">Σ.5 · M5</span><span class="rv-st proved"><span lang="en">proved, statement 2.18.10</span><span lang="ru">доказано, утв. 2.18.10</span></span>
+      <span class="mh-tags"><span lang="en">Position 4 · H5</span><span lang="ru">Положение 4 · H5</span></span>
+      <h3><span lang="en">The no-merging rule: when estimates cannot be averaged</span><span lang="ru">Правило несведения — когда оценки нельзя усреднять</span></h3>
+    </header>
+    <dl class="mh-explain">
+      <dt><span lang="en">What it is</span><span lang="ru">Что это</span></dt>
+      <dd><span lang="en">Two conditionally independent estimates of the source side (left or right hemisphere) are right with probabilities a<sub>i</sub> and a<sub>j</sub>; they agree with the probability below.</span><span lang="ru">Пусть две условно независимые оценки стороны источника (левое или правое полушарие) верны с вероятностями a<sub>i</sub> и a<sub>j</sub>. Тогда они совпадают с вероятностью, приведённой ниже.</span></dd>
+      <dt><span lang="en">Symbols</span><span lang="ru">Обозначения</span></dt>
+      <dd><span lang="en">Ŝ<sub>i</sub> — side named by estimate i; C<sub>ij</sub> = 1[Ŝ<sub>i</sub> = Ŝ<sub>j</sub>] — agreement matrix; LI = (R − L)/(|R| + |L|) — laterality index.</span><span lang="ru">Ŝ<sub>i</sub> — сторона по оценке i; C<sub>ij</sub> = 1[Ŝ<sub>i</sub> = Ŝ<sub>j</sub>] — матрица согласия; LI = (R − L)/(|R| + |L|) — индекс латерализации.</span></dd>
+      <dt><span lang="en">Meaning</span><span lang="ru">Смысл</span></dt>
+      <dd><span lang="en">If both estimates beat a coin, they must agree more often than half the time.</span><span lang="ru">Если обе оценки лучше монетки, они должны совпадать чаще, чем в половине случаев.</span></dd>
+      <dt><span lang="en">Cost</span><span lang="ru">Цена</span></dt>
+      <dd><span lang="en">If the observed agreement is below ½, at least one estimate is no better than chance, or they are dependent; they cannot be reduced to one number (mean, vote) and are kept side by side with C<sub>ij</sub>.</span><span lang="ru">Если наблюдаемое согласие ниже ½, хотя бы одна оценка не лучше случайной, или они зависимы. Тогда сводить их в одно число (среднее, голосование) нельзя. Оценки сохраняются рядом вместе с матрицей согласия C<sub>ij</sub>.</span></dd>
+      <dt><span lang="en">Limitation</span><span lang="ru">Ограничение</span></dt>
+      <dd><span lang="en">The formula needs conditional independence; dependent estimators can agree often and still both be wrong.</span><span lang="ru">Формула требует условной независимости; зависимые оценки могут часто совпадать и при этом обе ошибаться.</span></dd>
+    </dl>
+    <div class="mh-formulas">
+      <div class="mh-tex mh-display" data-tex="P(\hat S_i=\hat S_j)=a_ia_j+(1-a_i)(1-a_j)=\tfrac12+2\big(a_i-\tfrac12\big)\big(a_j-\tfrac12\big),\qquad C_{ij}=\mathbb 1[\hat S_i=\hat S_j],\qquad LI=\frac{R-L}{\lvert R\rvert+\lvert L\rvert}"></div>
+    </div>
+    <div class="mh-lab" data-lab="M5"></div>
+    <div class="mh-ref">
+      <h4><span lang="en">Values in My Research Work</span><span lang="ru">Значения в работе</span></h4>
+      <div class="table-scroll"><table class="mh-table">
+        <tr><td><span lang="en">Brain, LI</span><span lang="ru">Мозг, LI</span></td><td><span lang="en">involved −0.468; early −1.000; GNN −0.542; trace +0.004; residual −1.000 (degenerate); clinical prior — right side, no prior contact is involved</span><span lang="ru">вовлечённые −0,468; ранние −1,000; ГНС −0,542; след +0,004; остаток −1,000 (вырожден); клинический приор — правая сторона, ни один контакт приора не вовлечён</span></td><td>R1</td></tr>
+        <tr><td><span lang="en">Brain, lines of evidence by shaft</span><span lang="ru">Мозг, линии доказательств по стволам</span></td><td><span lang="en">the mean rule gives the same shaft SA′ (0.97 versus 0.89) — no advantage of the graph estimate is shown</span><span lang="ru">правило среднего даёт тот же ствол SA′ (0,97 против 0,89) — преимущество графовой оценки не показано</span></td><td>R2</td></tr>
+        <tr><td><span lang="en">Market, episode 2015-08</span><span lang="ru">Рынок, эпизод 2015-08</span></td><td><span lang="en">mean of three lines: Real Estate 0.745 versus Financials 0.736 — nearly a tie; without the residual line — Financials: the mean rule is unstable</span><span lang="ru">среднее трёх линий: Real Estate 0,745 против Financials 0,736 — почти ничья; без линии остатка — Financials: правило среднего неустойчиво</span></td><td>R2</td></tr>
+        <tr><td><span lang="en">Engine</span><span lang="ru">Двигатель</span></td><td><span lang="en">the cascade matches the module signature in 52 %, GNN occlusion in 89 %</span><span lang="ru">каскад совпадает с сигнатурой модуля в 52 %, окклюзия ГНС — в 89 %</span></td><td>R1</td></tr>
+      </table></div>
+      <p class="mh-note"><span lang="en">Data point to the left, the clinical prior to the right: the mismatch is kept, not averaged.</span><span lang="ru">Данные указывают влево, клинический приор — вправо: это расхождение сохраняется, а не усредняется.</span></p>
+    </div>
+    <p class="mh-take" data-take="M5"></p>
+  </article>
+
+  <!-- ============ M6 -->
+  <article class="mh-card" id="math-M6" data-demo="M6">
+    <header class="mh-head">
+      <span class="mh-code">Σ.6 · M6</span><span class="rv-st proposed"><span lang="en">proposed</span><span lang="ru">предложено</span></span>
+      <span class="mh-tags"><span lang="en">candidate · H9 · R3, R8</span><span lang="ru">кандидат · H9 · R3, R8</span></span>
+      <h3><span lang="en">Numerical fidelity of the agent layer</span><span lang="ru">Числовая верность агентного слоя</span></h3>
+    </header>
+    <dl class="mh-explain">
+      <dt><span lang="en">What it is</span><span lang="ru">Что это</span></dt>
+      <dd><span lang="en">The numerical pipeline gives y = f<sub>θ</sub>(X); the agent layer writes a text A = L(s(y)) from a bounded summary s(y) without raw samples.</span><span lang="ru">Числовой конвейер выдаёт y = f<sub>θ</sub>(X), а агентный слой строит текст A = L(s(y)) по ограниченной сводке s(y) без сырых отсчётов.</span></dd>
+      <dt><span lang="en">Symbols</span><span lang="ru">Обозначения</span></dt>
+      <dd><span lang="en">N(·) — the set of numbers in a text; ε<sub>round</sub>(e) — the rounding tolerance of e; Q — quality of an answer.</span><span lang="ru">N(·) — множество чисел в тексте; ε<sub>round</sub>(e) — допуск округления числа e; Q — качество ответа.</span></dd>
+      <dt><span lang="en">Meaning</span><span lang="ru">Смысл</span></dt>
+      <dd><span lang="en">Invariance: y is computed before L and is the input of no numerical step, so f<sub>θ</sub>(X) is the same for any L, including a stub client. Fidelity: an answer is accepted only if every number in it matches a number of the summary.</span><span lang="ru">Инвариантность: y вычисляется до L и не служит входом ни одного численного шага, поэтому f<sub>θ</sub>(X) одинаков при любом L, включая подставной клиент. Числовая верность: ответ принимается, только если каждое его число совпадает с числом сводки.</span></dd>
+      <dt><span lang="en">Cost</span><span lang="ru">Цена</span></dt>
+      <dd><span lang="en">On a violation the answer is rewritten once; the remaining mismatches are marked. The LLM plans calls and words the result but does not change thresholds, edges or the ranking.</span><span lang="ru">При нарушении — одна переписка ответа, оставшиеся расхождения помечаются. LLM планирует вызовы и излагает результат, но не меняет пороги, рёбра и ранжирование.</span></dd>
+      <dt><span lang="en">Limitation</span><span lang="ru">Ограничение</span></dt>
+      <dd><span lang="en">Necessary, not sufficient: the check covers numbers only, not the wording or the references.</span><span lang="ru">Необходимо, но не достаточно: проверка охватывает только числа, а не формулировки и ссылки.</span></dd>
+    </dl>
+    <div class="mh-formulas">
+      <div class="mh-tex mh-display" data-tex="y=f_\theta(X)\ \text{does not depend on}\ L,\qquad \forall a\in N(A)\ \exists e\in N(s(y)):\ \lvert a-e\rvert\leqslant\varepsilon_{\mathrm{round}}(e),\qquad \Delta_{KG}=Q(\text{with graph})-Q(\text{without})" data-tex-ru="y=f_\theta(X)\ \text{не зависит от}\ L,\qquad \forall a\in N(A)\ \exists e\in N(s(y)):\ \lvert a-e\rvert\leqslant\varepsilon_{\mathrm{round}}(e),\qquad \Delta_{KG}=Q(\text{агент с графом})-Q(\text{агент без графа})"></div>
+    </div>
+    <div class="mh-lab" data-lab="M6"></div>
+    <div class="mh-ref">
+      <h4><span lang="en">Values in My Research Work</span><span lang="ru">Значения в работе</span></h4>
+      <div class="table-scroll"><table class="mh-table">
+        <tr><td><span lang="en">Invariance</span><span lang="ru">Инвариантность</span></td><td><span lang="en">test: a run with a stub client, equal results</span><span lang="ru">тест: прогон с фиктивным клиентом, равенство результатов</span></td><td>R3</td></tr>
+        <tr><td><span lang="en">Numerical fidelity</span><span lang="ru">Числовая верность</span></td><td><span lang="en">automatic check: one rewrite on violation, the remaining mismatches are marked</span><span lang="ru">автопроверка: при нарушении — одна переписка ответа, оставшиеся расхождения помечаются</span></td><td>R8</td></tr>
+        <tr><td><span lang="en">Value of the knowledge graph</span><span lang="ru">Ценность графа знаний</span></td><td><span lang="en">comparison on one case, <code>agent_comparison.csv</code></span><span lang="ru">сравнение на одном кейсе, <code>agent_comparison.csv</code></span></td><td>R8</td></tr>
+      </table></div>
+    </div>
+    <p class="mh-take" data-take="M6"></p>
+  </article>
+
+  <!-- ============ M7 -->
+  <article class="mh-card" id="math-M7" data-demo="M7">
+    <header class="mh-head">
+      <span class="mh-code">Σ.7 · M7</span><span class="rv-st proposed"><span lang="en">proposed</span><span lang="ru">предложено</span></span>
+      <span class="mh-tags"><span lang="en">candidate · H8 · R3</span><span lang="ru">кандидат · H8 · R3</span></span>
+      <h3><span lang="en">Episode labelling and the pseudo-label limit</span><span lang="ru">Разметка эпизодов и предел псевдоразметки</span></h3>
+    </header>
+    <dl class="mh-explain">
+      <dt><span lang="en">What it is</span><span lang="ru">Что это</span></dt>
+      <dd><span lang="en">Episodes of a record t₁ &lt; t₂ &lt; … are the starts of persistent exceedances; after t<sub>k</sub> comes a refractory period ρ and a wait for I<sub>t</sub> to return below the threshold (declustering). Each episode gets a label of known provenance.</span><span lang="ru">Эпизоды записи t₁ &lt; t₂ &lt; … — начала устойчивых превышений; после t<sub>k</sub> — рефрактерный период ρ и ожидание возврата I<sub>t</sub> ниже порога (декластеризация). Каждый эпизод получает метку известного происхождения.</span></dd>
+      <dt><span lang="en">Symbols</span><span lang="ru">Обозначения</span></dt>
+      <dd><span lang="en">t<sub>ann</sub> — annotated onset; τ<sub>match</sub> — matching tolerance; P₍₁₎, P₍₂₎ — the two largest teacher probabilities; c<sub>min</sub>, δ<sub>min</sub> — confidence and margin.</span><span lang="ru">t<sub>ann</sub> — размеченное начало; τ<sub>match</sub> — допуск совпадения; P₍₁₎, P₍₂₎ — две наибольшие вероятности учителя; c<sub>min</sub>, δ<sub>min</sub> — уверенность и отрыв.</span></dd>
+      <dt><span lang="en">Meaning</span><span lang="ru">Смысл</span></dt>
+      <dd><span lang="en">Multi-event labelling of long records raises the number of positives beyond the limit “5 of 97” (2.18.8). The split is by record: episodes of one record are never in training and test at once.</span><span lang="ru">Многособытийная разметка длинных записей увеличивает число положительных примеров сверх предела «5 из 97» (2.18.8). Разбиение — по записи: эпизоды одной записи не попадают одновременно в обучение и проверку.</span></dd>
+      <dt><span lang="en">Cost</span><span lang="ru">Цена</span></dt>
+      <dd><span lang="en">Candidate statement: if a model f trained only on the pseudo-labels of a teacher T reproduces T on the data support, then Acc(f) = Acc(T). So pseudo-labels serve pre-training only.</span><span lang="ru">Утверждение-кандидат: если модель f, обученная только на псевдометках учителя T, воспроизводит T на носителе данных, то Acc(f) = Acc(T). Поэтому псевдоразметка годится для предобучения.</span></dd>
+      <dt><span lang="en">Limitation</span><span lang="ru">Ограничение</span></dt>
+      <dd><span lang="en">Quality is measured only on manual labels.</span><span lang="ru">Качество оценивается только по ручной разметке.</span></dd>
+    </dl>
+    <div class="mh-formulas">
+      <div class="mh-tex mh-display" data-tex="\mathrm{Top}\text{-}1=\overline{\mathbb 1[\mathrm{rank}=1]},\qquad \mathrm{MRR}=\overline{1/\mathrm{rank}},\qquad \mathrm{NLL}=-\overline{\log P(s^{*})}"></div>
+      <div class="mh-tex mh-display" data-tex="\text{manual: }\lvert t_k-t_{\mathrm{ann}}\rvert\leqslant\tau_{\mathrm{match}};\qquad \text{pseudo: }P_{(1)}\geqslant c_{\min}\ \text{and}\ P_{(1)}-P_{(2)}\geqslant\delta_{\min};\qquad \text{else abstained}" data-tex-ru="\text{manual, если }\lvert t_k-t_{\mathrm{ann}}\rvert\leqslant\tau_{\mathrm{match}};\qquad \text{pseudo, если }P_{(1)}\geqslant c_{\min}\ \text{и}\ P_{(1)}-P_{(2)}\geqslant\delta_{\min};\qquad \text{иначе abstained}"></div>
+    </div>
+    <div class="mh-lab" data-lab="M7"></div>
+    <div class="mh-ref">
+      <h4><span lang="en">Values in My Research Work</span><span lang="ru">Значения в работе</span></h4>
+      <div class="table-scroll"><table class="mh-table">
+        <tr><td><span lang="en">Defaults</span><span lang="ru">Значения по умолчанию</span></td><td><span lang="en">c<sub>min</sub> = 0.5, δ<sub>min</sub> = 0.2, ρ = 50, τ<sub>match</sub> = 25</span><span lang="ru">c<sub>min</sub> = 0,5, δ<sub>min</sub> = 0,2, ρ = 50, τ<sub>match</sub> = 25</span></td><td>R3</td></tr>
+        <tr><td><span lang="en">Limit of few positives (2.18.8)</span><span lang="ru">Предел малого числа положительных (2.18.8)</span></td><td><span lang="en">“5 of 97”</span><span lang="ru">«5 из 97»</span></td><td>—</td></tr>
+      </table></div>
+    </div>
+    <p class="mh-take" data-take="M7"></p>
+  </article>
+
+  <!-- ============ M8 -->
+  <article class="mh-card" id="math-M8" data-demo="M8">
+    <header class="mh-head">
+      <span class="mh-code">Σ.8 · M8</span><span class="rv-st proposed"><span lang="en">proposed</span><span lang="ru">предложено</span></span>
+      <span class="mh-tags"><span lang="en">Position 2 · H2, H4 · R6</span><span lang="ru">Положение 2 · H2, H4 · R6</span></span>
+      <h3><span lang="en">Structural control of the graph by perturbation</span><span lang="ru">Структурный контроль графа возмущениями</span></h3>
+    </header>
+    <dl class="mh-explain">
+      <dt><span lang="en">What it is</span><span lang="ru">Что это</span></dt>
+      <dd><span lang="en">Controls that separate why a graph helps or not: the empty graph (M4), an edge-removal curve M(G<sub>p</sub>), a degree-preserving permutation, a feature shuffle M(G, π(X)) and a cluster bootstrap over groups.</span><span lang="ru">Контроли, которые отделяют, почему граф помогает или нет: пустой граф (М4), кривая удаления рёбер M(G<sub>p</sub>), перестановка с сохранением степеней, перемешивание признаков M(G, π(X)) и кластерный бутстреп по группам.</span></dd>
+      <dt><span lang="en">Symbols</span><span lang="ru">Обозначения</span></dt>
+      <dd><span lang="en">G<sub>p</sub> — the graph with a share p of edges removed, G₁ = ∅; CM(deg G) — random graphs with the same degrees; π(X) — permuted features; h(E) — label agreement on edges.</span><span lang="ru">G<sub>p</sub> — граф с удалённой долей p рёбер, G₁ = ∅; CM(deg G) — случайные графы с теми же степенями; π(X) — перемешанные признаки; h(E) — согласие меток на рёбрах.</span></dd>
+      <dt><span lang="en">Meaning</span><span lang="ru">Смысл</span></dt>
+      <dd><span lang="en">The edge-removal curve shows how smooth the contribution is; Δ<sub>struct</sub> separates structure from density; the shuffle shows a graph without informative features.</span><span lang="ru">Кривая удаления рёбер показывает плавность вклада; Δ<sub>struct</sub> отделяет структуру от плотности; перемешивание показывает граф без информативных признаков.</span></dd>
+      <dt><span lang="en">Cost</span><span lang="ru">Цена</span></dt>
+      <dd><span lang="en">Since the empty graph already matches every hypothesis, the other M8 controls serve interpretation (why the graph does not help), not confirmation of value.</span><span lang="ru">Раз пустой граф уже не уступает ни одной гипотезе, остальные контроли М8 нужны для интерпретации (из-за чего граф не помогает), а не для подтверждения ценности.</span></dd>
+      <dt><span lang="en">Limitation</span><span lang="ru">Ограничение</span></dt>
+      <dd><span lang="en">In R6 the degree-preserving permutation is recommended but not implemented; only the empty graph is implemented in R1.</span><span lang="ru">Перестановка с сохранением степеней в R6 рекомендована, но не реализована; в R1 реализован только пустой граф.</span></dd>
+    </dl>
+    <div class="mh-formulas">
+      <div class="mh-tex mh-display" data-tex="M(G_p),\ p\in\{0;\ 0.25;\ 0.5;\ 1\},\qquad \Delta_{\mathrm{struct}}=M(G)-\mathbb E_{\tilde G\sim\mathrm{CM}(\deg G)}M(\tilde G),\qquad M(G,\pi(X)),\qquad h(E)=\overline{\mathbb 1[y_i=y_j]}_{(i,j)\in E}"></div>
+    </div>
+    <div class="mh-lab" data-lab="M8"></div>
+    <div class="mh-ref">
+      <h4><span lang="en">Values in My Research Work</span><span lang="ru">Значения в работе</span></h4>
+      <div class="table-scroll"><table class="mh-table">
+        <tr><td><span lang="en">Pairwise measures (correlation, lagged and whitened cross-correlation) on the synthetic graph</span><span lang="ru">Попарные меры (корреляция, лаговая и выбеленная кросс-корреляция) на синтетике с известным графом</span></td><td><span lang="en">stay near J ≈ 0.6 to the structural graph even without noise: a direct link is not told from a two-step path</span><span lang="ru">держатся около J ≈ 0,6 со структурным графом даже без шума: прямую связь не отличить от двухшагового пути</span></td><td>R5</td></tr>
+        <tr><td><span lang="en">Conditional Granger causality</span><span lang="ru">Условная причинность по Грейнджеру</span></td><td><span lang="en">recovers the structure: J ≈ 0.94 on average, J = 1.0 on the default series, given a long excited identification record</span><span lang="ru">восстанавливает структуру: J ≈ 0,94 в среднем, J = 1,0 на ряде по умолчанию, если идентификационная запись достаточно длинна и возбуждена</span></td><td>R5</td></tr>
+        <tr><td><span lang="en">Strong excitation inside the event record</span><span lang="ru">Сильное возбуждение в записи с событием</span></td><td><span lang="en">masks the event (localisation 77/80 → 43/80), so the graph is learnt from a separate record</span><span lang="ru">маскирует само событие (локализация 77/80 → 43/80), поэтому граф учится по отдельной записи</span></td><td>R5</td></tr>
+        <tr><td><span lang="en">Support</span><span lang="ru">Опора</span></td><td><code>graphs/diagnostics.py</code> (<code>drop_edges</code>, <code>shuffle_features</code>), <code>evaluation/metrics.py</code> (<code>bootstrap_auprc</code>)</td><td>R6</td></tr>
+      </table></div>
+    </div>
+    <p class="mh-take" data-take="M8"></p>
+  </article>
+
+  <!-- ============ M9 -->
+  <article class="mh-card" id="math-M9" data-demo="M9">
+    <header class="mh-head">
+      <span class="mh-code">Σ.9 · M9</span><span class="rv-st proposed"><span lang="en">proposed</span><span lang="ru">предложено</span></span>
+      <span class="mh-tags"><span lang="en">Positions 1, 3 · H4 · R1, R4, R5</span><span lang="ru">Положения 1, 3 · H4 · R1, R4, R5</span></span>
+      <h3><span lang="en">Robustness of the conclusion to the specification</span><span lang="ru">Устойчивость вывода к спецификации</span></h3>
+    </header>
+    <dl class="mh-explain">
+      <dt><span lang="en">What it is</span><span lang="ru">Что это</span></dt>
+      <dd><span lang="en">For a grid Θ fixed in advance (tail quantile, γ, r, graph method, k, input series) a conclusion c is reported with the share of specifications under which it holds.</span><span lang="ru">Для заранее заданной сетки Θ (квантиль хвоста, γ, r, метод графа, k, входной ряд) вывод c сообщается вместе с долей спецификаций, при которых он верен.</span></dd>
+      <dt><span lang="en">Symbols</span><span lang="ru">Обозначения</span></dt>
+      <dd><span lang="en">Θ — the pre-set specification grid; θ — one specification; 1[·] — the indicator that c holds.</span><span lang="ru">Θ — заранее заданная сетка спецификаций конвейера; θ — одна спецификация; 1[·] — индикатор того, что вывод c верен.</span></dd>
+      <dt><span lang="en">Meaning</span><span lang="ru">Смысл</span></dt>
+      <dd><span lang="en">On the benchmark ℛ(source correct) = 2/4: the answer “where” is more sensitive to the detector specification than the answer “when”.</span><span lang="ru">На эталоне ℛ(источник верен) = 2/4: ответ «где» чувствительнее к спецификации детектора, чем ответ «когда».</span></dd>
+      <dt><span lang="en">Cost</span><span lang="ru">Цена</span></dt>
+      <dd><span lang="en">The whole pipeline is rerun for every θ.</span><span lang="ru">Весь конвейер пересчитывается для каждой θ.</span></dd>
+      <dt><span lang="en">Limitation</span><span lang="ru">Ограничение</span></dt>
+      <dd><span lang="en">ℛ is meaningful only for a grid fixed before the run; a grid chosen after seeing the results proves nothing.</span><span lang="ru">ℛ имеет смысл только для сетки, зафиксированной до расчёта; сетка, выбранная после просмотра результатов, ничего не доказывает.</span></dd>
+    </dl>
+    <div class="mh-formulas">
+      <div class="mh-tex mh-display" data-tex="\mathcal R(c)=\frac{1}{\lvert\Theta\rvert}\sum_{\theta\in\Theta}\mathbb 1\big[\text{conclusion } c \text{ holds at } \theta\big]" data-tex-ru="\mathcal R(c)=\frac{1}{\lvert\Theta\rvert}\sum_{\theta\in\Theta}\mathbb 1\big[\text{вывод } c \text{ верен при } \theta\big]"></div>
+    </div>
+    <div class="mh-lab" data-lab="M9"></div>
+    <div class="mh-ref">
+      <h4><span lang="en">Values in My Research Work</span><span lang="ru">Значения в работе</span></h4>
+      <div class="table-scroll"><table class="mh-table">
+        <tr><td><span lang="en">Benchmark: q = 0.85, γ = 0.97, r = 1, graph AR / DFA</span><span lang="ru">Эталон: q = 0,85, γ = 0,97, r = 1, граф AR / DFA</span></td><td><span lang="en">alarm 949, source <code>channel_00</code> — right</span><span lang="ru">тревога 949, источник <code>channel_00</code> — да</span></td><td>R4</td></tr>
+        <tr><td><span lang="en">Benchmark: r = 2 (q = 0.85, γ = 0.97 or q = 0.90, γ = 0.99), graph AR</span><span lang="ru">Эталон: r = 2 (q = 0,85, γ = 0,97 или q = 0,90, γ = 0,99), граф AR</span></td><td><span lang="en">alarm 959, source <code>channel_01</code> — wrong; ℛ(source correct) = 2/4</span><span lang="ru">тревога 959, источник <code>channel_01</code> — нет; ℛ(источник верен) = 2/4</span></td><td>R4</td></tr>
+        <tr><td><span lang="en">“Value of the graph is not confirmed”</span><span lang="ru">«Ценность графа не подтверждена»</span></td><td><span lang="en">28 of 28 checks; with the conditional measures 34/34</span><span lang="ru">28 из 28 проверок; с условными мерами — 34/34</span></td><td>R1</td></tr>
+        <tr><td><span lang="en">Source in the “one sensor” synthetic, 8 settings (q, γ, r) of the 1-D stage</span><span lang="ru">Источник в синтетике «один датчик» при 8 настройках (q, γ, r) одномерного этапа</span></td><td><span lang="en">8 of 8 on the default series</span><span lang="ru">8 из 8 на ряде по умолчанию</span></td><td>R5</td></tr>
+      </table></div>
+    </div>
+    <p class="mh-take" data-take="M9"></p>
+  </article>
+
+  <!-- ============ Key quantities -->
+  <article class="mh-card" id="math-K" data-demo="K">
+    <header class="mh-head">
+      <span class="mh-code">Σ.K</span><span class="rv-st proved"><span lang="en">key quantities</span><span lang="ru">ключевые величины</span></span>
+      <span class="mh-tags"><span lang="en">H2, H4 · Positions 2, 3</span><span lang="ru">H2, H4 · Положения 2, 3</span></span>
+      <h3><span lang="en">Jaccard index, edges inside a group, single-feature AUROC</span><span lang="ru">Индекс Жаккара, рёбра внутри группы, однопризнаковые AUROC</span></h3>
+    </header>
+    <dl class="mh-explain">
+      <dt><span lang="en">What it is</span><span lang="ru">Что это</span></dt>
+      <dd><span lang="en">J is the share of common edges of two graphs: J = 0 — no common edges, J = 1 — the graphs coincide. w(E) is the share of edges inside a physical group, against w<sub>rnd</sub> of a random graph. Single-feature AUROC uses each node feature alone as a ready score, without a model.</span><span lang="ru">J — доля общих рёбер двух графов: J = 0 — общих рёбер нет, J = 1 — графы совпадают. w(E) — доля рёбер графа внутри физической группы против w<sub>rnd</sub> случайного графа. Однопризнаковый AUROC — каждый признак узла по отдельности как готовый балл, без модели.</span></dd>
+      <dt><span lang="en">Symbols</span><span lang="ru">Обозначения</span></dt>
+      <dd><span lang="en">E₁, E₂ — edge sets; g — group label of a node; n<sub>g</sub> — group sizes; AUROC — probability that a random positive node scores higher than a random negative one; 0.5 is chance.</span><span lang="ru">E₁, E₂ — множества рёбер; g — метка группы узла; n<sub>g</sub> — размеры групп; AUROC — вероятность того, что случайный положительный узел получит балл выше случайного отрицательного; 0,5 — уровень случайности.</span></dd>
+      <dt><span lang="en">Meaning</span><span lang="ru">Смысл</span></dt>
+      <dd><span lang="en">Comparing graphs as competing hypotheses makes sense only if they really differ, so J is checked before asking which graph is better. A model that does not beat the best single feature adds nothing.</span><span lang="ru">Сравнивать графы как конкурирующие гипотезы имеет смысл, только если они действительно разные, поэтому J проверяют до того, как спрашивать, какой граф лучше. Модель, которая не превосходит лучший одиночный признак, ничего не добавляет.</span></dd>
+      <dt><span lang="en">Cost</span><span lang="ru">Цена</span></dt>
+      <dd><span lang="en">J does not say which graph is right — that is w(E) and the positive control — nor whether the graph helps prediction — that is rule (a)–(c).</span><span lang="ru">J не говорит, какой граф верен — для этого служат w(E) и положительный контроль, — и полезен ли граф для предсказания — для этого служит правило (а)–(в).</span></dd>
+      <dt><span lang="en">Limitation</span><span lang="ru">Ограничение</span></dt>
+      <dd><span lang="en">If the label is defined through a feature, y<sub>j</sub> = 1[ℓ<sub>j</sub> ≤ ℓ<sub>min</sub> + δ] with ℓ<sub>j</sub> ∈ X, then AUROC(−ℓ<sub>j</sub>) = 1 (2.18.9): the task is trivial.</span><span lang="ru">Если метка задана через признак, y<sub>j</sub> = 1[ℓ<sub>j</sub> ≤ ℓ<sub>min</sub> + δ], ℓ<sub>j</sub> ∈ X, то AUROC(−ℓ<sub>j</sub>) = 1 (2.18.9): задача тривиальна.</span></dd>
+    </dl>
+    <div class="mh-formulas">
+      <div class="mh-tex mh-display" data-tex="J(E_1,E_2)=\frac{\lvert E_1\cap E_2\rvert}{\lvert E_1\cup E_2\rvert},\qquad w(E)=\overline{\mathbb 1[g_i=g_j]}_{(i,j)\in E}\ \ \text{vs}\ \ w_{\mathrm{rnd}}=\frac{\sum_g n_g(n_g-1)}{n(n-1)},\qquad \mathrm{AUROC}=P(\text{score}_+>\text{score}_-)" data-tex-ru="J(E_1,E_2)=\frac{\lvert E_1\cap E_2\rvert}{\lvert E_1\cup E_2\rvert},\qquad w(E)=\overline{\mathbb 1[g_i=g_j]}_{(i,j)\in E}\ \ \text{против}\ \ w_{\mathrm{rnd}}=\frac{\sum_g n_g(n_g-1)}{n(n-1)},\qquad \mathrm{AUROC}=P(\text{балл}_+>\text{балл}_-)"></div>
+    </div>
+    <div class="mh-lab" data-lab="K"></div>
+    <div class="mh-ref">
+      <h4><span lang="en">Values in My Research Work</span><span lang="ru">Значения в работе</span></h4>
+      <div class="table-scroll"><table class="mh-table">
+        <tr><td><span lang="en">J, brain: new graphs versus correlation / structural</span><span lang="ru">J, мозг: новые графы против корреляционного / структурного</span></td><td><span lang="en">0.59–0.65 / 0.32–0.37; all six hypotheses on three systems from 0 to 0.65</span><span lang="ru">0,59–0,65 / 0,32–0,37; все шесть гипотез на трёх системах — от 0 до 0,65</span></td><td>R1</td></tr>
+        <tr><td><span lang="en">w(E), brain (w<sub>rnd</sub> = 0.077)</span><span lang="ru">w(E), мозг (w<sub>rnd</sub> = 0,077)</span></td><td><span lang="en">phase synchrony 0.773, ensemble 0.755, partial correlation 0.749, cross-DFA 0.703, correlation 0.615, Granger 0.444</span><span lang="ru">фазовая синхронность 0,773, ансамбль 0,755, частная корреляция 0,749, кросс-DFA 0,703, корреляция 0,615, Грейнджер 0,444</span></td><td>R1</td></tr>
+        <tr><td><span lang="en">Positive control of the builders (w<sub>rnd</sub> = 0.294)</span><span lang="ru">Положительный контроль построителей (w<sub>rnd</sub> = 0,294)</span></td><td><span lang="en">w(E) 0.97–1.00 for all six builders</span><span lang="ru">w(E) 0,97–1,00 у всех шести построителей</span></td><td>R1</td></tr>
+        <tr><td><span lang="en">Single-feature AUROC, brain</span><span lang="ru">Однопризнаковые AUROC, мозг</span></td><td><span lang="en">line length 0.916, power asymmetry 0.894, δ-power 0.886, DFA 0.693; GATv2 on the structural graph 0.879, logistic regression and MLP 0.868 — no model beats one feature</span><span lang="ru">длина линии 0,916, асимметрия мощности 0,894, δ-мощность 0,886, DFA 0,693; GATv2 на структурном графе 0,879, логистическая регрессия и MLP 0,868 — ни одна модель не превосходит одного признака</span></td><td>R1</td></tr>
+      </table></div>
+    </div>
+    <p class="mh-take" data-take="K"></p>
+  </article>
+
+  <!-- ============ Harness -->
+  <article class="mh-card" id="math-H" data-demo="H">
+    <header class="mh-head">
+      <span class="mh-code">Σ.H · H0–H10</span><span class="rv-st proved"><span lang="en">harness</span><span lang="ru">средства</span></span>
+      <span class="mh-tags"><span lang="en">§2 of the source</span><span lang="ru">§2 источника</span></span>
+      <h3><span lang="en">The harness: a pipeline of handlers with one rule</span><span lang="ru">Средства: конвейер обработчиков с одним правилом</span></h3>
+    </header>
+    <p class="mh-lede"><span lang="en">Everything is tuned on the background only; the output is a testable hypothesis. Parameters θ are fixed before the run and are not tuned on the results under grouping. Click a handler to see its contract; tick a box under “Break a rule” to see which check catches the fault.</span><span lang="ru">Всё настраивается только на фоне, на выходе — проверяемая гипотеза. Параметры θ фиксируются до расчёта и не подбираются по результатам при группировке. Щёлкните обработчик, чтобы увидеть его контракт; отметьте флажок в «Нарушить правило», чтобы увидеть, какая проверка ловит ошибку.</span></p>
+    <div class="mh-formulas">
+      <div class="mh-tex mh-display" data-tex="h_\theta:\ \big(\mathbf X_{1:T_b},\ \text{dictionary}\big)\ \longmapsto\ \big(\mathcal H,\ \text{check},\ \text{manifest}\big)" data-tex-ru="h_\theta:\ \big(\mathbf X_{1:T_b},\ \text{словарь объекта}\big)\ \longmapsto\ \big(\mathcal H,\ \text{проверка},\ \text{manifest}\big)"></div>
+    </div>
+    <div class="mh-lab" data-lab="H"></div>
+  </article>
+</section>
+
+
 <section id="s3">
   <header class="sec-head">
     <span class="num">3</span>
@@ -1603,6 +2053,9 @@
 <script src="js/p3-agent.js"></script>
 <script src="js/p3-arch.js"></script>
 <script src="js/conclusion.js"></script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="js/math-core.js"></script>
+<script src="js/math.js"></script>
 <script src="js/literature-core.js"></script>
 <script src="js/literature.js"></script>
 <script src="js/site.js"></script>
