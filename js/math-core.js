@@ -38,21 +38,21 @@
   }
 
   // ------------------------------------------------------------ M1 (statement 2.18.1)
-  /** μ_r(π) = Σ_{j=1..r} π^{−j}: mean number of observations to the end of the first run of r exceedances. */
-  function mu(pi, r) { var s = 0; for (var j = 1; j <= r; j++) s += Math.pow(pi, -j); return s; }
-  /** Closed form (1 − π^r) / ((1 − π) π^r); equals mu() for 0 < π < 1. */
-  function muClosed(pi, r) { return (1 - Math.pow(pi, r)) / ((1 - pi) * Math.pow(pi, r)); }
+  /** μ_r(p) = Σ_{j=1..r} p^{−j}: mean number of observations to the end of the first run of r exceedances. */
+  function mu(p, r) { var s = 0; for (var j = 1; j <= r; j++) s += Math.pow(p, -j); return s; }
+  /** Closed form (1 − p^r) / ((1 − p) p^r); equals mu() for 0 < p < 1. */
+  function muClosed(p, r) { return (1 - Math.pow(p, r)) / ((1 - p) * Math.pow(p, r)); }
   function arl0(gamma, r) { return mu(1 - gamma, r); }
   /** Lower bound ARL₀ ≥ (1 − γ)^{−r}. */
   function arlBound(gamma, r) { return Math.pow(1 - gamma, -r); }
-  /** Onset bias E[t̂ − t*] = μ_r(π₁) − r = Σ (π₁^{−j} − 1), with t̂ = τ_r − r + 1. */
-  function onsetBias(pi1, r) { return mu(pi1, r) - r; }
-  /** Alarm delay E[τ_r − t*] = μ_r(π₁) − 1. */
-  function alarmDelay(pi1, r) { return mu(pi1, r) - 1; }
+  /** Onset bias E[t̂ − t*] = μ_r(p₁) − r = Σ (p₁^{−j} − 1), with t̂ = τ_r − r + 1. */
+  function onsetBias(p1, r) { return mu(p1, r) - r; }
+  /** Alarm delay E[τ_r − t*] = μ_r(p₁) − 1. */
+  function alarmDelay(p1, r) { return mu(p1, r) - 1; }
   /**
    * Toy extension (not in the source): dependent exceedances as a two-state Markov chain,
    * P(B_t = 1 | B_{t−1} = 0) = p01, P(B_t = 1 | B_{t−1} = 1) = p11. States k = 0…r−1 = current run length,
-   * reaching r absorbs. ARL = αᵀ(I − Q)^{−1} 1 with α = e₀. With p01 = p11 = π it equals μ_r(π).
+   * reaching r absorbs. ARL = νᵀ(I − Q)^{−1} 1 with ν = e₀. With p01 = p11 = p it equals μ_r(p).
    */
   function arlMarkov(p01, p11, r) {
     var I_Q = [], one = [];
@@ -67,15 +67,15 @@
   }
   /** Stationary exceedance probability of that chain: P(B = 1) = p01 / (1 − p11 + p01). */
   function markovStationary(p01, p11) { return p01 / (1 - p11 + p01); }
-  /** Clustered exceedances (extremal index θ): ARL₀ ≈ [θ π₀ P(L ≥ r)]^{−1}. */
-  function arlCluster(theta, pi0, pLr) { return 1 / (theta * pi0 * pLr); }
-  /** Threshold error from a short background, π̂₀ = π₀(1 + δ): ln ARL₀(π̂₀) ≈ ln ARL₀(π₀) − r ln(1 + δ). */
+  /** Clustered exceedances (extremal index θ): ARL₀ ≈ [θ p₀ P(L ≥ r)]^{−1}. */
+  function arlCluster(theta, p0, pLr) { return 1 / (theta * p0 * pLr); }
+  /** Threshold error from a short background, p̂₀ = p₀(1 + δ): ln ARL₀(p̂₀) ≈ ln ARL₀(p₀) − r ln(1 + δ). */
   function arlShortBackground(arl, r, delta) { return Math.exp(Math.log(arl) - r * Math.log(1 + delta)); }
-  /** Monte Carlo: length of the first run of r successes of probability π (counted in observations). */
-  function simulateRunLength(pi, r, rng, cap) {
+  /** Monte Carlo: length of the first run of r successes of probability p (counted in observations). */
+  function simulateRunLength(p, r, rng, cap) {
     cap = cap || 1e7;
     var run = 0;
-    for (var t = 1; t <= cap; t++) { run = rng.uniform() < pi ? run + 1 : 0; if (run >= r) return t; }
+    for (var t = 1; t <= cap; t++) { run = rng.uniform() < p ? run + 1 : 0; if (run >= r) return t; }
     return cap;
   }
   function simulateRunLengthMarkov(p01, p11, r, rng, cap) {
@@ -191,7 +191,7 @@
   function arrivalTimes(d, Obs, s, c, sigma, tStar, rng) {
     return Obs.map(function (o) { return tStar + d[s][o] / c + sigma * rng.normal(); });
   }
-  /** Statement 2.18.4 (p = 1): π_rnd ≈ ⌈w/h⌉ / N_w. */
+  /** Statement 2.18.4 (p = 1): p_rnd ≈ ⌈w/h⌉ / N_w. */
   function piRandom(w, h, Nw) { return Math.ceil(w / h) / Nw; }
   /** One-sided binomial tail P(X ≥ k), X ~ Bin(n, p). */
   function binomTail(k, n, p) {

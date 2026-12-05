@@ -23,7 +23,7 @@ report(rel(M.arl0(0.999, 3), 1001001000, 1e-12), "M1  ARL0(gamma 0.999, r 3)", M
 [[0.5, [1, 4, 11]], [0.8, [0.25, 0.8125, 1.765625]]].forEach(function (c) {
   c[1].forEach(function (want, i) {
     var got = M.onsetBias(c[0], i + 1);
-    report(near(got, want, 1e-12), "M1  onset bias pi1 = " + c[0] + ", r = " + (i + 1), got, want);
+    report(near(got, want, 1e-12), "M1  onset bias p1 = " + c[0] + ", r = " + (i + 1), got, want);
   });
 });
 report(near(M.alarmDelay(0.5, 3), 13, 1e-12), "M1  alarm delay mu_3(0.5) - 1 = 13", M.alarmDelay(0.5, 3), 13);
@@ -39,7 +39,7 @@ var rng = O.makeRng("math-check-mc");
   var n = 4000, xs = [];
   for (var i = 0; i < n; i++) xs.push(M.simulateRunLength(c[0], c[1], rng));
   var m = M.sum(xs) / n, se = Math.sqrt(M.variance(xs) / n), want = M.mu(c[0], c[1]);
-  report(Math.abs(m - want) <= 3 * se, "M1  Monte Carlo within 3 SE of mu_r, pi = " + c[0] + ", r = " + c[1], m, want);
+  report(Math.abs(m - want) <= 3 * se, "M1  Monte Carlo within 3 SE of mu_r, p = " + c[0] + ", r = " + c[1], m, want);
 });
 
 // ------------------------------------------------------------ H1

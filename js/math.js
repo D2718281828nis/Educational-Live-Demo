@@ -53,11 +53,11 @@
   // ------------------------------------------------------------ notation (§0) and hover tooltips
   var NOTATION = [
     ["p,\\ T_b", "p", "T_b", "number of observed channels; background length", "число наблюдаемых каналов; длина фона"],
-    ["I_t", "I_t", null, "aggregated state indicator", "агрегированный индикатор состояния"],
-    ["u,\\ q", "u", "q", "tail threshold and its quantile", "порог хвоста и его квантиль"],
+    ["I_t,\\ k_{\\mathrm{top}}", "I_t", "k_{\\mathrm{top}}", "aggregated state indicator; number of averaged channels with the largest deviations", "агрегированный индикатор состояния; число усредняемых каналов с наибольшими отклонениями"],
+    ["p_{\\gamma},\\ q", "p_{\\gamma}", "q", "tail threshold and its quantile", "порог хвоста и его квантиль"],
     ["\\gamma,\\ q_{\\mathrm{EVT}}", "\\gamma", "q_{\\mathrm{EVT}}", "non-exceedance level of the alarm threshold on the background; alarm threshold", "уровень непревышения порога тревоги на фоне; порог тревоги"],
     ["r", "r", null, "number of exceedances in a row (persistence rule)", "число превышений подряд (правило устойчивости)"],
-    ["\\pi_0,\\ \\pi_1", "\\pi_0", "\\pi_1", "probability of an exceedance before and after t*", "вероятность превышения до и после t*"],
+    ["p_0,\\ p_1", "p_0", "p_1", "probability of an exceedance before and after t*", "вероятность превышения до и после t*"],
     ["c", "c", null, "propagation speed over the graph", "скорость распространения по графу"],
     ["K,\\ R", "K", "R", "number of folds and seeds", "число фолдов и затравок"],
     ["m,\\ g", "m", "g", "size of a physical group; group label of a node (shaft, engine, sector)", "размер физической группы; метка группы узла (ствол, двигатель, сектор)"],
@@ -80,7 +80,7 @@
       var tex = el.getAttribute("data-tex") || el.getAttribute("data-live") || "", list = [];
       NOTATION.forEach(function (n) {
         var hit = [n[1], n[2]].some(function (sym) { return sym && symbolIn(tex, sym); });
-        if (hit) list.push(n[0].replace(/\\[a-zA-Z]+\{?|[{}\\]/g, function (m) { return m === "\\gamma" ? "γ" : m === "\\pi" ? "π" : m === "\\Theta" ? "Θ" : m === "\\Phi" ? "Φ" : ""; }).replace(/_0/g, "₀").replace(/_1/g, "₁") + " — " + L(n[3], n[4]));
+        if (hit) list.push(n[0].replace(/\\[a-zA-Z]+\{?|[{}\\]/g, function (m) { return m === "\\gamma" ? "γ" : m === "\\Theta" ? "Θ" : m === "\\Phi" ? "Φ" : ""; }).replace(/_0/g, "₀").replace(/_1/g, "₁") + " — " + L(n[3], n[4]));
       });
       if (list.length) el.title = list.join("\n"); else el.removeAttribute("title");
     });
@@ -253,9 +253,9 @@
   // ============================================================ M1
   var GAMMAS = [0.9, 0.95, 0.97, 0.98, 0.99, 0.995, 0.999, 0.9995, 0.9999];
   var WINDOWS = {
-    brain: { en: "1 s windows (brain)", ru: "окна 1 с (мозг)", per: 31557600, unitEn: "years", unitRu: "лет" },
-    engine: { en: "1 cycle (engine)", ru: "1 цикл (двигатель)", per: 1, unitEn: "cycles", unitRu: "циклов" },
-    market: { en: "1 trading day (market)", ru: "1 торговый день (рынок)", per: 252, unitEn: "trading years (252 days)", unitRu: "торговых лет (252 дня)" }
+    brain: { en: "1 s windows (brain)", ru: "окна 1 с (мозг)", per: 31557600, unitEn: "years", unitRu: "лет", stepEn: "s", stepRu: "с" },
+    engine: { en: "1 cycle (engine)", ru: "1 цикл (двигатель)", per: 1, unitEn: "cycles", unitRu: "циклов", stepEn: "cycles", stepRu: "циклов" },
+    market: { en: "1 trading day (market)", ru: "1 торговый день (рынок)", per: 252, unitEn: "trading years (252 days)", unitRu: "торговых лет (252 дня)", stepEn: "trading days", stepRu: "торговых дней" }
   };
   var mcM1 = null;
   var DEF_M1 = {
@@ -263,7 +263,7 @@
     controls: [
       { type: "range", key: "gamma", en: "Threshold level γ (log scale of 1 − γ)", ru: "Уровень порога γ (лог. шкала 1 − γ)", values: GAMMAS, value: 0.999, fmt: function (v) { return num(v, v >= 0.999 ? 4 : 3); } },
       { type: "range", key: "r", en: "Persistence rule r", ru: "Правило устойчивости r", min: 1, max: 6, step: 1, value: 3, d: 0 },
-      { type: "range", key: "pi1", en: "π₁ after the onset", ru: "π₁ после начала", min: 0.3, max: 0.99, step: 0.01, value: 0.5 },
+      { type: "range", key: "p1", en: "p₁ after the onset", ru: "p₁ после начала", min: 0.3, max: 0.99, step: 0.01, value: 0.5 },
       { type: "select", key: "win", en: "Window length", ru: "Длина окна", value: "brain", options: [["brain", WINDOWS.brain.en, WINDOWS.brain.ru], ["engine", WINDOWS.engine.en, WINDOWS.engine.ru], ["market", WINDOWS.market.en, WINDOWS.market.ru]] },
       { type: "check", key: "markov", en: "Dependent exceedances (Markov, toy)", ru: "Зависимые превышения (Марков, игрушечный)", value: false },
       { type: "range", key: "p11", en: "p₁₁ = P(B_t = 1 | B_{t−1} = 1)", ru: "p₁₁ = P(B_t = 1 | B_{t−1} = 1)", min: 0, max: 0.95, step: 0.05, value: 0.5 },
@@ -273,12 +273,12 @@
       { type: "button", key: "noise", en: "New noise", ru: "Новый шум", onClick: newSeed("M1") }
     ],
     render: function (lab) {
-      var s = lab.st, pi0 = 1 - s.gamma, r = s.r, arl = M.mu(pi0, r), bound = M.arlBound(s.gamma, r), win = WINDOWS[s.win];
-      var p01 = Math.max(1e-12, pi0 * (1 - s.p11) / (1 - pi0)), arlM = s.markov ? M.arlMarkov(p01, s.p11, r) : null;
-      var arlD = M.arlShortBackground(s.markov ? arlM : arl, r, s.delta), bias = M.onsetBias(s.pi1, r), delay = M.alarmDelay(s.pi1, r);
+      var s = lab.st, p0 = 1 - s.gamma, r = s.r, arl = M.mu(p0, r), bound = M.arlBound(s.gamma, r), win = WINDOWS[s.win];
+      var p01 = Math.max(1e-12, p0 * (1 - s.p11) / (1 - p0)), arlM = s.markov ? M.arlMarkov(p01, s.p11, r) : null;
+      var arlD = M.arlShortBackground(s.markov ? arlM : arl, r, s.delta), bias = M.onsetBias(s.p1, r), delay = M.alarmDelay(s.p1, r);
       lab.input("p11").disabled = !s.markov;
       // (a) ARL₀ for r = 1…6, exact versus bound (log)
-      var rows = [1, 2, 3, 4, 5, 6].map(function (k) { return { r: k, exact: M.mu(pi0, k), bound: M.arlBound(s.gamma, k), markov: s.markov ? M.arlMarkov(p01, s.p11, k) : null }; });
+      var rows = [1, 2, 3, 4, 5, 6].map(function (k) { return { r: k, exact: M.mu(p0, k), bound: M.arlBound(s.gamma, k), markov: s.markov ? M.arlMarkov(p01, s.p11, k) : null }; });
       var ymax = Math.max(10, rows[5].exact * 3), ymin = 1;
       var figA = plot({ w: 520, h: 210, x: [0.5, 6.5], y: [ymin, ymax], logY: true, yticks: logTicks(ymin, ymax).filter(function (_, i, a) { return a.length < 9 || i % 3 === 0; }), yfmt: pow10,
         xticks: [1, 2, 3, 4, 5, 6], xfmt: function (v) { return "r = " + v; }, ylabel: "ARL₀", label: "ARL0 by r",
@@ -291,10 +291,12 @@
             return out;
           }).join("");
         } });
+      // (t) time-series example: indicator I_t, threshold, onset, alarm, delay
+      var ts = m1Series(p0, s.p1, r), figTS = m1SeriesFigure(ts, r, win);
       // (b) Bernoulli strip around the onset
       var rng = rngOf("M1"), n = 48, tStar = 16, cells = [], run = 0, tau = -1;
       for (var t = 0; t < n; t++) {
-        var p = t < tStar ? Math.max(pi0, 0.02) : s.pi1, b = rng.uniform() < p;
+        var p = t < tStar ? Math.max(p0, 0.02) : s.p1, b = rng.uniform() < p;
         cells.push(b);
         if (t >= tStar && tau < 0) { run = b ? run + 1 : 0; if (run >= r) tau = t; }
       }
@@ -308,39 +310,42 @@
         var th = tau - r + 1;
         strip += '<text class="mh-vlabel" x="' + (12 + th * cw) + '" y="54">t̂ = τ_r − r + 1</text><text class="mh-vlabel" x="' + (12 + tau * cw) + '" y="66">τ_r</text>';
       }
-      strip += "</svg>" + '<p class="mh-note">' + esc(L("Exceedance strip: background before t* (π₀ shown ≥ 0.02 to be visible), π₁ after it.", "Полоса превышений: фон до t* (π₀ показано ≥ 0,02, чтобы было видно), π₁ после.")) + "</p>";
-      // (c) Monte Carlo of the delay τ_r − t* + 1 with probability π₁
+      strip += "</svg>" + '<p class="mh-note">' + esc(L("Exceedance strip: background before t* (p₀ shown ≥ 0.02 to be visible), p₁ after it.", "Полоса превышений: фон до t* (p₀ показано ≥ 0,02, чтобы было видно), p₁ после.")) + "</p>";
+      // (c) Monte Carlo of the delay τ_r − t* + 1 with probability p₁
       var mcHTML = "";
       if (s.mc) {
-        var key = [s.pi1, r, seedOf("M1mc")].join("|");
+        var key = [s.p1, r, seedOf("M1mc")].join("|");
         if (!mcM1 || mcM1.key !== key) {
           var rm = M.makeRng("M1mc", seedOf("M1mc")), xs = [];
-          for (var i = 0; i < 2000; i++) xs.push(M.simulateRunLength(s.pi1, r, rm, 1e6));
+          for (var i = 0; i < 2000; i++) xs.push(M.simulateRunLength(s.p1, r, rm, 1e6));
           mcM1 = { key: key, xs: xs, mean: M.sum(xs) / xs.length, se: Math.sqrt(M.variance(xs) / xs.length) };
         }
-        var mu1 = M.mu(s.pi1, r), xmax = Math.min(Math.max.apply(null, mcM1.xs), Math.max(10, mu1 * 4)), bins = 30, bw2 = Math.max(1, Math.ceil(xmax / bins)), hist = new Array(bins).fill(0);
+        var mu1 = M.mu(s.p1, r), xmax = Math.min(Math.max.apply(null, mcM1.xs), Math.max(10, mu1 * 4)), bins = 30, bw2 = Math.max(1, Math.ceil(xmax / bins)), hist = new Array(bins).fill(0);
         mcM1.xs.forEach(function (x) { var k = Math.min(bins - 1, Math.floor((x - 1) / bw2)); hist[k]++; });
         var hmax = Math.max.apply(null, hist);
-        mcHTML = plot({ w: 520, h: 170, x: [1, 1 + bins * bw2], y: [0, hmax * 1.1], xticks: [1, Math.round(mu1), 1 + bins * bw2], yticks: [0, hmax], xlabel: L("observations to the end of the first run of r (π = π₁)", "наблюдений до конца первой серии из r (π = π₁)"), label: "Monte Carlo histogram",
+        mcHTML = plot({ w: 520, h: 170, x: [1, 1 + bins * bw2], y: [0, hmax * 1.1], xticks: [1, Math.round(mu1), 1 + bins * bw2], yticks: [0, hmax], xlabel: L("observations to the end of the first run of r (p = p₁)", "наблюдений до конца первой серии из r (p = p₁)"), label: "Monte Carlo histogram",
           draw: function (sx, sy, dm) {
             return hist.map(function (c, k) { return '<rect class="mh-bar1" x="' + sx(1 + k * bw2).toFixed(1) + '" width="' + Math.max(1, sx(1 + (k + 1) * bw2) - sx(1 + k * bw2) - 1).toFixed(1) + '" y="' + sy(c).toFixed(1) + '" height="' + (dm.h - dm.pad.b - sy(c)).toFixed(1) + '"/>'; }).join("") +
-              vline(mu1, sx, dm, "mh-vt", "μ_r(π₁) = " + num(mu1, 2)) + vline(mcM1.mean, sx, dm, "mh-vq", L("MC mean ", "среднее МК ") + num(mcM1.mean, 2), 1);
-          } }) + '<p class="mh-note">' + esc(L("Toy example: 2000 runs, mean ", "Игрушечный пример: 2000 прогонов, среднее ")) + num(mcM1.mean, 2) + " ± " + num(mcM1.se, 2) + esc(L(" (SE) versus μ_r(π₁) = ", " (ст. ош.) против μ_r(π₁) = ")) + num(mu1, 2) + "</p>";
+              vline(mu1, sx, dm, "mh-vt", "μ_r(p₁) = " + num(mu1, 2)) + vline(mcM1.mean, sx, dm, "mh-vq", L("MC mean ", "среднее МК ") + num(mcM1.mean, 2), 1);
+          } }) + '<p class="mh-note">' + esc(L("Toy example: 2000 runs, mean ", "Игрушечный пример: 2000 прогонов, среднее ")) + num(mcM1.mean, 2) + " ± " + num(mcM1.se, 2) + esc(L(" (SE) versus μ_r(p₁) = ", " (ст. ош.) против μ_r(p₁) = ")) + num(mu1, 2) + "</p>";
       }
-      lab.fig.innerHTML = '<div class="legend"><span class="key"><i class="mh-sw mh-bar1"></i>' + esc(L("exact μ_r(1 − γ)", "точно μ_r(1 − γ)")) + '</span><span class="key"><i class="mh-sw mh-bar2"></i>' + esc(L("bound (1 − γ)^−r", "граница (1 − γ)^−r")) + "</span>" +
-        (s.markov ? '<span class="key"><i class="mh-sw mh-bar3"></i>' + esc(L("Markov, same rate π₀", "Марков, та же частота π₀")) + "</span>" : "") + "</div>" + figA + strip + mcHTML;
+      lab.fig.innerHTML = figTS + '<div class="legend"><span class="key"><i class="mh-sw mh-bar1"></i>' + esc(L("exact μ_r(1 − γ)", "точно μ_r(1 − γ)")) + '</span><span class="key"><i class="mh-sw mh-bar2"></i>' + esc(L("bound (1 − γ)^−r", "граница (1 − γ)^−r")) + "</span>" +
+        (s.markov ? '<span class="key"><i class="mh-sw mh-bar3"></i>' + esc(L("Markov, same rate p₀", "Марков, та же частота p₀")) + "</span>" : "") + "</div>" + figA + strip + mcHTML;
       var timeVal = (s.markov ? arlM : arl) / win.per;
+      var tsLine = ts.tau >= 0
+        ? esc(L("Series above: alarm τ_r − t* = ", "Ряд выше: тревога τ_r − t* = ")) + "<b>" + ts.delay + "</b> " + esc(L(win.stepEn, win.stepRu)) + esc(L(", t̂ − t* = ", ", t̂ − t* = ")) + "<b>" + (ts.tau - r + 1 - ts.tStar) + "</b>" + (ts.falseAt >= 0 ? esc(L("; a false alarm at t = ", "; ложная тревога при t = ")) + ts.falseAt : "")
+        : esc(L("Series above: no alarm inside the event (run of r not reached)", "Ряд выше: тревоги внутри события нет (серия из r не набрана)"));
       lab.out.innerHTML =
-        "<b>ARL₀ = μ<sub>" + r + "</sub>(" + num(pi0, pi0 < 0.001 ? 4 : 3) + ") = " + big(arl) + "</b> " + esc(L("windows; bound ", "окон; граница ")) + big(bound) + "<br>" +
+        "<b>ARL₀ = μ<sub>" + r + "</sub>(" + num(p0, p0 < 0.001 ? 4 : 3) + ") = " + big(arl) + "</b> " + esc(L("windows; bound ", "окон; граница ")) + big(bound) + "<br>" +
         esc(L("In time: ", "Во времени: ")) + "<b>" + big(timeVal) + " " + esc(L(win.unitEn, win.unitRu)) + "</b>" +
         (s.markov ? "<br>" + esc(L("Markov chain (p₀₁ = ", "Марковская цепь (p₀₁ = ")) + num(p01, 5) + ", p₁₁ = " + num(s.p11, 2) + "): ARL₀ = <b>" + big(arlM) + "</b>" + esc(L(" — clusters shorten it", " — кластеры его сокращают")) : "") +
-        (s.delta !== 0 ? "<br>" + esc(L("Short background, π̂₀ = π₀(1 + δ): ARL₀ ≈ ", "Короткий фон, π̂₀ = π₀(1 + δ): ARL₀ ≈ ")) + "<b>" + big(arlD) + "</b>" : "") +
-        "<br>" + esc(L("Onset bias E[t̂ − t*] = ", "Смещение начала E[t̂ − t*] = ")) + "<b>" + num(bias, 2) + "</b>" + esc(L(" observations; alarm delay E[τ_r − t*] = ", " наблюдения; запаздывание тревоги E[τ_r − t*] = ")) + "<b>" + num(delay, 2) + "</b>";
+        (s.delta !== 0 ? "<br>" + esc(L("Short background, p̂₀ = p₀(1 + δ): ARL₀ ≈ ", "Короткий фон, p̂₀ = p₀(1 + δ): ARL₀ ≈ ")) + "<b>" + big(arlD) + "</b>" : "") +
+        "<br>" + esc(L("Onset bias E[t̂ − t*] = ", "Смещение начала E[t̂ − t*] = ")) + "<b>" + num(bias, 2) + "</b>" + esc(L(" observations; alarm delay E[τ_r − t*] = ", " наблюдения; запаздывание тревоги E[τ_r − t*] = ")) + "<b>" + num(delay, 2) + "</b> " + esc(L(win.stepEn, win.stepRu)) + "<br>" + tsLine;
       // live formula: μ_r(1 − γ) with the terms
       var terms = [];
-      for (var j = 1; j <= r; j++) terms.push(texBig(Math.pow(pi0, -j)));
-      var live = "\\mu_{" + r + "}(" + texNum(pi0, pi0 < 0.001 ? 4 : 3) + ")=" + (r <= 4 ? terms.join("+") + "=" : "") + texBig(arl) +
-        ",\\quad \\mathbb E[\\hat t-t^{*}]=\\mu_{" + r + "}(" + texNum(s.pi1, 2) + ")-" + r + "=" + texNum(bias, 2);
+      for (var j = 1; j <= r; j++) terms.push(texBig(Math.pow(p0, -j)));
+      var live = "\\mu_{" + r + "}(" + texNum(p0, p0 < 0.001 ? 4 : 3) + ")=" + (r <= 4 ? terms.join("+") + "=" : "") + texBig(arl) +
+        ",\\quad \\mathbb E[\\hat t-t^{*}]=\\mu_{" + r + "}(" + texNum(s.p1, 2) + ")-" + r + "=" + texNum(bias, 2);
       // takeaway: two moving bars
       var rare = arl >= 1e6, early = bias <= 20;
       var maxLog = Math.log10(M.mu(0.0001, 6)), barA = Math.min(100, 100 * Math.log10(Math.max(1, arl)) / maxLog), barB = Math.min(100, 100 * bias / M.onsetBias(0.3, 6));
@@ -352,6 +357,56 @@
       return { live: live, take: take, good: rare && early };
     }
   };
+  /** Toy indicator for M1: background I_t ~ Exp(1), so the threshold −ln(1 − γ) is exceeded with probability p₀ = 1 − γ exactly;
+   * during the event I_t = Exp(1) + shift with P(I_t > q) = p₁. One uniform per step, so moving γ, r or p₁ keeps the same noise. */
+  function m1Series(p0, p1, r) {
+    var n = 200, tb = 100, tStar = 120, dur = 60, q = -Math.log(p0), shift = q + Math.log(p1), rng = rngOf("M1", "ts"), x = [], exc = [];
+    for (var t = 0; t < n; t++) {
+      var e = -Math.log(Math.max(1e-300, rng.uniform())), inEv = t >= tStar && t < tStar + dur;
+      x.push(e + (inEv ? shift : 0)); exc.push(x[t] > q);
+    }
+    var falseAt = -1, tau = -1, run = 0;
+    for (t = 0; t < tStar && falseAt < 0; t++) { run = exc[t] ? run + 1 : 0; if (run >= r) falseAt = t; }
+    run = 0; // the detector is re-armed at t*: the delay is measured from the onset
+    for (t = tStar; t < tStar + dur && tau < 0; t++) { run = exc[t] ? run + 1 : 0; if (run >= r) tau = t; }
+    return { n: n, tb: tb, tStar: tStar, dur: dur, q: q, x: x, exc: exc, tau: tau, falseAt: falseAt, delay: tau >= 0 ? tau - tStar : null };
+  }
+  function m1SeriesFigure(ts, r, win) {
+    var ymax = Math.max(ts.q * 1.25, Math.max.apply(null, ts.x) * 1.05), yt = [0, Math.round(ts.q)];
+    var svg = plot({ w: 520, h: 230, pad: { l: 40, r: 14, t: 30, b: 34 }, x: [0, ts.n - 1], y: [0, ymax], yticks: yt, yfmt: function (v) { return num(v, 0); },
+      xticks: [0, ts.tb, ts.tStar, ts.n - 1], xlabel: L("time, observations (" + win.stepEn + ")", "время, наблюдения (" + win.stepRu + ")"), label: "indicator time series with threshold, onset and alarm",
+      draw: function (sx, sy, dm) {
+        var bot = dm.h - dm.pad.b, top = dm.pad.t, out = "";
+        // background used for the threshold, and the event interval
+        out += '<rect x="' + sx(0).toFixed(1) + '" y="' + top + '" width="' + (sx(ts.tb) - sx(0)).toFixed(1) + '" height="' + (bot - top) + '" class="mh-cell-off" style="opacity:0.45"/>';
+        out += '<rect x="' + sx(ts.tStar).toFixed(1) + '" y="' + top + '" width="' + (sx(ts.tStar + ts.dur) - sx(ts.tStar)).toFixed(1) + '" height="' + (bot - top) + '" class="mh-cell-on" style="opacity:0.1"/>';
+        out += '<text class="mh-vlabel" x="' + (sx(0) + 3) + '" y="' + (top + 11) + '">' + esc(L("background → threshold", "фон → порог")) + "</text>";
+        out += poly(ts.x.map(function (v, i) { return [i, Math.min(v, ymax)]; }), sx, sy, "mh-line1");
+        out += '<line class="mh-vq" x1="' + sx(0) + '" x2="' + sx(ts.n - 1) + '" y1="' + sy(ts.q).toFixed(1) + '" y2="' + sy(ts.q).toFixed(1) + '"/>' +
+          '<text class="mh-vlabel mh-vq-t" x="' + (sx(ts.n - 1) - 2) + '" y="' + (sy(ts.q) - 4).toFixed(1) + '" text-anchor="end">q_EVT</text>';
+        ts.x.forEach(function (v, i) {
+          if (!ts.exc[i]) return;
+          var inRun = ts.tau >= 0 && i > ts.tau - r && i <= ts.tau, isFalse = ts.falseAt >= 0 && i > ts.falseAt - r && i <= ts.falseAt;
+          out += '<circle r="' + (inRun || isFalse ? 3.2 : 2.2) + '" cx="' + sx(i).toFixed(1) + '" cy="' + sy(Math.min(v, ymax)).toFixed(1) + '" class="' + (isFalse ? "mh-dot-bad" : "mh-dot2") + '"/>';
+        });
+        out += vline(ts.tStar, sx, dm, "mh-vt", "t*", -1.6);
+        if (ts.falseAt >= 0) out += vline(ts.falseAt, sx, dm, "mh-ve", L("false alarm", "ложная тревога"), -1.6);
+        if (ts.tau >= 0) {
+          var th = ts.tau - r + 1, yb = bot - 8;
+          out += vline(ts.tau, sx, dm, "mh-ve", "τ_r", -0.6);
+          if (th !== ts.tau) out += vline(th, sx, dm, "mh-vg");
+          out += '<line class="mh-axis" x1="' + sx(ts.tStar).toFixed(1) + '" x2="' + sx(ts.tau).toFixed(1) + '" y1="' + yb + '" y2="' + yb + '" stroke-width="2"/>' +
+            '<line class="mh-axis" x1="' + sx(ts.tStar).toFixed(1) + '" x2="' + sx(ts.tStar).toFixed(1) + '" y1="' + (yb - 4) + '" y2="' + (yb + 4) + '"/>' +
+            '<line class="mh-axis" x1="' + sx(ts.tau).toFixed(1) + '" x2="' + sx(ts.tau).toFixed(1) + '" y1="' + (yb - 4) + '" y2="' + (yb + 4) + '"/>' +
+            '<text class="mh-vlabel" x="' + (sx(ts.tau) + 4).toFixed(1) + '" y="' + (yb - 3) + '">' + esc(L("delay ", "запаздывание ")) + ts.delay + "</text>";
+        }
+        return out;
+      } });
+    return '<div class="legend"><span class="key"><i class="mh-sw mh-bar1"></i>I_t</span><span class="key"><i class="mh-sw mh-bar2"></i>' + esc(L("threshold q_EVT and exceedances", "порог q_EVT и превышения")) +
+      '</span><span class="key"><i class="mh-sw mh-bar3"></i>' + esc(L("t̂ = τ_r − r + 1", "t̂ = τ_r − r + 1")) + "</span></div>" + svg +
+      '<p class="mh-note">' + esc(L("Toy example: background I_t ~ Exp(1), so P(I_t > q_EVT) = 1 − γ exactly; during the event (shaded, 60 observations) P(I_t > q_EVT) = p₁. The detector is re-armed at t*; the bracket is the alarm delay τ_r − t*.",
+        "Игрушечный пример: фон I_t ~ Exp(1), поэтому P(I_t > q_EVT) = 1 − γ точно; во время события (заливка, 60 наблюдений) P(I_t > q_EVT) = p₁. В t* детектор перезапускается; скобка — запаздывание тревоги τ_r − t*.")) + "</p>";
+  }
   function texBig(v) {
     if (v >= 1e15) { var e = Math.floor(Math.log10(v)); return texNum(v / Math.pow(10, e), 2) + "\\cdot10^{" + e + "}"; }
     if (Math.abs(v - Math.round(v)) < 1e-6 && v >= 10) v = Math.round(v);
@@ -541,10 +596,10 @@
       var s = lab.st, pr = M.piRandom(s.w, s.h, s.Nw), pv = M.binomTail(s.k, s.n, pr), pmf = [];
       for (var j = 0; j <= s.n; j++) pmf.push(Math.exp(M.lgamma(s.n + 1) - M.lgamma(j + 1) - M.lgamma(s.n - j + 1) + j * Math.log(pr) + (s.n - j) * Math.log(1 - pr)));
       var ym = Math.max.apply(null, pmf);
-      lab.fig.innerHTML = plot({ w: 520, h: 170, x: [-0.5, s.n + 0.5], y: [0, ym * 1.1], xticks: [0, Math.round(s.n / 2), s.n], yticks: [0, ym], yfmt: function (v) { return num(v, 2); }, xlabel: L("hits under the null Bin(n, π_rnd)", "попадания при нулевой гипотезе Bin(n, π_rnd)"), label: "binomial pmf",
+      lab.fig.innerHTML = plot({ w: 520, h: 170, x: [-0.5, s.n + 0.5], y: [0, ym * 1.1], xticks: [0, Math.round(s.n / 2), s.n], yticks: [0, ym], yfmt: function (v) { return num(v, 2); }, xlabel: L("hits under the null Bin(n, p_rnd)", "попадания при нулевой гипотезе Bin(n, p_rnd)"), label: "binomial pmf",
         draw: function (sx, sy, dm) { return pmf.map(function (v, k) { return '<rect class="' + (k >= s.k ? "mh-bar2" : "mh-bar1 mh-soft") + '" x="' + (sx(k) - 3).toFixed(1) + '" width="6" y="' + sy(v).toFixed(1) + '" height="' + (dm.h - dm.pad.b - sy(v)).toFixed(1) + '"/>'; }).join("") + vline(s.k, sx, dm, "mh-vq", "k = " + s.k); } });
-      lab.out.innerHTML = "<b>π_rnd = " + num(pr, 3) + "</b>; " + esc(L("expected hits by chance ", "ожидаемо случайных попаданий ")) + num(s.n * pr, 2) + "; " + esc(L("one-sided p = P(X ≥ k) = ", "односторонний p = P(X ≥ k) = ")) + "<b>" + (pv < 1e-4 ? "&lt; " + num(0.0001, 4) : num(pv, 4)) + "</b>";
-      return { live: "\\pi_{\\mathrm{rnd}}=\\lceil " + s.w + "/" + s.h + "\\rceil/" + s.Nw + "=" + texNum(pr, 3) + ",\\quad P(X\\geqslant" + s.k + ")" + (pv < 1e-4 ? "<10^{-4}" : "=" + texNum(pv, 4)) };
+      lab.out.innerHTML = "<b>p_rnd = " + num(pr, 3) + "</b>; " + esc(L("expected hits by chance ", "ожидаемо случайных попаданий ")) + num(s.n * pr, 2) + "; " + esc(L("one-sided p = P(X ≥ k) = ", "односторонний p = P(X ≥ k) = ")) + "<b>" + (pv < 1e-4 ? "&lt; " + num(0.0001, 4) : num(pv, 4)) + "</b>";
+      return { live: "p_{\\mathrm{rnd}}=\\lceil " + s.w + "/" + s.h + "\\rceil/" + s.Nw + "=" + texNum(pr, 3) + ",\\quad P(X\\geqslant" + s.k + ")" + (pv < 1e-4 ? "<10^{-4}" : "=" + texNum(pv, 4)) };
     }
   };
 
@@ -1021,11 +1076,11 @@
     H0: { x: 70, y: 90, en: "input and representation", ru: "вход и представление", out: ["input profile; features and phases of channels", "профиль входа; признаки и фазы каналов"], check: ["input validation; robustness to non-physical segments", "валидация входа; робастность к нефизическим сегментам"], gu: "утв. 2.18.2", repo: "R3, R1",
       tex: ["z_{t,j}=\\dfrac{\\lvert X_{t,j}-m_j\\rvert}{\\max(1.4826\\,\\mathrm{MAD}_j,\\ \\varepsilon)}", "Y_j(t)=\\sum_{\\tau\\le t}(x_j-\\bar x_j);\\ F_j(n)\\propto n^{\\alpha_j}"], demo: "#math-H0" },
     H1: { x: 70, y: 150, en: "“when”: POT/GPD + rule r", ru: "«когда»: POT/GPD + правило r", out: ["t̂, ARL₀, all episodes of the record", "t̂, ARL₀, все эпизоды записи"], check: ["false alarms on a normal segment; GEV", "ложные тревоги на нормальном участке; GEV"], gu: "М1, М9", repo: "R3, R1",
-      tex: ["q_{\\mathrm{EVT}}=u+\\dfrac{\\hat\\sigma}{\\hat\\xi}\\Big[\\Big(\\dfrac{1-\\gamma}{1-q}\\Big)^{-\\hat\\xi}-1\\Big]", "\\hat t=\\tau_r-r+1"], demo: "#math-H1" },
+      tex: ["q_{\\mathrm{EVT}}=p_{\\gamma}+\\dfrac{\\hat\\sigma}{\\hat\\xi}\\Big[\\Big(\\dfrac{1-\\gamma}{1-q}\\Big)^{-\\hat\\xi}-1\\Big]", "\\hat t=\\tau_r-r+1"], demo: "#math-H1" },
     H2: { x: 40, y: 220, en: "graph hypotheses + structure recovery", ru: "гипотезы графа + восстановление структуры", out: ["a set of graphs {G_i} and their match to the physical structure", "набор графов {G_i} и их соответствие физической структуре"], check: ["Jaccard, w(E) versus w_rnd, surrogates, positive control of builders", "Жаккар, w(E) против w_rnd, суррогаты, положительный контроль построителей"], gu: "М4 (раздельно), М8", repo: "R1, R3, R6",
       tex: ["J(E_1,E_2)=\\dfrac{\\lvert E_1\\cap E_2\\rvert}{\\lvert E_1\\cup E_2\\rvert}", "w(E)\\ \\text{vs}\\ w_{\\mathrm{rnd}}"], demo: "#math-K" },
-    H3T: { x: 175, y: 220, en: "temporal graph of windows (p = 1)", ru: "временной граф окон (p = 1)", out: ["onset window at p = 1", "окно начала при p = 1"], check: ["gate of M2; chance level π_rnd", "ворота М2; уровень случайности π_rnd"], gu: "М2", repo: "R3",
-      tex: ["\\pi_{\\mathrm{rnd}}\\approx\\lceil w/h\\rceil/N_w"], demo: "#math-M2" },
+    H3T: { x: 175, y: 220, en: "temporal graph of windows (p = 1)", ru: "временной граф окон (p = 1)", out: ["onset window at p = 1", "окно начала при p = 1"], check: ["gate of M2; chance level p_rnd", "ворота М2; уровень случайности p_rnd"], gu: "М2", repo: "R3",
+      tex: ["p_{\\mathrm{rnd}}\\approx\\lceil w/h\\rceil/N_w"], demo: "#math-M2" },
     H3: { x: 40, y: 290, en: "“where”: ranking, GATv2, occlusion", ru: "«где»: ранжирование, GATv2, окклюзия", out: ["P(s); onset window at p = 1", "P(s); окно начала при p = 1"], check: ["positive control; gate of M2", "положительный контроль; ворота М2"], gu: "М2", repo: "R3, R1, R2",
       tex: ["P(s=j)=\\operatorname{softmax}_j\\big(\\text{peak}_j+\\sqrt{E_j}+0.15\\,\\text{nbr}_j-0.5\\,\\text{lat}_j\\big)"], demo: "#math-M2" },
     H4: { x: 110, y: 360, en: "verification: value of the graph", ru: "верификация: ценность графа", out: ["decision on the value of the graph by rule (a)–(c)", "решение о ценности графа по правилу (а)–(в)"], check: ["grouping, ablation, Nadeau–Bengio, perturbations, specifications", "группировка, абляция, Надо–Бенжио, возмущения, спецификации"], gu: "М3, М4, М8, М9", repo: "R1, R6, R4",
