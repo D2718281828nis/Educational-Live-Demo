@@ -292,7 +292,7 @@
           }).join("");
         } });
       // (t) time-series example: indicator I_t, threshold, onset, alarm, delay
-      var ts = m1Series(p0, s.p1, r), figTS = m1SeriesFigure(ts, r, win);
+      var ts = m1Series(p0, s.p1, r), figTS = m1SeriesFigure(ts, r, win), figPair = m1PairFigure(s.gamma, s.p1, r);
       // (b) Bernoulli strip around the onset
       var rng = rngOf("M1"), n = 48, tStar = 16, cells = [], run = 0, tau = -1;
       for (var t = 0; t < n; t++) {
@@ -330,17 +330,17 @@
           } }) + '<p class="mh-note">' + esc(L("Toy example: 2000 runs, mean ", "Игрушечный пример: 2000 прогонов, среднее ")) + num(mcM1.mean, 2) + " ± " + num(mcM1.se, 2) + esc(L(" (SE) versus μ_r(p₁) = ", " (ст. ош.) против μ_r(p₁) = ")) + num(mu1, 2) + "</p>";
       }
       lab.fig.innerHTML = figTS + '<div class="legend"><span class="key"><i class="mh-sw mh-bar1"></i>' + esc(L("exact μ_r(1 − γ)", "точно μ_r(1 − γ)")) + '</span><span class="key"><i class="mh-sw mh-bar2"></i>' + esc(L("bound (1 − γ)^−r", "граница (1 − γ)^−r")) + "</span>" +
-        (s.markov ? '<span class="key"><i class="mh-sw mh-bar3"></i>' + esc(L("Markov, same rate p₀", "Марков, та же частота p₀")) + "</span>" : "") + "</div>" + figA + strip + mcHTML;
-      var timeVal = (s.markov ? arlM : arl) / win.per;
+        (s.markov ? '<span class="key"><i class="mh-sw mh-bar3"></i>' + esc(L("Markov, same rate p₀", "Марков, та же частота p₀")) + "</span>" : "") + "</div>" + figA + figPair + strip + mcHTML;
       var tsLine = ts.tau >= 0
         ? esc(L("Series above: alarm τ_r − t* = ", "Ряд выше: тревога τ_r − t* = ")) + "<b>" + ts.delay + "</b> " + esc(L(win.stepEn, win.stepRu)) + esc(L(", t̂ − t* = ", ", t̂ − t* = ")) + "<b>" + (ts.tau - r + 1 - ts.tStar) + "</b>" + (ts.falseAt >= 0 ? esc(L("; a false alarm at t = ", "; ложная тревога при t = ")) + ts.falseAt : "")
         : esc(L("Series above: no alarm inside the event (run of r not reached)", "Ряд выше: тревоги внутри события нет (серия из r не набрана)"));
       lab.out.innerHTML =
         "<b>ARL₀ = μ<sub>" + r + "</sub>(" + num(p0, p0 < 0.001 ? 4 : 3) + ") = " + big(arl) + "</b> " + esc(L("windows; bound ", "окон; граница ")) + big(bound) + "<br>" +
-        esc(L("In time: ", "Во времени: ")) + "<b>" + big(timeVal) + " " + esc(L(win.unitEn, win.unitRu)) + "</b>" +
+        esc(L("In time: ", "Во времени: ")) + "<b>" + esc(s.markov ? m1Time(arlM, s.win) : m1Time(arl, s.win)) + "</b>" +
         (s.markov ? "<br>" + esc(L("Markov chain (p₀₁ = ", "Марковская цепь (p₀₁ = ")) + num(p01, 5) + ", p₁₁ = " + num(s.p11, 2) + "): ARL₀ = <b>" + big(arlM) + "</b>" + esc(L(" — clusters shorten it", " — кластеры его сокращают")) : "") +
         (s.delta !== 0 ? "<br>" + esc(L("Short background, p̂₀ = p₀(1 + δ): ARL₀ ≈ ", "Короткий фон, p̂₀ = p₀(1 + δ): ARL₀ ≈ ")) + "<b>" + big(arlD) + "</b>" : "") +
-        "<br>" + esc(L("Onset bias E[t̂ − t*] = ", "Смещение начала E[t̂ − t*] = ")) + "<b>" + num(bias, 2) + "</b>" + esc(L(" observations; alarm delay E[τ_r − t*] = ", " наблюдения; запаздывание тревоги E[τ_r − t*] = ")) + "<b>" + num(delay, 2) + "</b> " + esc(L(win.stepEn, win.stepRu)) + "<br>" + tsLine;
+        "<br>" + esc(L("Onset bias E[t̂ − t*] = ", "Смещение начала E[t̂ − t*] = ")) + "<b>" + num(bias, 2) + "</b>" + esc(L(" observations; alarm delay E[τ_r − t*] = ", " наблюдения; запаздывание тревоги E[τ_r − t*] = ")) + "<b>" + num(delay, 2) + "</b> " + esc(L(win.stepEn, win.stepRu)) + "<br>" + tsLine +
+        '<p class="mh-note mh-read">' + m1Reading(p0, r, arl, bound, s.win) + "</p>";
       // live formula: μ_r(1 − γ) with the terms
       var terms = [];
       for (var j = 1; j <= r; j++) terms.push(texBig(Math.pow(p0, -j)));
@@ -357,6 +357,55 @@
       return { live: live, take: take, good: rare && early };
     }
   };
+  /** Window count → readable physical time for the chosen window length. */
+  function m1Time(n, winKey) {
+    if (winKey === "engine") return big(n) + " " + L("cycles", "циклов");
+    if (winKey === "market") return n < 252 ? num(n, n < 10 ? 1 : 0) + " " + L("trading days", "торговых дней") : big(n / 252) + " " + L("trading years", "торговых лет");
+    var sec = n, u = [[31557600, "years", "лет"], [86400, "days", "сут"], [3600, "h", "ч"], [60, "min", "мин"], [1, "s", "с"]];
+    for (var i = 0; i < u.length; i++) if (sec >= u[i][0] || i === u.length - 1) return (sec / u[i][0] >= 1e6 ? big(sec / u[i][0]) : num(sec / u[i][0], sec / u[i][0] < 10 ? 1 : 0)) + " " + L(u[i][1], u[i][2]);
+  }
+  /** Plain-words reading of the M1 readout for the current sliders. */
+  function m1Reading(p0, r, arl, bound, winKey) {
+    var terms = [], vals = [];
+    for (var j = 1; j <= r; j++) { terms.push("1/" + num(p0, p0 < 0.001 ? 4 : 3) + (j > 1 ? "^" + j : "")); vals.push(big(Math.pow(p0, -j))); }
+    var sumTxt = r <= 3 ? terms.join(" + ") + " = " + vals.join(" + ") + " = " : "";
+    var gap = (arl - bound) / bound;
+    return "<b>" + esc(L("How to read it: ", "Как читать: ")) + "</b>" +
+      esc(L("each background window exceeds the threshold with probability p₀ = 1 − γ = ", "каждое фоновое окно превышает порог с вероятностью p₀ = 1 − γ = ")) + num(p0, p0 < 0.001 ? 4 : 3) +
+      esc(L("; a false alarm needs r = " + r + (r === 1 ? " exceedance" : " exceedances in a row") + ". On average that happens once every μ_" + r + "(p₀) = ",
+        "; для ложной тревоги нужно r = " + r + (r === 1 ? " превышение" : " превышения подряд") + ". В среднем это случается раз в μ_" + r + "(p₀) = ")) + esc(sumTxt) + "<b>" + big(arl) + "</b>" +
+      esc(L(" windows, i.e. every ", " окон, то есть раз в ")) + "<b>" + esc(m1Time(arl, winKey)) + "</b>. " +
+      esc(L("The bound " + big(bound) + " = (1 − γ)^−" + r + " keeps only the last term; the exact value is " + num(100 * gap, gap < 0.01 ? 2 : 1) + " % above it.",
+        "Граница " + big(bound) + " = (1 − γ)^−" + r + " оставляет только последнее слагаемое; точное значение выше на " + num(100 * gap, gap < 0.01 ? 2 : 1) + " %."));
+  }
+  /** Operating points (mean alarm delay, ARL₀) for r = 1…6 and a few γ at the current p₁. */
+  function m1PairFigure(gamma, p1, r) {
+    var gs = [0.95, 0.99, 0.999]; if (gs.indexOf(gamma) < 0) gs.push(gamma); gs.sort();
+    var lines = gs.map(function (g) { return { g: g, pts: [1, 2, 3, 4, 5, 6].map(function (k) { return [M.alarmDelay(p1, k), M.mu(1 - g, k), k]; }) }; });
+    var xs = lines[0].pts.map(function (q) { return q[0]; }), x0 = Math.min.apply(null, xs) / 1.6, x1 = Math.max.apply(null, xs) * 1.6;
+    var y1 = Math.max.apply(null, lines.map(function (l) { return l.pts[5][1]; })) * 10, y0 = 1;
+    var xt = logTicks(x0, x1), yt = logTicks(y0, y1); while (yt.length > 7) yt = yt.filter(function (_, i) { return i % 2 === 0; });
+    var cur = [M.alarmDelay(p1, r), M.mu(1 - gamma, r)];
+    var svg = plot({ w: 520, h: 250, pad: { l: 52, r: 64, t: 14, b: 36 }, x: [x0, x1], y: [y0, y1], logX: true, logY: true, xticks: xt, xfmt: pow10, yticks: yt, yfmt: pow10,
+      xlabel: L("mean alarm delay E[τ_r − t*], observations (log)", "среднее запаздывание E[τ_r − t*], наблюдения (лог.)"), ylabel: "ARL₀", label: "detector operating points: ARL0 against delay",
+      draw: function (sx, sy, dm) {
+        var out = '<text class="mh-vlabel" x="' + (dm.pad.l + 6) + '" y="' + (dm.pad.t + 12) + '">↖ ' + esc(L("better: rare false alarms, early alarm", "лучше: ложные тревоги редки, тревога ранняя")) + "</text>";
+        lines.forEach(function (l) {
+          var on = l.g === gamma, last = l.pts[5];
+          out += poly(l.pts, sx, sy, on ? "mh-line2" : "mh-line1 mh-soft");
+          l.pts.forEach(function (q) { out += '<circle r="' + (on ? 3.5 : 2.5) + '" cx="' + sx(q[0]).toFixed(1) + '" cy="' + sy(q[1]).toFixed(1) + '" class="' + (on ? "mh-dot2" : "mh-dot1 mh-soft") + '"/>'; });
+          out += '<text class="mh-vlabel" x="' + (sx(last[0]) + 6).toFixed(1) + '" y="' + (sy(last[1]) - 5).toFixed(1) + '">γ = ' + num(l.g, Math.abs(l.g * 1000 - Math.round(l.g * 1000)) > 1e-9 ? 4 : Math.abs(l.g * 100 - Math.round(l.g * 100)) > 1e-9 ? 3 : 2) + "</text>";
+          if (on) l.pts.forEach(function (q) { out += '<text class="mh-tick" x="' + (sx(q[0]) + 5).toFixed(1) + '" y="' + (sy(q[1]) + 13).toFixed(1) + '">r=' + q[2] + "</text>"; });
+        });
+        out += '<circle r="7" cx="' + sx(cur[0]).toFixed(1) + '" cy="' + sy(cur[1]).toFixed(1) + '" fill="none" class="mh-cur"/>';
+        return out;
+      } });
+    return '<p class="mh-lab-title">' + esc(L("A detector is the pair (ARL₀, delay)", "Детектор — это пара (ARL₀, запаздывание)")) + "</p>" + svg +
+      '<p class="mh-note">' + esc(L("Each point is one setting (γ, r) at the current p₁ = ", "Каждая точка — одна настройка (γ, r) при текущем p₁ = ")) + num(p1, 2) +
+      esc(L(". Raising r moves along a line: up (rarer false alarms) and right (later alarm). Raising γ moves straight up at no cost in delay in this model, because p₁ is fixed; in a real record a higher threshold also lowers p₁ and moves the point right. The circle is the current setting: (",
+        ". Рост r сдвигает точку вдоль линии: вверх (ложные тревоги реже) и вправо (тревога позже). Рост γ в этой модели сдвигает точку только вверх, потому что p₁ задано; в реальной записи более высокий порог снижает и p₁, и точка уходит вправо. Кружок — текущая настройка: (")) +
+      big(cur[1]) + "; " + num(cur[0], 2) + ").</p>";
+  }
   /** Toy indicator for M1: background I_t ~ Exp(1), so the threshold −ln(1 − γ) is exceeded with probability p₀ = 1 − γ exactly;
    * during the event I_t = Exp(1) + shift with P(I_t > q) = p₁. One uniform per step, so moving γ, r or p₁ keeps the same noise. */
   function m1Series(p0, p1, r) {
@@ -460,7 +509,7 @@
       var strip = plot({ w: 520, h: 70, pad: { l: 52, r: 14, t: 8, b: 22 }, x: [lo2 - padd, hi2 + padd], y: [0, 1], xticks: [lo2, hi2], xfmt: function (v) { return num(v, 2); }, label: "q_EVT over 12 backgrounds",
         draw: function (sx, sy, dm) { return spread.map(function (v) { return '<circle class="mh-dot1" cx="' + sx(v).toFixed(1) + '" cy="' + sy(0.5).toFixed(1) + '" r="4"/>'; }).join("") + vline(tq, sx, dm, "mh-vt"); } });
       lab.fig.innerHTML = fig + '<p class="mh-note">' + esc(L("q_EVT on 12 other backgrounds of the same length (toy example):", "q_EVT на 12 других фонах той же длины (игрушечный пример):")) + "</p>" + strip;
-      lab.out.innerHTML = "u = " + num(fit.u, 3) + ", " + esc(L("excesses ", "превышений ")) + fit.excess.length + ", σ̂ = " + num(fit.sigma, 3) + ", ξ̂ = " + num(fit.xi, 3) + ", κ = " + num(kap, 2) +
+      lab.out.innerHTML = "p_γ = " + num(fit.u, 3) + ", " + esc(L("excesses ", "превышений ")) + fit.excess.length + ", σ̂ = " + num(fit.sigma, 3) + ", ξ̂ = " + num(fit.xi, 3) + ", κ = " + num(kap, 2) +
         "<br><b>q_EVT = " + num(fit.threshold, 3) + "</b>; " + esc(L("true γ-quantile ", "истинный γ-квантиль ")) + num(tq, 3) + (s.emp ? "; " + esc(L("empirical ", "эмпирический ")) + num(emp, 3) : "") +
         (gev ? "; GEV " + num(gev.threshold, 3) : "") + "<br>" + esc(L("Spread of q_EVT over backgrounds: mean ", "Разброс q_EVT по фонам: среднее ")) + num(sm, 3) + ", sd " + num(ssd, 3) + " (" + pct(ssd / Math.abs(tq), 1) + ")";
       var live = fit.gpd ? "q_{\\mathrm{EVT}}=" + texNum(fit.u, 3) + "+\\frac{" + texNum(fit.sigma, 3) + "}{" + texNum(fit.xi, 3) + "}\\Big[\\Big(\\frac{1-" + texNum(s.gamma, 3) + "}{1-" + texNum(s.q, 2) + "}\\Big)^{" + texNum(-fit.xi, 3) + "}-1\\Big]=" + texNum(fit.threshold, 3)
