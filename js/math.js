@@ -52,7 +52,7 @@
 
   // ------------------------------------------------------------ notation (§0) and hover tooltips
   var NOTATION = [
-    ["p,\\ T_b", "p", "T_b", "number of observed channels; background length", "число наблюдаемых каналов; длина фона"],
+    ["k,\\ T_b", "k", "T_b", "number of observed channels; background length", "число наблюдаемых каналов; длина фона"],
     ["I_t,\\ k_{\\mathrm{top}}", "I_t", "k_{\\mathrm{top}}", "aggregated state indicator; number of averaged channels with the largest deviations", "агрегированный индикатор состояния; число усредняемых каналов с наибольшими отклонениями"],
     ["p_{\\gamma},\\ q", "p_{\\gamma}", "q", "tail threshold and its quantile", "порог хвоста и его квантиль"],
     ["\\gamma,\\ q_{\\mathrm{EVT}}", "\\gamma", "q_{\\mathrm{EVT}}", "non-exceedance level of the alarm threshold on the background; alarm threshold", "уровень непревышения порога тревоги на фоне; порог тревоги"],
@@ -532,7 +532,7 @@
       }
       mat += "</svg>";
       var ok = bad.length === 0, p = lab.obs.length;
-      var chips = [p === 1 ? L("p = 1: “where” becomes temporal", "p = 1: «где» становится временны́м") : null, p === g.n ? L("O = V: identifiable", "O = V: идентифицируем") : null,
+      var chips = [p === 1 ? L("k = 1: “where” becomes temporal", "k = 1: «где» становится временны́м") : null, p === g.n ? L("O = V: identifiable", "O = V: идентифицируем") : null,
         p > 0 && p < g.n ? L("s* ∉ O possible: the earliest observed element is the nearest, not the source", "возможно s* ∉ O: самый ранний наблюдаемый — ближайший, а не источник") : null].filter(Boolean);
       lab.fig.innerHTML = '<div class="mh-two">' + svg + mat + "</div>" + '<div class="mh-chips">' + chips.map(function (c) { return '<span class="mh-chip">' + esc(c) + "</span>"; }).join("") + "</div>";
       lab.out.innerHTML = '<span class="mh-banner ' + (ok ? "good" : "bad") + '">' + esc(ok ? L("Source identifiable", "Источник идентифицируем") : L("Source not identifiable", "Источник неидентифицируем")) + "</span> " +
@@ -584,7 +584,7 @@
     }
   };
   var DEF_M2C = {
-    id: "M2c", live: true, title: ["C · One sensor (p = 1): hits of the onset window against chance", "C · Один датчик (p = 1): попадания в окно начала против случая"],
+    id: "M2c", live: true, title: ["C · One sensor (k = 1): hits of the onset window against chance", "C · Один датчик (k = 1): попадания в окно начала против случая"],
     controls: [
       { type: "range", key: "w", en: "Window w", ru: "Окно w", min: 8, max: 64, step: 8, value: 32, d: 0 },
       { type: "range", key: "h", en: "Step h", ru: "Шаг h", min: 1, max: 32, step: 1, value: 8, d: 0 },
@@ -1079,9 +1079,9 @@
       tex: ["q_{\\mathrm{EVT}}=p_{\\gamma}+\\dfrac{\\hat\\sigma}{\\hat\\xi}\\Big[\\Big(\\dfrac{1-\\gamma}{1-q}\\Big)^{-\\hat\\xi}-1\\Big]", "\\hat t=\\tau_r-r+1"], demo: "#math-H1" },
     H2: { x: 40, y: 220, en: "graph hypotheses + structure recovery", ru: "гипотезы графа + восстановление структуры", out: ["a set of graphs {G_i} and their match to the physical structure", "набор графов {G_i} и их соответствие физической структуре"], check: ["Jaccard, w(E) versus w_rnd, surrogates, positive control of builders", "Жаккар, w(E) против w_rnd, суррогаты, положительный контроль построителей"], gu: "М4 (раздельно), М8", repo: "R1, R3, R6",
       tex: ["J(E_1,E_2)=\\dfrac{\\lvert E_1\\cap E_2\\rvert}{\\lvert E_1\\cup E_2\\rvert}", "w(E)\\ \\text{vs}\\ w_{\\mathrm{rnd}}"], demo: "#math-K" },
-    H3T: { x: 175, y: 220, en: "temporal graph of windows (p = 1)", ru: "временной граф окон (p = 1)", out: ["onset window at p = 1", "окно начала при p = 1"], check: ["gate of M2; chance level p_rnd", "ворота М2; уровень случайности p_rnd"], gu: "М2", repo: "R3",
+    H3T: { x: 175, y: 220, en: "temporal graph of windows (k = 1)", ru: "временной граф окон (k = 1)", out: ["onset window at k = 1", "окно начала при k = 1"], check: ["gate of M2; chance level p_rnd", "ворота М2; уровень случайности p_rnd"], gu: "М2", repo: "R3",
       tex: ["p_{\\mathrm{rnd}}\\approx\\lceil w/h\\rceil/N_w"], demo: "#math-M2" },
-    H3: { x: 40, y: 290, en: "“where”: ranking, GATv2, occlusion", ru: "«где»: ранжирование, GATv2, окклюзия", out: ["P(s); onset window at p = 1", "P(s); окно начала при p = 1"], check: ["positive control; gate of M2", "положительный контроль; ворота М2"], gu: "М2", repo: "R3, R1, R2",
+    H3: { x: 40, y: 290, en: "“where”: ranking, GATv2, occlusion", ru: "«где»: ранжирование, GATv2, окклюзия", out: ["P(s); onset window at k = 1", "P(s); окно начала при k = 1"], check: ["positive control; gate of M2", "положительный контроль; ворота М2"], gu: "М2", repo: "R3, R1, R2",
       tex: ["P(s=j)=\\operatorname{softmax}_j\\big(\\text{peak}_j+\\sqrt{E_j}+0.15\\,\\text{nbr}_j-0.5\\,\\text{lat}_j\\big)"], demo: "#math-M2" },
     H4: { x: 110, y: 360, en: "verification: value of the graph", ru: "верификация: ценность графа", out: ["decision on the value of the graph by rule (a)–(c)", "решение о ценности графа по правилу (а)–(в)"], check: ["grouping, ablation, Nadeau–Bengio, perturbations, specifications", "группировка, абляция, Надо–Бенжио, возмущения, спецификации"], gu: "М3, М4, М8, М9", repo: "R1, R6, R4",
       tex: ["\\Delta=(1-K^{-(m-1)})(h-a_0)", "\\Delta_G=M(G)-M(\\varnothing)"], demo: "#math-M4" },
@@ -1098,12 +1098,12 @@
     H8: { x: 290, y: 330, en: "episode labelling", ru: "разметка эпизодов", out: ["manual / pseudo / abstained", "manual / pseudo / abstained"], check: ["match with manual labels", "сверка с ручной разметкой"], gu: "М7", repo: "R3",
       tex: ["P_{(1)}\\geqslant c_{\\min},\\ P_{(1)}-P_{(2)}\\geqslant\\delta_{\\min}"], demo: "#math-M7" }
   };
-  var FLOW = [["IN", "H0"], ["H0", "H1"], ["H1", "H2", "p > 1"], ["H1", "H3T", "p = 1"], ["H2", "H3"], ["H3", "H4"], ["H3T", "H4"], ["H4", "H5"], ["H5", "H9"], ["H9", "H10"], ["H8", "H3"], ["H4", "H10"]];
+  var FLOW = [["IN", "H0"], ["H0", "H1"], ["H1", "H2", "k > 1"], ["H1", "H3T", "k = 1"], ["H2", "H3"], ["H3", "H4"], ["H3T", "H4"], ["H4", "H5"], ["H5", "H9"], ["H9", "H10"], ["H8", "H3"], ["H4", "H10"]];
   var DASHED = [["H7", "H0"], ["H7", "H1"], ["H7", "H2"], ["H7", "H3"], ["H6", "H1"], ["H6", "H2"], ["H6", "H3"], ["H6", "H4"]];
   var FAULTS = [
     { key: "fWhole", en: "Tune the threshold on the whole record", ru: "Подобрать порог по всей записи", catch: "H1", steps: [3] },
     { key: "fRandom", en: "Random split instead of grouped", ru: "Случайное разбиение вместо группированного", catch: "H4", steps: [7] },
-    { key: "fP1", en: "p = 1 without the temporal path", ru: "p = 1 без временного пути", catch: "H7", steps: [1, 5] },
+    { key: "fP1", en: "k = 1 without the temporal path", ru: "k = 1 без временного пути", catch: "H7", steps: [1, 5] },
     { key: "fNone", en: "No event in the record", ru: "В записи нет события", catch: "H7", steps: [3] },
     { key: "fAgent", en: "Agent changes a number", ru: "Агент меняет число", catch: "H9", steps: [9] },
     { key: "fTheta", en: "Change θ after the run", ru: "Изменить θ после расчёта", catch: "H10", steps: [10] }
@@ -1114,7 +1114,7 @@
     ["H0 drop non-physical segments; z by the background; wavelet, DFA, bands", "H0 исключить нефизические сегменты; z по фону; вейвлет, DFA, полосы"],
     ["H1 q_EVT ← POT/GPD(background); t̂ ← start of the first run of r; all episodes; false-alarm control on a normal segment; GEV check", "H1 q_EVT ← POT/GPD(фон); t̂ ← начало первой серии из r превышений; все эпизоды записи; контроль ложных тревог на нормальном участке; проверка GEV"],
     ["H2 {G₁..G_m} ← builders(background) on the same input series and edge rule; diagnostics J, w(E) vs w_rnd, h, R_s", "H2 {G₁..G_m} ← построители(фон) на том же входном ряде и с тем же правилом рёбер; диагностики J, w(E) против w_rnd, h, R_s"],
-    ["H3 gate of M2: p = 1 → temporal graph of windows; else the channel graph; P_trans(s); P_GNN(s | G_i); occlusion", "H3 ворота М2: p = 1 → временной граф окон; иначе — граф каналов; P_trans(s); P_GNN(s | G_i); окклюзия по группам"],
+    ["H3 gate of M2: k = 1 → temporal graph of windows; else the channel graph; P_trans(s); P_GNN(s | G_i); occlusion", "H3 ворота М2: k = 1 → временной граф окон; иначе — граф каналов; P_trans(s); P_GNN(s | G_i); окклюзия по группам"],
     ["H8 episode labelling → training episodes split by record", "H8 разметка эпизодов → обучающие эпизоды с разбиением по записям"],
     ["H4 grouped CV on fixed folds; Δ_{G_i} versus ∅; rule (a)–(c); inflation; single-feature AUROC; R(c) over Θ → decision", "H4 группированная CV на зафиксированных фолдах; Δ_{G_i} против ∅; правило (а)–(в); завышение; однопризнаковые AUROC; R(c) по сетке Θ → решение"],
     ["H5 layer estimates → agreement matrix C → rule M5", "H5 оценки слоёв → матрица согласия C → правило М5"],

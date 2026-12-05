@@ -191,7 +191,7 @@
   function arrivalTimes(d, Obs, s, c, sigma, tStar, rng) {
     return Obs.map(function (o) { return tStar + d[s][o] / c + sigma * rng.normal(); });
   }
-  /** Statement 2.18.4 (p = 1): p_rnd ≈ ⌈w/h⌉ / N_w. */
+  /** Statement 2.18.4 (k = 1): p_rnd ≈ ⌈w/h⌉ / N_w. */
   function piRandom(w, h, Nw) { return Math.ceil(w / h) / Nw; }
   /** One-sided binomial tail P(X ≥ k), X ~ Bin(n, p). */
   function binomTail(k, n, p) {
